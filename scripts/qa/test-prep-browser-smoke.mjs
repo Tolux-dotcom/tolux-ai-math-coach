@@ -194,14 +194,105 @@ async function runScenario(viewport, scenario) {
   } finally { await context.close(); }
 }
 
+async function runAccessScenario(viewport, scenario) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  const unexpectedExternal = [];
+  const apiTokens = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const original = { access_token: 'access-old-token', user: { id: 'synthetic-subscriber' } };
+  const initial = scenario === 'signed-out' ? null : original;
+  let grant = false;
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await context.route('**/*', async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.hostname === 'cdn.jsdelivr.net' && url.pathname === '/npm/@supabase/supabase-js@2') {
+      return route.fulfill({ contentType: 'text/javascript', body:
+        `window.__qaSession = ${JSON.stringify(initial)}; window.__qaRefreshCount = 0;
+        window.supabase = { createClient: () => ({ auth: {
+          getSession: async () => ({ data: { session: window.__qaSession }, error: null }),
+          refreshSession: async () => { window.__qaRefreshCount++;
+            window.__qaSession = { access_token: 'access-fresh-token', user: { id: 'synthetic-subscriber' } };
+            return { data: { session: window.__qaSession }, error: null }; }
+        } }) };` });
+    }
+    if (url.origin !== origin) { unexpectedExternal.push(url.origin); return route.abort(); }
+    if (url.pathname === '/public-auth-config.js') return route.fulfill({ contentType: 'text/javascript',
+      body: 'window.TOLUX_PUBLIC_CONFIG = { url: "https://example.supabase.co", publishableKey: "sb_publishable_dummy" };' });
+    if (url.pathname === '/api/test-prep/full-access') {
+      assert.equal(request.method(), 'GET');
+      const token = request.headers().authorization;
+      assert.ok(['Bearer access-old-token', 'Bearer access-fresh-token'].includes(token));
+      apiTokens.push(token);
+      if (scenario === 'subscriber' && apiTokens.length === 1) await gate;
+      if (!grant) {
+        if (scenario === 'free') return route.fulfill({ status: 403, json: { allowed: false, upgradeRequired: true } });
+        if (scenario === 'offline') return route.abort();
+        if (scenario === 'malformed') return route.fulfill({ status: 200, contentType: 'application/json', body: 'not-json' });
+        if (scenario === 'expired-token' && apiTokens.length === 1) return route.fulfill({ status: 401, json: { allowed: false } });
+      }
+      return route.fulfill({ status: 200, json: { allowed: true, isSubscriber: true } });
+    }
+    assert.ok(!url.pathname.startsWith('/api/'), 'Access checks must not call payment/progress APIs');
+    return route.continue();
+  });
+  try {
+    await page.goto(`${origin}/test-prep.html`);
+    const button = page.locator('[data-test-prep-mode="full"]');
+    const apiSeen = scenario === 'subscriber' ? page.waitForRequest(request => request.url().endsWith('/api/test-prep/full-access')) : null;
+    await button.click();
+    if (apiSeen) {
+      await apiSeen;
+      assert.equal(await button.isDisabled(), true);
+      assert.equal(await button.textContent(), 'Checking access…');
+      assert.equal(await page.locator('#testRunner').isVisible(), false);
+      release();
+    }
+    const allowed = scenario === 'subscriber' || scenario === 'expired-token';
+    if (!allowed) {
+      const expected = scenario === 'signed-out' ? 'Sign in required for the Full Simulation.'
+        : scenario === 'free' ? 'An active Tolux subscription is required' : 'Full Simulation access could not be verified.';
+      await page.locator('#testPrepModeMessage').filter({ hasText: expected }).waitFor();
+      assert.equal(await page.locator('#testRunner').isVisible(), false);
+      assert.equal(await button.isDisabled(), false);
+      assert.equal(await button.textContent(), 'Start Full Simulation');
+      assert.equal(apiTokens.length, scenario === 'signed-out' ? 0 : 1);
+      // A later valid synthetic sign-in/entitlement response must trigger a fresh check.
+      grant = true;
+      await page.evaluate(value => { window.__qaSession = value; }, original);
+      await button.click();
+    }
+    await page.locator('#testRunner').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#testProgressLabel').textContent(), 'Question 1 of 50');
+    assert.equal(await button.isDisabled(), false);
+    assert.equal(await page.locator('#testResults').isVisible(), false);
+    if (scenario === 'expired-token') {
+      assert.deepEqual(apiTokens, ['Bearer access-old-token', 'Bearer access-fresh-token']);
+      assert.equal(await page.evaluate(() => window.__qaRefreshCount), 1);
+    } else {
+      assert.equal(apiTokens.length, scenario === 'subscriber' || scenario === 'signed-out' ? 1 : 2);
+      assert.equal(await page.evaluate(() => window.__qaRefreshCount), 0);
+    }
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), {});
+    assert.deepEqual(errors, []);
+    assert.deepEqual(unexpectedExternal, []);
+    console.log(JSON.stringify({ fullAccess: scenario, viewport, passed: true, entitlementChecks: apiTokens.length }));
+  } finally { release(); await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
   console.log(`Isolated Chromium ${browser.version()}; loopback static files and synthetic responses only.`);
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     for (const scenario of ['queued-retry', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
+    for (const scenario of ['signed-out', 'free', 'subscriber', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
   }
-  console.log('Browser smoke: 12/12 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 24/24 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
