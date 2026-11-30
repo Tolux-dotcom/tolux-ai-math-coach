@@ -235,7 +235,9 @@ async function runAccessScenario(viewport, scenario) {
         if (scenario === 'malformed') return route.fulfill({ status: 200, contentType: 'application/json', body: 'not-json' });
         if (scenario === 'expired-token' && apiTokens.length === 1) return route.fulfill({ status: 401, json: { allowed: false } });
       }
-      return route.fulfill({ status: 200, json: { allowed: true, isSubscriber: true } });
+      return route.fulfill({ status: 200, json: scenario === 'administrator'
+        ? { allowed: true, isSubscriber: false, isAdministrator: true }
+        : { allowed: true, isSubscriber: true } });
     }
     assert.ok(!url.pathname.startsWith('/api/'), 'Access checks must not call payment/progress APIs');
     return route.continue();
@@ -252,7 +254,7 @@ async function runAccessScenario(viewport, scenario) {
       assert.equal(await page.locator('#testRunner').isVisible(), false);
       release();
     }
-    const allowed = scenario === 'subscriber' || scenario === 'expired-token';
+    const allowed = ['subscriber', 'administrator', 'expired-token'].includes(scenario);
     if (!allowed) {
       const expected = scenario === 'signed-out' ? 'Sign in required for the Full Simulation.'
         : scenario === 'free' ? 'An active Tolux subscription is required' : 'Full Simulation access could not be verified.';
@@ -274,7 +276,7 @@ async function runAccessScenario(viewport, scenario) {
       assert.deepEqual(apiTokens, ['Bearer access-old-token', 'Bearer access-fresh-token']);
       assert.equal(await page.evaluate(() => window.__qaRefreshCount), 1);
     } else {
-      assert.equal(apiTokens.length, scenario === 'subscriber' || scenario === 'signed-out' ? 1 : 2);
+      assert.equal(apiTokens.length, ['subscriber', 'administrator', 'signed-out'].includes(scenario) ? 1 : 2);
       assert.equal(await page.evaluate(() => window.__qaRefreshCount), 0);
     }
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), {});
@@ -290,9 +292,9 @@ try {
   console.log(`Isolated Chromium ${browser.version()}; loopback static files and synthetic responses only.`);
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     for (const scenario of ['queued-retry', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
-    for (const scenario of ['signed-out', 'free', 'subscriber', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
+    for (const scenario of ['signed-out', 'free', 'subscriber', 'administrator', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
   }
-  console.log('Browser smoke: 24/24 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 26/26 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

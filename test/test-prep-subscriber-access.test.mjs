@@ -233,7 +233,7 @@ test("Full Simulation starts only after the server confirms subscription access"
   assert.match(testPrepRunnerSource, /window\.toluxTestPrepAccess\?\.verifyFullSimulationAccess/);
   assert.match(
     testPrepRunnerSource,
-    /access\.data\?\.allowed === true && access\.data\?\.isSubscriber === true/
+    /access\.data\?\.allowed === true &&\s*\(access\.data\?\.isSubscriber === true \|\| access\.data\?\.isAdministrator === true\)/
   );
   assert.match(testPrepRunnerSource, /href="\/#pricingSection"/);
   assert.doesNotMatch(testPrepRunnerSource, /Free account required for the Full Simulation/);

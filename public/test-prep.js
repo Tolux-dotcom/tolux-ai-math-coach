@@ -321,7 +321,8 @@ async function handleModeStart(modeId) {
     } catch {
       access = { status: 503, data: { allowed: false } };
     }
-    if (access.status === 200 && access.data?.allowed === true && access.data?.isSubscriber === true) {
+    if (access.status === 200 && access.data?.allowed === true &&
+        (access.data?.isSubscriber === true || access.data?.isAdministrator === true)) {
       startMode(modeId);
     } else if (access.status === 401) {
       modeMessage.innerHTML = '<strong>Sign in required for the Full Simulation.</strong> <a href="/#authPanel">Sign in to your subscriber account</a>, then return to Test Prep.';
