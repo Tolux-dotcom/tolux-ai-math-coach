@@ -10,6 +10,11 @@ const source = fs.readFileSync(
   'utf8'
 );
 
+function acceptedReport(body, status = 200) {
+  return { ok: status >= 200 && status < 300, status,
+    json: async () => ({ activity: normalizeLessonProgressReport(JSON.parse(body)) }) };
+}
+
 function fixture({
   session = null,
   refreshedSession = {
@@ -47,7 +52,7 @@ function fixture({
   const fetch = async (url, options) => {
     requests.push({ url, options });
     const status = responses[responseIndex++] ?? 200;
-    return { ok: status >= 200 && status < 300, status };
+    return acceptedReport(options.body, status);
   };
   const window = {
     TOLUX_PUBLIC_CONFIG: DEFAULT_AUTH_CONFIG,
@@ -103,6 +108,61 @@ async function bounded(promise) {
   } finally { clearTimeout(timer); }
 }
 
+for (const fault of ['empty', 'html', 'wrong-id', 'wrong-module', 'wrong-score', 'wrong-time',
+  'wrong-label', 'wrong-duration', 'wrong-items', 'missing-items', 'accepted-only', 'stalled-body']) {
+  for (const replay of [false, true]) {
+    test(`${replay ? 'replay' : 'direct'} save retains the exact result for ${fault} acknowledgement`, async () => {
+      const state = fixture({ deferReplay: true,
+        session: { access_token: 'owner-token', user: { id: 'student-1' } } });
+      const report = state.api.buildReport(baseInput);
+      const key = 'toluxTestPrepPendingProgress:v2:student-1';
+      if (replay) state.storageData.set(key, JSON.stringify([report]));
+      let finish;
+      const badResponse = (_url, options) => {
+        const activity = normalizeLessonProgressReport(JSON.parse(options.body));
+        if (fault === 'wrong-id') activity.client_completion_id = '123e4567-e89b-42d3-a456-426614174999';
+        if (fault === 'wrong-module') activity.module_id = 'test-prep-quick-check';
+        if (fault === 'wrong-score') activity.mastery_score = 99;
+        if (fault === 'wrong-time') activity.completed_at = '2026-09-18T12:11:00.000Z';
+        if (fault === 'wrong-label') activity.mastery_label = 'Mastered';
+        if (fault === 'wrong-duration') activity.time_on_skill_seconds = 1;
+        if (fault === 'wrong-items') activity.item_records[0].first_attempt_correct = false;
+        if (fault === 'missing-items') delete activity.item_records;
+        return { ok: true, status: fault === 'accepted-only' ? 202 : 200,
+          json: () => fault === 'html' ? Promise.reject(new SyntaxError('Not JSON'))
+            : fault === 'stalled-body' ? new Promise(resolve => { finish = resolve; })
+            : Promise.resolve(fault === 'empty' ? {} : { activity }) };
+      };
+      const result = await bounded(replay ? state.api.flushPending({ fetchImpl: badResponse })
+        : state.api.save(baseInput, { fetchImpl: badResponse }));
+      assert.equal(replay ? result.synced : result.status, replay ? 0 : 'queued');
+      assert.equal(state.storageData.get(key), JSON.stringify([report]));
+      if (finish) {
+        finish({ activity: normalizeLessonProgressReport(JSON.parse(JSON.stringify(report))) });
+        await new Promise(resolve => setTimeout(resolve, 0));
+        assert.equal(state.storageData.get(key), JSON.stringify([report]), 'Late JSON cannot acknowledge a timed-out save');
+      }
+      const recovered = await state.api.flushPending();
+      assert.equal(recovered.synced, 1);
+      assert.equal(state.requests.at(-1).options.body, JSON.stringify(report));
+      assert.equal(state.api.readPending('student-1').length, 0);
+    });
+  }
+}
+
+test('confirmed save accepts equivalent database timestamp and extra server fields', async () => {
+  const state = fixture({ deferReplay: true,
+    session: { access_token: 'owner-token', user: { id: 'student-1' } } });
+  const result = await state.api.save(baseInput, { fetchImpl: async (_url, options) => {
+    const response = acceptedReport(options.body);
+    const payload = await response.json();
+    payload.activity.completed_at = '2026-09-18T12:10:00+00:00';
+    payload.activity.is_subscriber = true;
+    return { ...response, json: async () => payload };
+  } });
+  assert.equal(result.status, 'synced');
+});
+
 for (const change of ['same-id', 'new-id', 'unreadable', 'write-failure']) {
   test(`replay acknowledgement preserves ${change} queue state changed during POST`, async () => {
     const state = fixture({ deferReplay: true,
@@ -119,7 +179,7 @@ for (const change of ['same-id', 'new-id', 'unreadable', 'write-failure']) {
         : JSON.stringify(change === 'write-failure' ? [report] : change === 'new-id' ? [report, changed] : [changed]);
       state.storageData.set(key, expected);
       if (change === 'write-failure') state.storage.setItem = () => { throw new Error('Quota'); };
-      return { ok: true, status: 200 };
+      return acceptedReport(options.body);
     } });
     assert.equal(result.synced, 1); // Server accepted the original report only.
     assert.equal(result.status, 'partial');
@@ -139,7 +199,7 @@ test('direct save acknowledgement cannot remove a changed same-ID report', async
   const saved = await state.api.save(baseInput, { fetchImpl: async (_url, options) => {
     expected = JSON.stringify([{ ...JSON.parse(options.body), mastery_score: 88 }]);
     state.storageData.set(key, expected);
-    return { ok: true, status: 200 };
+    return acceptedReport(options.body);
   } });
   assert.equal(saved.status, 'synced'); // Direct result was accepted, not the replacement.
   assert.equal(state.storageData.get(key), expected);
@@ -185,9 +245,9 @@ test('acknowledgement preserves queue data that becomes unreadable during the re
     session: { access_token: 'owner-token', user: { id: 'student-1' } } });
   const key = 'toluxTestPrepPendingProgress:v2:student-1';
   const raw = '{interrupted-write';
-  const saved = await state.api.save(baseInput, { fetchImpl: async () => {
+  const saved = await state.api.save(baseInput, { fetchImpl: async (_url, options) => {
     state.storageData.set(key, raw);
-    return { ok: true, status: 200 };
+    return acceptedReport(options.body);
   } });
   assert.equal(saved.status, 'synced');
   assert.equal(state.storageData.get(key), raw);
@@ -322,7 +382,7 @@ for (const modeId of ['quick', 'half', 'full']) {
     const retry = await state.api.save({ ...baseInput, modeId,
       completionId: saved.report.completion_id, completedAt: saved.report.completed_at
     }, { fetchImpl: async (_url, options) => {
-      bodies.push(options.body); return { ok: true, status: 200 };
+      bodies.push(options.body); return acceptedReport(options.body);
     } });
     assert.equal(retry.status, 'synced');
     assert.equal(bodies[0], bodies[1]);
@@ -378,7 +438,7 @@ test('Test Prep stalled replay stops the batch, retains every report and recover
   state.setSession(owner);
   const bodies = [];
   assert.equal((await state.api.flushPending({ fetchImpl: async (_url, options) => {
-    bodies.push(JSON.parse(options.body)); return { ok: true, status: 200 };
+    bodies.push(JSON.parse(options.body)); return acceptedReport(options.body);
   } })).synced, 2);
   assert.equal(JSON.stringify(bodies), original);
   assert.equal(state.api.readPending('student-1', state.storage).length, 0);
@@ -388,7 +448,7 @@ test('successful Test Prep save clears its timer without a later abort', async (
   const state = fixture({ session: { access_token: 'owner-token', user: { id: 'student-1' } } });
   let signal;
   assert.equal((await state.api.save(baseInput, { fetchImpl: async (_url, options) => {
-    signal = options.signal; return { ok: true, status: 200 };
+    signal = options.signal; return acceptedReport(options.body);
   } })).status, 'synced');
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(signal.aborted, false);
@@ -480,7 +540,7 @@ test('queues an owned result before the request settles and clears it only after
   assert.equal(queued.length, 1);
   assert.equal(queued[0].module_id, 'test-prep-half-test');
   assert.ok(state.storageData.has(`toluxTestPrepProgress:${queued[0].completion_id}`));
-  finishRequest({ ok: true, status: 200 });
+  finishRequest(acceptedReport(JSON.stringify(queued[0])));
   assert.equal((await pending).status, 'synced');
   assert.equal(state.api.readPending('student-1', state.storage).length, 0);
   assert.ok(state.storageData.has(`toluxTestPrepProgress:${queued[0].completion_id}`));
@@ -630,7 +690,7 @@ for (const failure of ['full-queue', 'unreadable-queue', 'session-check', 'refre
     const bodies = [];
     const save = state.api.save;
     state.api.save = value => save(value, { fetchImpl: async (_url, options) => {
-      bodies.push(options.body); return { ok: true, status: 200 };
+      bodies.push(options.body); return acceptedReport(options.body);
     } });
     await bounded(context.saveLastResult({ retrying: true }));
     assert.equal(bodies.length, 1);
@@ -707,7 +767,7 @@ for (const previousOutcome of ['success', 'failure', 'exception']) {
         started();
         return new Promise((resolve, reject) => { finish = resolve; fail = reject; });
       }
-      return Promise.resolve({ ok: true, status: 200 });
+      return Promise.resolve(acceptedReport(options.body));
     } });
     const runner = fs.readFileSync(new URL('../public/test-prep.js', import.meta.url), 'utf8');
     const context = vm.createContext({ window: { toluxTestPrepProgress: state.api },
@@ -722,7 +782,7 @@ for (const previousOutcome of ['success', 'failure', 'exception']) {
     await context.saveLastResult(); // Simulates persistResult while another POST is in flight.
     assert.equal(bodies.length, 1);
     if (previousOutcome === 'exception') fail(new Error('Offline'));
-    else finish({ ok: previousOutcome === 'success', status: previousOutcome === 'success' ? 200 : 503 });
+    else finish(acceptedReport(bodies[0], previousOutcome === 'success' ? 200 : 503));
     await bounded(previousSave);
     assert.equal(bodies.length, 2);
     const first = JSON.parse(bodies[0]), second = JSON.parse(bodies[1]);
@@ -757,7 +817,7 @@ for (const previousStatus of [200, 503]) {
           return new Promise(resolve => { finish = resolve; });
         }
         const status = requests.length === 2 ? 503 : 200;
-        return Promise.resolve({ ok: status === 200, status });
+        return Promise.resolve(acceptedReport(options.body, status));
       } });
       const runner = fs.readFileSync(new URL('../public/test-prep.js', import.meta.url), 'utf8');
       const context = vm.createContext({ window: { toluxTestPrepProgress: state.api },
@@ -770,7 +830,7 @@ for (const previousStatus of [200, 503]) {
       context.lastSaveInput = { ...baseInput, modeId: 'quick', percent: 90,
         completionId: '123e4567-e89b-42d3-a456-426614174001' };
       await context.saveLastResult();
-      finish({ ok: previousStatus === 200, status: previousStatus });
+      finish(acceptedReport(requests[0].body, previousStatus));
       await bounded(previousSave);
       assert.equal(requests.length, 2);
       assert.equal(context.retrySaveButton.hidden, false);
@@ -972,7 +1032,7 @@ test('account switch during a replay response leaves the queue intact and stops 
   const result = await state.api.flushPending({ fetchImpl: async (_url, options) => {
     requests.push(options);
     state.setSession({ access_token: 'other-token', user: { id: 'student-2' } });
-    return { ok: true, status: 200 };
+    return acceptedReport(options.body);
   } });
   assert.equal(requests.length, 1);
   assert.equal(result.status, 'partial');
@@ -1041,7 +1101,7 @@ for (const damaged of [null, {}, { completion_id: 'damaged-report', mastery_scor
       const report = JSON.parse(options.body); requests.push(options);
       try {
         normalizeLessonProgressReport(report);
-        return { ok: true, status: 200 };
+        return acceptedReport(options.body);
       } catch {
         return { ok: false, status: 400 };
       }

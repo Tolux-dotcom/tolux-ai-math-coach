@@ -170,6 +170,20 @@
     }
   }
 
+  function confirmsReport(payload, report) {
+    const activity = payload?.activity;
+    if (!activity || activity.client_completion_id !== report.completion_id ||
+        activity.module_id !== report.module_id ||
+        new Date(activity.completed_at).getTime() !== new Date(report.completed_at).getTime() ||
+        activity.mastery_label !== report.mastery_label ||
+        activity.mastery_score !== report.mastery_score ||
+        activity.time_on_skill_seconds !== report.time_on_skill_seconds ||
+        !Array.isArray(activity.item_records) || activity.item_records.length !== report.item_records.length) return false;
+    const fields = ['item_id', 'attempt_count', 'first_attempt_correct', 'hint_count', 'first_error_tag'];
+    return activity.item_records.every((item, index) => item &&
+      fields.every(field => item[field] === report.item_records[index][field]));
+  }
+
   async function sendReport(report, session, fetchImpl) {
     const controller = new AbortController();
     let timer;
@@ -181,15 +195,22 @@
             controller.abort();
           }, 15000);
         }),
-        fetchImpl('/api/lesson-progress', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${session.access_token}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(report),
-          signal: controller.signal
-        })
+        (async () => {
+          const response = await fetchImpl('/api/lesson-progress', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${session.access_token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(report),
+            signal: controller.signal
+          });
+          if (response.ok && (response.status !== 200 ||
+              !confirmsReport(await response.json(), report))) {
+            throw new Error('Test Prep progress save was not confirmed. Retry when connected.');
+          }
+          return response;
+        })()
       ]);
     } finally {
       clearTimeout(timer);

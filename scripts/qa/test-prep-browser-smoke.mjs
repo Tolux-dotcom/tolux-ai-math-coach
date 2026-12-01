@@ -37,7 +37,7 @@ async function runScenario(viewport, scenario) {
   const originalSession = { access_token: 'synthetic-token', user: { id: 'synthetic-student' } };
   let session = signedIn ? originalSession : null;
   const refreshScenario = ['expired-retry', 'refresh-other-account'].includes(scenario);
-  const queuedScenario = scenario === 'queued-retry' || scenario === 'account-replay' || refreshScenario;
+  const queuedScenario = scenario === 'queued-retry' || scenario === 'unconfirmed-record' || scenario === 'account-replay' || refreshScenario;
   const refreshedSession = { access_token: scenario === 'refresh-other-account' ? 'other-synthetic-token' : 'fresh-synthetic-token',
     user: { id: scenario === 'refresh-other-account' ? 'other-student' : 'synthetic-student' } };
   let allowSave = false;
@@ -66,7 +66,14 @@ async function runScenario(viewport, scenario) {
       assert.ok(['Bearer synthetic-token', 'Bearer fresh-synthetic-token'].includes(token), 'Never upload under the other account');
       tokens.push(token);
       posts.push(request.postDataJSON());
-      return route.fulfill({ status: !allowSave ? 503 : refreshScenario && token === 'Bearer synthetic-token' ? 401 : 200, json: {} });
+      const report = posts.at(-1);
+      const { completion_id, ...fields } = report;
+      const activity = { ...fields, client_completion_id: completion_id };
+      const status = !allowSave && scenario !== 'unconfirmed-record' ? 503
+        : refreshScenario && token === 'Bearer synthetic-token' ? 401 : 200;
+      // Even HTTP 200 must not clear the queue when the record is not this completion.
+      if (!allowSave && scenario === 'unconfirmed-record') activity.client_completion_id = 'wrong-completion';
+      return route.fulfill({ status, json: { activity } });
     }
     return route.continue();
   });
@@ -155,7 +162,7 @@ async function runScenario(viewport, scenario) {
       assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
       assert.equal(await page.locator('#scoreSummary').textContent(), summary);
       console.log(JSON.stringify({ refreshOwnership: 'blocked-other-account', refreshCount: 1, viewport }));
-    } else if (scenario === 'queued-retry' || scenario === 'expired-retry') {
+    } else if (scenario === 'queued-retry' || scenario === 'expired-retry' || scenario === 'unconfirmed-record') {
       assert.equal(await retry.isVisible(), true);
       assert.equal(posts[0].module_id, 'test-prep-quick-check');
       assert.equal(posts[0].item_records.length, 10);
@@ -291,10 +298,10 @@ try {
     args: ['--no-sandbox', '--disable-background-networking'] });
   console.log(`Isolated Chromium ${browser.version()}; loopback static files and synthetic responses only.`);
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
-    for (const scenario of ['queued-retry', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
+    for (const scenario of ['queued-retry', 'unconfirmed-record', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
     for (const scenario of ['signed-out', 'free', 'subscriber', 'administrator', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
   }
-  console.log('Browser smoke: 26/26 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 28/28 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
