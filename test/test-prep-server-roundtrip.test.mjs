@@ -133,6 +133,18 @@ test('Test Prep helper → actual server/SDK → synthetic storage roundtrip', a
       assert.equal(a.api.readPending(ownerA, a.dependencies.storage).length, 0);
       assert.ok((await request('token-a')).data.activities.some(row => row.client_completion_id === saved.report.completion_id));
     });
+    await t.test('history preserves distinct Test Prep completion IDs sharing every summary field', async () => {
+      const inputs = ['123e4567-e89b-42d3-a456-426614174007', '123e4567-e89b-42d3-a456-426614174008']
+        .map((completionId, index) => ({ ...input('quick'), completionId, completedAt: '2026-12-01T12:12:00Z',
+          itemRecords: [{ item_id: `distinct-item-${index}`, first_attempt_correct: true }] }));
+      for (const value of inputs) assert.equal((await a.api.save(value, a.dependencies)).status, 'synced');
+      const history = (await request('token-a')).data.activities;
+      const matches = history.filter(row => inputs.some(value => value.completionId === row.client_completion_id));
+      assert.equal(matches.length, 2, 'Summary deduplication must not hide a distinct saved completion');
+      assert.deepEqual(matches.map(row => row.item_records[0].item_id).sort(), ['distinct-item-0', 'distinct-item-1']);
+      assert.equal(new Set(history.map(row => row.client_completion_id)).size, history.length,
+        'Recent-history/latest-Test-Prep overlap must still render once');
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {
