@@ -1145,7 +1145,7 @@ test('dashboard replays an owned failed Quick Check before fetching account hist
   const context = {
     window: { toluxTestPrepProgress: state.api },
     supabaseClient: state.client,
-    progressRefreshSequence: 0,
+    progressRefreshSequence: 0, AbortController, setTimeout, clearTimeout,
     syncPendingLessonProgress: async () => calls.push('lessons'),
     fetch: async () => {
       assert.equal(state.api.readPending('student-1', state.storage).length, 0);
@@ -1180,7 +1180,7 @@ function dashboardFixture({ session, replay = async () => {}, statuses = [200] }
   const context = {
     window: { toluxTestPrepProgress: { flushPending: () => replay(state) } },
     supabaseClient: state.client,
-    progressRefreshSequence: 0,
+    progressRefreshSequence: 0, AbortController, setTimeout, clearTimeout,
     syncPendingLessonProgress: async () => {},
     fetch: async (url, options) => {
       requests.push(options.headers.Authorization);
