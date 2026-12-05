@@ -1616,10 +1616,23 @@ async function refreshDashboardProgress(session) {
 
   try {
     await window.toluxTestPrepProgress?.flushPending({ client: supabaseClient });
+    const boundedSession = async operation => {
+      let timer;
+      try {
+        return await Promise.race([
+          new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error("Progress session check timed out.")), 15000);
+          }),
+          Promise.resolve().then(operation)
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
+    };
     // Replay can refresh the token. Read the current session before history,
     // and never finish an earlier account's refresh with a different user.
     const currentSession = async () => {
-      const { data, error } = await supabaseClient.auth.getSession();
+      const { data, error } = await boundedSession(() => supabaseClient.auth.getSession());
       const active = error ? null : data?.session;
       if (!ownerId || !active?.access_token || active.user?.id !== ownerId) {
         throw new Error("Progress session changed; sign in again to load your history.");
@@ -1657,7 +1670,7 @@ async function refreshDashboardProgress(session) {
     };
     let { response, data } = await loadHistory(activeSession.access_token);
     if (response.status === 401) {
-      const { error } = await supabaseClient.auth.refreshSession();
+      const { error } = await boundedSession(() => supabaseClient.auth.refreshSession());
       if (error) throw error;
       activeSession = await currentSession();
       ({ response, data } = await loadHistory(activeSession.access_token));
