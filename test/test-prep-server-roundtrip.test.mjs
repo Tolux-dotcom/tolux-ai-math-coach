@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+const source = fs.readFileSync(new URL('../public/assessment-progress.js', import.meta.url), 'utf8');
+const ownerA = '123e4567-e89b-42d3-a456-426614174001';
+const ownerB = '123e4567-e89b-42d3-a456-426614174002';
+const sessionA = { access_token: 'token-a', user: { id: ownerA } };
+const sessionB = { access_token: 'token-b', user: { id: ownerB } };
+
+function progressClient(url, session = sessionA, storageData = new Map()) {
+  let active = session;
+  const client = { auth: { getSession: async () => ({ data: { session: active }, error: null }) } };
+  const storage = { getItem: key => storageData.get(key) ?? null,
+    setItem: (key, value) => storageData.set(key, String(value)) };
+  const requests = [];
+  const fetchImpl = async (path, options) => {
+    assert.equal(path, '/api/lesson-progress');
+    requests.push(JSON.parse(options.body));
+    return fetch(url, options);
+  };
+  const context = vm.createContext({ window: { TOLUX_PUBLIC_CONFIG: {}, localStorage: storage,
+    fetch: fetchImpl }, document: { currentScript: { dataset: { deferReplay: 'true' } } },
+    AbortController, setTimeout, clearTimeout });
+  vm.runInContext(source, context);
+  return { api: context.window.toluxTestPrepProgress, storageData, requests,
+    dependencies: { client, storage, fetchImpl }, setSession: value => { active = value; } };
+}
+
+test('Test Prep helper → actual server/SDK → synthetic storage roundtrip', async t => {
+  // Whitelist env: no production credentials, .env loading or real database connection.
+  const child = spawn(process.execPath, ['--import',
+    new URL('./fixtures/progress-roundtrip-upstream.mjs', import.meta.url).href, 'server.mjs'], {
+    cwd: root, env: { PATH: process.env.PATH, PORT: '0',
+      SUPABASE_AUTH_URL: 'https://progress-roundtrip-qa.supabase.co',
+      SUPABASE_URL: 'https://progress-roundtrip-qa.supabase.co',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_dummy', SUPABASE_SERVICE_ROLE_KEY: 'dummy-server-key' },
+    stdio: ['ignore', 'ignore', 'pipe', 'ipc']
+  });
+  let diagnostics = '';
+  child.stderr.on('data', data => { diagnostics = (diagnostics + data).slice(-2000); });
+  function message(kind, send) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => done(new Error(`Fixture ${kind} timeout: ${diagnostics}`)), 10000);
+      function done(error, value) {
+        clearTimeout(timer); child.off('message', receive); child.off('exit', exited); child.off('error', failed);
+        error ? reject(error) : resolve(value);
+      }
+      function receive(value) { if (value?.kind === kind) done(null, value); }
+      function exited(code) { done(new Error(`Fixture exited ${code}: ${diagnostics}`)); }
+      function failed(error) { done(error); }
+      child.on('message', receive); child.once('exit', exited); child.once('error', failed);
+      if (send) child.send(send);
+    });
+  }
+  const control = (failWrites = false) => message('control', { kind: 'control', failWrites });
+  try {
+    const { port } = await message('ready');
+    const url = `http://127.0.0.1:${port}/api/lesson-progress`;
+    const request = async (token, report) => {
+      const response = await fetch(url, { method: report ? 'POST' : 'GET',
+        headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'Content-Type': 'application/json' },
+        ...(report ? { body: JSON.stringify(report) } : {}), signal: AbortSignal.timeout(10000) });
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      return { status: response.status, data: await response.json() };
+    };
+    const input = modeId => ({ modeId, percent: 80, startedAt: Date.parse('2026-12-01T12:00:00Z'),
+      completedAt: '2026-12-01T12:10:00Z', completionId: `123e4567-e89b-42d3-a456-42661417400${['quick', 'half', 'full'].indexOf(modeId) + 3}`,
+      itemRecords: [{ item_id: 'qa-item-1', first_attempt_correct: true }] });
+    const a = progressClient(url);
+    await t.test('signed-out and invalid tokens cannot read or write progress', async () => {
+      const report = a.api.buildReport(input('quick'));
+      for (const token of [null, 'invalid']) for (const body of [null, report]) {
+        assert.equal((await request(token, body)).status, 401);
+      }
+      const state = await control();
+      assert.equal(state.rows.length, 0);
+      assert.ok(state.calls.every(call => call.path === '/auth/v1/user'));
+    });
+    for (const mode of ['quick', 'half', 'full']) {
+      await t.test(`${mode}: matching server acknowledgement and owner history after simulated sign-in`, async () => {
+        const saved = await a.api.save(input(mode), a.dependencies);
+        assert.equal(saved.status, 'synced', diagnostics);
+        assert.equal(a.api.readPending(ownerA, a.dependencies.storage).length, 0);
+        a.setSession(null);
+        const before = a.requests.length;
+        assert.equal((await a.api.flushPending(a.dependencies)).status, 'signed-out');
+        assert.equal(a.requests.length, before);
+        // A new helper instance models loss of page memory, not actual browser authentication.
+        const reloaded = progressClient(url, sessionA, a.storageData);
+        assert.equal((await reloaded.api.flushPending(reloaded.dependencies)).status, 'empty');
+        const history = await request('token-a');
+        assert.equal(history.status, 200);
+        const activity = history.data.activities.find(row => row.client_completion_id === saved.report.completion_id);
+        assert.equal(activity.module_id, saved.report.module_id);
+        assert.equal(activity.mastery_score, 80);
+        assert.deepEqual(activity.item_records, JSON.parse(JSON.stringify(saved.report.item_records)));
+        assert.equal((await request('token-b')).data.activities.length, 0);
+        a.setSession(sessionA);
+      });
+    }
+    await t.test('untrusted owner fields cannot reassign a completion; repeated writes use owner+completion conflict key', async () => {
+      const report = { ...a.api.buildReport(input('quick')), user_id: ownerB, is_subscriber: false, qa_mode: true };
+      for (let i = 0; i < 2; i++) assert.equal((await request('token-a', report)).status, 200);
+      assert.equal((await control()).rows.length, 3);
+      assert.equal((await request('token-b')).data.activities.length, 0);
+      assert.equal((await request('token-b', { ...report, mastery_score: 60 })).status, 200);
+      const state = await control();
+      assert.equal(state.rows.length, 4);
+      assert.ok(state.rows.filter(row => row.user_id === ownerA).every(row => row.is_subscriber && !row.qa_mode));
+      assert.equal((await request('token-a')).data.activities.find(row => row.module_id === 'test-prep-quick-check').mastery_score, 80);
+      assert.equal((await request('token-b')).data.activities[0].mastery_score, 60);
+    });
+    await t.test('failed backend write retains exact queued report; only original account replays it', async () => {
+      await control(true);
+      const queuedInput = { ...input('quick'), completedAt: '2026-12-01T12:11:00Z',
+        completionId: '123e4567-e89b-42d3-a456-426614174009' };
+      const saved = await a.api.save(queuedInput, a.dependencies);
+      assert.equal(saved.status, 'queued');
+      const bytes = JSON.stringify([...a.storageData]);
+      a.setSession(sessionB);
+      assert.equal((await a.api.flushPending(a.dependencies)).status, 'empty');
+      assert.equal(JSON.stringify([...a.storageData]), bytes);
+      await control(false);
+      a.setSession(sessionA);
+      const result = await a.api.flushPending(a.dependencies);
+      assert.equal(result.synced, 1);
+      assert.deepEqual(a.requests.at(-1), a.requests.at(-2));
+      assert.equal(a.api.readPending(ownerA, a.dependencies.storage).length, 0);
+      assert.ok((await request('token-a')).data.activities.some(row => row.client_completion_id === saved.report.completion_id));
+    });
+    await t.test('history preserves distinct Test Prep completion IDs sharing every summary field', async () => {
+      const inputs = ['123e4567-e89b-42d3-a456-426614174007', '123e4567-e89b-42d3-a456-426614174008']
+        .map((completionId, index) => ({ ...input('quick'), completionId, completedAt: '2026-12-01T12:12:00Z',
+          itemRecords: [{ item_id: `distinct-item-${index}`, first_attempt_correct: true }] }));
+      for (const value of inputs) assert.equal((await a.api.save(value, a.dependencies)).status, 'synced');
+      const history = (await request('token-a')).data.activities;
+      const matches = history.filter(row => inputs.some(value => value.completionId === row.client_completion_id));
+      assert.equal(matches.length, 2, 'Summary deduplication must not hide a distinct saved completion');
+      assert.deepEqual(matches.map(row => row.item_records[0].item_id).sort(), ['distinct-item-0', 'distinct-item-1']);
+      assert.equal(new Set(history.map(row => row.client_completion_id)).size, history.length,
+        'Recent-history/latest-Test-Prep overlap must still render once');
+    });
+    assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
+  } finally {
+    if (child.exitCode === null && child.signalCode === null) {
+      const stopped = once(child, 'exit'); child.kill(); await stopped;
+    }
+  }
+});
