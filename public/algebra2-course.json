@@ -8,31 +8,31 @@
   "content_standard_count": 48,
   "embedded_process_standards": [
     {
-      "teks": "2A.1A",
+      "teks": "A.1A",
       "title": "Real-world applications"
     },
     {
-      "teks": "2A.1B",
+      "teks": "A.1B",
       "title": "Problem-solving and verification"
     },
     {
-      "teks": "2A.1C",
+      "teks": "A.1C",
       "title": "Tool selection"
     },
     {
-      "teks": "2A.1D",
+      "teks": "A.1D",
       "title": "Multiple representations"
     },
     {
-      "teks": "2A.1E",
+      "teks": "A.1E",
       "title": "Create representations"
     },
     {
-      "teks": "2A.1F",
+      "teks": "A.1F",
       "title": "Connect relationships"
     },
     {
-      "teks": "2A.1G",
+      "teks": "A.1G",
       "title": "Precise justification"
     }
   ],
@@ -69,7 +69,7 @@
           "module_id": "alg2-2a-parent-graphs-and-attributes",
           "sequence": 1,
           "teks": [
-            "2A.2A"
+            "A.2A"
           ],
           "title": "Parent graphs and attributes",
           "summary": "Parent graphs and attributes",
@@ -80,7 +80,7 @@
           "module_id": "alg2-2b-write-and-graph-inverses",
           "sequence": 2,
           "teks": [
-            "2A.2B"
+            "A.2B"
           ],
           "title": "Write and graph inverses",
           "summary": "Write and graph inverses",
@@ -91,7 +91,7 @@
           "module_id": "alg2-2c-inverse-relationships-and-restricted-domains",
           "sequence": 3,
           "teks": [
-            "2A.2C"
+            "A.2C"
           ],
           "title": "Inverse relationships and restricted domains",
           "summary": "Inverse relationships and restricted domains",
@@ -102,7 +102,7 @@
           "module_id": "alg2-2d-verify-inverses-by-composition",
           "sequence": 4,
           "teks": [
-            "2A.2D"
+            "A.2D"
           ],
           "title": "Verify inverses by composition",
           "summary": "Verify inverses by composition",
@@ -121,7 +121,7 @@
           "module_id": "alg2-3a-model-three-variable-and-nonlinear-systems",
           "sequence": 1,
           "teks": [
-            "2A.3A"
+            "A.3A"
           ],
           "title": "Model three-variable and nonlinear systems",
           "summary": "Model three-variable and nonlinear systems",
@@ -132,7 +132,7 @@
           "module_id": "alg2-3b-solve-three-variable-linear-systems",
           "sequence": 2,
           "teks": [
-            "2A.3B"
+            "A.3B"
           ],
           "title": "Solve three-variable linear systems",
           "summary": "Solve three-variable linear systems",
@@ -143,7 +143,7 @@
           "module_id": "alg2-3c-solve-linear-quadratic-systems",
           "sequence": 3,
           "teks": [
-            "2A.3C"
+            "A.3C"
           ],
           "title": "Solve linear-quadratic systems",
           "summary": "Solve linear-quadratic systems",
@@ -154,7 +154,7 @@
           "module_id": "alg2-3d-evaluate-nonlinear-system-solutions",
           "sequence": 4,
           "teks": [
-            "2A.3D"
+            "A.3D"
           ],
           "title": "Evaluate nonlinear system solutions",
           "summary": "Evaluate nonlinear system solutions",
@@ -165,7 +165,7 @@
           "module_id": "alg2-3e-model-linear-inequality-systems",
           "sequence": 5,
           "teks": [
-            "2A.3E"
+            "A.3E"
           ],
           "title": "Model linear inequality systems",
           "summary": "Model linear inequality systems",
@@ -176,7 +176,7 @@
           "module_id": "alg2-3f-solve-linear-inequality-systems",
           "sequence": 6,
           "teks": [
-            "2A.3F"
+            "A.3F"
           ],
           "title": "Solve linear inequality systems",
           "summary": "Solve linear inequality systems",
@@ -187,7 +187,7 @@
           "module_id": "alg2-3g-interpret-feasible-solutions",
           "sequence": 7,
           "teks": [
-            "2A.3G"
+            "A.3G"
           ],
           "title": "Interpret feasible solutions",
           "summary": "Interpret feasible solutions",
@@ -206,7 +206,7 @@
           "module_id": "alg2-4a-quadratics-from-three-points",
           "sequence": 1,
           "teks": [
-            "2A.4A"
+            "A.4A"
           ],
           "title": "Quadratics from three points",
           "summary": "Quadratics from three points",
@@ -217,7 +217,7 @@
           "module_id": "alg2-4b-parabolas-from-geometric-attributes",
           "sequence": 2,
           "teks": [
-            "2A.4B"
+            "A.4B"
           ],
           "title": "Parabolas from geometric attributes",
           "summary": "Parabolas from geometric attributes",
@@ -228,7 +228,7 @@
           "module_id": "alg2-4c-square-root-transformations",
           "sequence": 3,
           "teks": [
-            "2A.4C"
+            "A.4C"
           ],
           "title": "Square root transformations",
           "summary": "Square root transformations",
@@ -239,7 +239,7 @@
           "module_id": "alg2-4d-convert-to-vertex-form",
           "sequence": 4,
           "teks": [
-            "2A.4D"
+            "A.4D"
           ],
           "title": "Convert to vertex form",
           "summary": "Convert to vertex form",
@@ -250,7 +250,7 @@
           "module_id": "alg2-4e-fit-quadratic-and-square-root-models",
           "sequence": 5,
           "teks": [
-            "2A.4E"
+            "A.4E"
           ],
           "title": "Fit quadratic and square root models",
           "summary": "Fit quadratic and square root models",
@@ -261,7 +261,7 @@
           "module_id": "alg2-4f-solve-quadratic-and-square-root-equations",
           "sequence": 6,
           "teks": [
-            "2A.4F"
+            "A.4F"
           ],
           "title": "Solve quadratic and square root equations",
           "summary": "Solve quadratic and square root equations",
@@ -272,7 +272,7 @@
           "module_id": "alg2-4g-check-extraneous-radical-solutions",
           "sequence": 7,
           "teks": [
-            "2A.4G"
+            "A.4G"
           ],
           "title": "Check extraneous radical solutions",
           "summary": "Check extraneous radical solutions",
@@ -283,7 +283,7 @@
           "module_id": "alg2-4h-solve-quadratic-inequalities",
           "sequence": 8,
           "teks": [
-            "2A.4H"
+            "A.4H"
           ],
           "title": "Solve quadratic inequalities",
           "summary": "Solve quadratic inequalities",
@@ -302,7 +302,7 @@
           "module_id": "alg2-5a-transform-exponential-and-logarithmic-graphs",
           "sequence": 1,
           "teks": [
-            "2A.5A"
+            "A.5A"
           ],
           "title": "Transform exponential and logarithmic graphs",
           "summary": "Transform exponential and logarithmic graphs",
@@ -313,7 +313,7 @@
           "module_id": "alg2-5b-model-exponential-and-logarithmic-relationships",
           "sequence": 2,
           "teks": [
-            "2A.5B"
+            "A.5B"
           ],
           "title": "Model exponential and logarithmic relationships",
           "summary": "Model exponential and logarithmic relationships",
@@ -324,7 +324,7 @@
           "module_id": "alg2-5c-convert-exponential-and-logarithmic-forms",
           "sequence": 3,
           "teks": [
-            "2A.5C"
+            "A.5C"
           ],
           "title": "Convert exponential and logarithmic forms",
           "summary": "Convert exponential and logarithmic forms",
@@ -335,7 +335,7 @@
           "module_id": "alg2-5d-solve-exponential-and-logarithmic-equations",
           "sequence": 4,
           "teks": [
-            "2A.5D"
+            "A.5D"
           ],
           "title": "Solve exponential and logarithmic equations",
           "summary": "Solve exponential and logarithmic equations",
@@ -346,7 +346,7 @@
           "module_id": "alg2-5e-check-logarithmic-solutions",
           "sequence": 5,
           "teks": [
-            "2A.5E"
+            "A.5E"
           ],
           "title": "Check logarithmic solutions",
           "summary": "Check logarithmic solutions",
@@ -365,7 +365,7 @@
           "module_id": "alg2-6a-cubic-and-cube-root-transformations",
           "sequence": 1,
           "teks": [
-            "2A.6A"
+            "A.6A"
           ],
           "title": "Cubic and cube root transformations",
           "summary": "Cubic and cube root transformations",
@@ -376,7 +376,7 @@
           "module_id": "alg2-6b-solve-cube-root-equations",
           "sequence": 2,
           "teks": [
-            "2A.6B"
+            "A.6B"
           ],
           "title": "Solve cube root equations",
           "summary": "Solve cube root equations",
@@ -387,7 +387,7 @@
           "module_id": "alg2-6c-absolute-value-transformations",
           "sequence": 3,
           "teks": [
-            "2A.6C"
+            "A.6C"
           ],
           "title": "Absolute value transformations",
           "summary": "Absolute value transformations",
@@ -398,7 +398,7 @@
           "module_id": "alg2-6d-model-absolute-value-equations",
           "sequence": 4,
           "teks": [
-            "2A.6D"
+            "A.6D"
           ],
           "title": "Model absolute value equations",
           "summary": "Model absolute value equations",
@@ -409,7 +409,7 @@
           "module_id": "alg2-6e-solve-absolute-value-equations",
           "sequence": 5,
           "teks": [
-            "2A.6E"
+            "A.6E"
           ],
           "title": "Solve absolute value equations",
           "summary": "Solve absolute value equations",
@@ -420,7 +420,7 @@
           "module_id": "alg2-6f-solve-absolute-value-inequalities",
           "sequence": 6,
           "teks": [
-            "2A.6F"
+            "A.6F"
           ],
           "title": "Solve absolute value inequalities",
           "summary": "Solve absolute value inequalities",
@@ -431,7 +431,7 @@
           "module_id": "alg2-6g-reciprocal-graph-transformations",
           "sequence": 7,
           "teks": [
-            "2A.6G"
+            "A.6G"
           ],
           "title": "Reciprocal graph transformations",
           "summary": "Reciprocal graph transformations",
@@ -442,7 +442,7 @@
           "module_id": "alg2-6h-model-rational-equations",
           "sequence": 8,
           "teks": [
-            "2A.6H"
+            "A.6H"
           ],
           "title": "Model rational equations",
           "summary": "Model rational equations",
@@ -453,7 +453,7 @@
           "module_id": "alg2-6i-solve-rational-equations",
           "sequence": 9,
           "teks": [
-            "2A.6I"
+            "A.6I"
           ],
           "title": "Solve rational equations",
           "summary": "Solve rational equations",
@@ -464,7 +464,7 @@
           "module_id": "alg2-6j-check-rational-solutions",
           "sequence": 10,
           "teks": [
-            "2A.6J"
+            "A.6J"
           ],
           "title": "Check rational solutions",
           "summary": "Check rational solutions",
@@ -475,7 +475,7 @@
           "module_id": "alg2-6k-rational-asymptotes-and-restrictions",
           "sequence": 11,
           "teks": [
-            "2A.6K"
+            "A.6K"
           ],
           "title": "Rational asymptotes and restrictions",
           "summary": "Rational asymptotes and restrictions",
@@ -486,7 +486,7 @@
           "module_id": "alg2-6l-inverse-variation",
           "sequence": 12,
           "teks": [
-            "2A.6L"
+            "A.6L"
           ],
           "title": "Inverse variation",
           "summary": "Inverse variation",
@@ -505,7 +505,7 @@
           "module_id": "alg2-7a-complex-arithmetic",
           "sequence": 1,
           "teks": [
-            "2A.7A"
+            "A.7A"
           ],
           "title": "Complex arithmetic",
           "summary": "Complex arithmetic",
@@ -516,7 +516,7 @@
           "module_id": "alg2-7b-polynomial-arithmetic",
           "sequence": 2,
           "teks": [
-            "2A.7B"
+            "A.7B"
           ],
           "title": "Polynomial arithmetic",
           "summary": "Polynomial arithmetic",
@@ -527,7 +527,7 @@
           "module_id": "alg2-7c-polynomial-division",
           "sequence": 3,
           "teks": [
-            "2A.7C"
+            "A.7C"
           ],
           "title": "Polynomial division",
           "summary": "Polynomial division",
@@ -538,7 +538,7 @@
           "module_id": "alg2-7d-linear-factors-of-cubic-and-quartic-functions",
           "sequence": 4,
           "teks": [
-            "2A.7D"
+            "A.7D"
           ],
           "title": "Linear factors of cubic and quartic functions",
           "summary": "Linear factors of cubic and quartic functions",
@@ -549,7 +549,7 @@
           "module_id": "alg2-7e-advanced-polynomial-factoring",
           "sequence": 5,
           "teks": [
-            "2A.7E"
+            "A.7E"
           ],
           "title": "Advanced polynomial factoring",
           "summary": "Advanced polynomial factoring",
@@ -560,7 +560,7 @@
           "module_id": "alg2-7f-rational-expression-operations",
           "sequence": 6,
           "teks": [
-            "2A.7F"
+            "A.7F"
           ],
           "title": "Rational expression operations",
           "summary": "Rational expression operations",
@@ -571,7 +571,7 @@
           "module_id": "alg2-7g-equivalent-variable-radicals",
           "sequence": 7,
           "teks": [
-            "2A.7G"
+            "A.7G"
           ],
           "title": "Equivalent variable radicals",
           "summary": "Equivalent variable radicals",
@@ -582,7 +582,7 @@
           "module_id": "alg2-7h-rational-exponent-equations",
           "sequence": 8,
           "teks": [
-            "2A.7H"
+            "A.7H"
           ],
           "title": "Rational exponent equations",
           "summary": "Rational exponent equations",
@@ -593,7 +593,7 @@
           "module_id": "alg2-7i-domain-and-range-notation",
           "sequence": 9,
           "teks": [
-            "2A.7I"
+            "A.7I"
           ],
           "title": "Domain and range notation",
           "summary": "Domain and range notation",
@@ -612,7 +612,7 @@
           "module_id": "alg2-8a-choose-a-model",
           "sequence": 1,
           "teks": [
-            "2A.8A"
+            "A.8A"
           ],
           "title": "Choose a model",
           "summary": "Choose a model",
@@ -623,7 +623,7 @@
           "module_id": "alg2-8b-linear-quadratic-and-exponential-regression",
           "sequence": 2,
           "teks": [
-            "2A.8B"
+            "A.8B"
           ],
           "title": "Linear, quadratic and exponential regression",
           "summary": "Linear, quadratic and exponential regression",
@@ -634,7 +634,7 @@
           "module_id": "alg2-8c-predict-and-evaluate-with-models",
           "sequence": 3,
           "teks": [
-            "2A.8C"
+            "A.8C"
           ],
           "title": "Predict and evaluate with models",
           "summary": "Predict and evaluate with models",

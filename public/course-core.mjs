@@ -81,7 +81,7 @@ export function validateCourseCatalog(catalog) {
     if (!module.module_id) errors.push("Every course module needs a module_id."); else if (moduleIds.has(module.module_id)) errors.push(`Duplicate module_id: ${module.module_id}.`); else moduleIds.add(module.module_id);
     if (!module.title) errors.push(`Module ${module.module_id || "(unknown)"} needs a title.`);
     if (!Array.isArray(module.teks) || module.teks.length !== 1) { errors.push(`Module ${module.module_id || "(unknown)"} must map to one content standard.`); continue; }
-    const [teks] = module.teks; if (!TEKS_PATTERN.test(teks) || /^A\.1[A-G]$/.test(teks)) errors.push(`Invalid Algebra 1 content standard: ${teks}.`); if (contentStandards.has(teks)) errors.push(`Duplicate content standard: ${teks}.`); contentStandards.add(teks);
+    const [teks] = module.teks; if (!TEKS_PATTERN.test(teks) || /^A\.1[A-G]$/.test(teks)) errors.push(`Invalid content standard: ${teks}.`); if (contentStandards.has(teks)) errors.push(`Duplicate content standard: ${teks}.`); contentStandards.add(teks);
     if (!Array.isArray(module.available_modes)) errors.push(`Module ${module.module_id} needs available_modes.`);
     if (module.available_modes?.includes("lesson") && !module.lesson_path) errors.push(`Lesson module ${module.module_id} needs a lesson_path.`);
   }
