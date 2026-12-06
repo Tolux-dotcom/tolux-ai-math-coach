@@ -1,0 +1,78 @@
+{
+  "module_id": "alg2-2c-inverse-relationships-and-restricted-domains",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": ["A.2C"],
+  "title": "Inverse Relationships and Restricted Domains",
+  "student_objective": "I can explain quadratic-square root and exponential-logarithmic inverse pairs and identify how domain restrictions change their ranges.",
+  "teacher_objective": "Check whether students distinguish inverse pairs from reciprocal operations, restrict a quadratic to make it one-to-one, and exchange domain and range correctly.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": ["A2C-D01", "A2C-D02", "A2C-D03"],
+    "guided_item_ids": ["A2C-G01", "A2C-G02", "A2C-G03", "A2C-G04"],
+    "independent_item_ids": ["A2C-P01", "A2C-P02", "A2C-P03", "A2C-P04", "A2C-P05"],
+    "mastery_item_ids": ["A2C-M01", "A2C-M02", "A2C-M03", "A2C-M04", "A2C-M05"],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {"step": 1, "type": "prerequisite_diagnostic", "label": "Inverse readiness"},
+    {"step": 2, "type": "concept", "label": "Connect each inverse pair"},
+    {"step": 3, "type": "worked_examples", "label": "Set and analyze the domain"},
+    {"step": 4, "type": "guided_practice", "label": "Choose the right restriction"},
+    {"step": 5, "type": "independent_practice", "label": "Work with both inverse pairs"},
+    {"step": 6, "type": "mastery_check", "label": "Check your understanding"},
+    {"step": 7, "type": "remediation_or_complete", "label": "Review or move ahead"}
+  ],
+  "concept_cards": [
+    {"id":"A2C-C01","title":"A quadratic needs a restricted domain","content":"On all real numbers, f(x)=x² is not one-to-one: f(2)=4 and f(−2)=4. Its inverse relation y=±√x is not a function. Restrict the original domain to x≥0 to get f⁻¹(x)=√x, or restrict it to x≤0 to get f⁻¹(x)=−√x."},
+    {"id":"A2C-C02","title":"A restriction sets the inverse range","content":"If f(x)=x² is restricted to x≥0, then its domain is [0,∞) and its range is [0,∞). Its inverse f⁻¹(x)=√x has domain [0,∞) and range [0,∞). With the restriction x≤0, the inverse is −√x; its range is (−∞,0]."},
+    {"id":"A2C-C03","title":"Exponential and logarithmic functions undo each other","content":"For f(x)=2ˣ, the inverse is f⁻¹(x)=log₂(x). The exponential has domain all real numbers and range y>0. The logarithm has domain x>0 and range all real numbers. The inverse swaps the original domain and range."},
+    {"id":"A2C-C04","title":"Both inverse pairs reflect across y=x","content":"When you exchange x and y, points swap coordinates, so a function and its inverse reflect across y=x. For the quadratic pair, the selected half of the parabola reflects to a square-root graph. For the exponential pair, the exponential curve reflects to its logarithm. The domain and range restrictions travel with that reflection."}
+  ],
+  "inverse_graphs": [
+    {
+      "title":"Quadratic restricted to x≥0 and its square-root inverse",
+      "function_label":"f(x)=x², x≥0",
+      "inverse_label":"f⁻¹(x)=√x",
+      "x_min":0,"x_max":4,"y_min":0,"y_max":4,
+      "function_points":[{"x":0,"y":0},{"x":0.5,"y":0.25},{"x":1,"y":1},{"x":1.5,"y":2.25},{"x":2,"y":4}],
+      "inverse_points":[{"x":0,"y":0},{"x":0.25,"y":0.5},{"x":1,"y":1},{"x":2.25,"y":1.5},{"x":4,"y":2}]
+    },
+    {
+      "title":"Exponential and logarithmic inverse pair",
+      "function_label":"f(x)=2ˣ",
+      "inverse_label":"f⁻¹(x)=log₂(x)",
+      "x_min":-2,"x_max":4,"y_min":-2,"y_max":4,
+      "function_points":[{"x":-2,"y":0.25},{"x":-1,"y":0.5},{"x":0,"y":1},{"x":1,"y":2},{"x":2,"y":4}],
+      "inverse_points":[{"x":0.25,"y":-2},{"x":0.5,"y":-1},{"x":1,"y":0},{"x":2,"y":1},{"x":4,"y":2}]
+    }
+  ],
+  "items": [
+    {"id":"A2C-D01","type":"diagnostic","difficulty":"Foundational","prompt":"For f(x)=x² on all real numbers, do inputs 2 and −2 have the same output? Answer yes or no.","answer_key":"yes","accepted_answers":["yes","yes, they do"],"diagnostic_tag":"quadratic_not_one_to_one","critical_misconception":true,"hint_steps":["Evaluate each input.","Square both 2 and −2.","Both outputs are 4, so yes."],"solution_steps":[{"equation":"f(2)=4","explanation":"Two squared is 4."},{"equation":"f(−2)=4","explanation":"Negative two squared is also 4."},{"equation":"same output","explanation":"The unrestricted quadratic is not one-to-one."}]},
+    {"id":"A2C-D02","type":"diagnostic","difficulty":"Grade-level","prompt":"If f(x)=x² is restricted to x≥0, what is f⁻¹(x)?","answer_key":"√x","accepted_answers":["sqrt(x)","square root of x"],"diagnostic_tag":"quadratic_square_root_pair","hint_steps":["The restriction keeps only the right half of the parabola.","A nonnegative input has one nonnegative square root.","The inverse is √x."],"solution_steps":[{"equation":"y=x², x≥0","explanation":"Use only the nonnegative half of the quadratic."},{"equation":"x=y², y≥0","explanation":"Swap x and y; the original restriction means y is nonnegative."},{"equation":"y=√x","explanation":"Choose the nonnegative square root."}]},
+    {"id":"A2C-D03","type":"diagnostic","difficulty":"Grade-level","prompt":"What is the domain of f⁻¹(x)=log₂(x)? Answer as an inequality.","answer_key":"x>0","accepted_answers":["x > 0","positive x"],"diagnostic_tag":"logarithm_domain","hint_steps":["The input to a logarithm must be positive.","The log graph has a vertical boundary at x=0.","Its domain is x>0."],"solution_steps":[{"equation":"log₂(x) is defined only for x>0","explanation":"A logarithm requires a positive input."},{"equation":"domain: x>0","explanation":"This is the range restriction of 2ˣ, exchanged with its domain."}]},
+    {"id":"A2C-L01","type":"worked_example","difficulty":"Grade-level","prompt":"Find the inverse of f(x)=x² when its domain is restricted to x≥0. State the inverse domain and range.","answer_key":"f⁻¹(x)=√x; domain x≥0; range y≥0","accepted_answers":["sqrt(x); domain x>=0; range y>=0","inverse sqrt(x), domain nonnegative, range nonnegative"],"solution_steps":[{"equation":"y=x², x≥0","explanation":"The restriction makes the quadratic one-to-one."},{"equation":"x=y², y≥0","explanation":"Swap x and y; y inherits the original nonnegative domain."},{"equation":"y=√x","explanation":"The inverse is the nonnegative square root."},{"equation":"domain x≥0; range y≥0","explanation":"The inverse's domain and range are the original function's range and domain."}]},
+    {"id":"A2C-L02","type":"worked_example","difficulty":"Grade-level","prompt":"Find the inverse of f(x)=x² when its domain is restricted to x≤0.","answer_key":"-√x","accepted_answers":["−sqrt(x)","negative square root of x","-sqrt(x)"],"solution_steps":[{"equation":"y=x², x≤0","explanation":"Use only the nonpositive half of the parabola."},{"equation":"x=y², y≤0","explanation":"Swap x and y; y must keep the original nonpositive restriction."},{"equation":"y=−√x","explanation":"Choose the negative square-root branch."}]},
+    {"id":"A2C-L03","type":"worked_example","difficulty":"Challenging","prompt":"For f(x)=2ˣ, write its inverse and state the domain and range of both functions.","answer_key":"inverse log₂(x); f domain all real, range y>0; inverse domain x>0, range all real","accepted_answers":["log2(x); f domain all real range y>0; inverse domain x>0 range all real","f inverse log₂(x); original domain real, original range positive; inverse domain positive, inverse range real"],"solution_steps":[{"equation":"y=2ˣ","explanation":"Start with the exponential function."},{"equation":"x=2ʸ","explanation":"Exchange x and y."},{"equation":"y=log₂(x)","explanation":"Rewrite in logarithmic form."},{"equation":"f domain R; f range y>0","explanation":"Any real exponent is allowed, and a positive-base exponential is positive."},{"equation":"inverse domain x>0; inverse range R","explanation":"The inverse's domain and range exchange with the original range and domain."}]},
+    {"id":"A2C-G01","type":"guided_practice","difficulty":"Foundational","prompt":"What domain restriction makes f(x)=x² one-to-one using the right half of its graph?","answer_key":"x≥0","accepted_answers":["x>=0","nonnegative x"],"diagnostic_tag":"quadratic_restriction","hint_steps":["Keep only the right half of the parabola.","The vertex is at x=0.","The kept inputs satisfy x≥0."],"solution_steps":[{"equation":"x≥0","explanation":"The right half uses nonnegative x-values."},{"equation":"one-to-one","explanation":"Each output on this half comes from one input."}]},
+    {"id":"A2C-G02","type":"guided_practice","difficulty":"Grade-level","prompt":"For f(x)=x² with domain x≥0, what is the range of f⁻¹(x)?","answer_key":"y≥0","accepted_answers":["y>=0","nonnegative y"],"diagnostic_tag":"restriction_range","hint_steps":["The inverse is √x.","A principal square root never gives a negative result.","So the inverse range is y≥0."],"solution_steps":[{"equation":"f⁻¹(x)=√x","explanation":"Use the inverse from the restricted quadratic."},{"equation":"y≥0","explanation":"The inverse outputs are nonnegative."}]},
+    {"id":"A2C-G03","type":"guided_practice","difficulty":"Grade-level","prompt":"What is the range of f(x)=10ˣ? Answer as an inequality.","answer_key":"y>0","accepted_answers":["y > 0","positive y"],"diagnostic_tag":"exponential_range","hint_steps":["A positive base raised to any real power stays positive.","The graph approaches zero but never reaches it.","Its range is y>0."],"solution_steps":[{"equation":"10ˣ>0","explanation":"Exponential outputs are always positive."},{"equation":"range y>0","explanation":"Zero is not included."}]},
+    {"id":"A2C-G04","type":"guided_practice","difficulty":"Challenging","prompt":"What is the range of f(x)=log₁₀(x)? Answer using words.","answer_key":"all real numbers","accepted_answers":["all real numbers","all real"],"diagnostic_tag":"logarithm_range","hint_steps":["The logarithm is the inverse of 10ˣ.","The exponential domain is all real numbers.","That becomes the logarithm's range."],"solution_steps":[{"equation":"domain of 10ˣ = R","explanation":"Any real exponent is allowed."},{"equation":"range of log₁₀(x) = R","explanation":"The inverse exchanges domain and range."}]},
+    {"id":"A2C-P01","type":"independent_practice","difficulty":"Foundational","prompt":"If f(x)=x² is restricted to x≤0, what is the range of f⁻¹(x)?","answer_key":"y≤0","accepted_answers":["y<=0","nonpositive y"],"diagnostic_tag":"negative_branch_range","hint_steps":["The inverse is −√x.","The negative square-root branch has nonpositive outputs.","So y≤0."],"solution_steps":[{"equation":"f⁻¹(x)=−√x","explanation":"The original domain restriction selects the negative branch."},{"equation":"range y≤0","explanation":"Every inverse output is nonpositive."}]},
+    {"id":"A2C-P02","type":"independent_practice","difficulty":"Grade-level","prompt":"What is the domain of f⁻¹(x)=log₁₀(x)?","answer_key":"x>0","accepted_answers":["positive x","x > 0"],"diagnostic_tag":"logarithm_domain","hint_steps":["The input to log₁₀ must be positive.","Zero and negative values are not allowed.","The domain is x>0."],"solution_steps":[{"equation":"x>0","explanation":"A logarithm requires a positive argument."}]},
+    {"id":"A2C-P03","type":"independent_practice","difficulty":"Grade-level","prompt":"If f(x)=2ˣ and g(x)=log₂(x), what is g(8)?","answer_key":"3","diagnostic_tag":"log_evaluation","hint_steps":["Ask what power of 2 equals 8.","2³=8.","So log₂(8)=3."],"solution_steps":[{"equation":"2³=8","explanation":"The logarithm gives the exponent."},{"equation":"log₂(8)=3","explanation":"The log and exponential undo one another."}]},
+    {"id":"A2C-P04","type":"independent_practice","difficulty":"Challenging","prompt":"For f(x)=x² restricted to x≥0, what is f⁻¹(16)?","answer_key":"4","diagnostic_tag":"restricted_quadratic_inverse_value","hint_steps":["The inverse is √x.","Evaluate √16.","Use the nonnegative output because the original domain was x≥0."],"solution_steps":[{"equation":"f⁻¹(x)=√x","explanation":"The restriction selects the positive square-root branch."},{"equation":"f⁻¹(16)=4","explanation":"The inverse output is nonnegative."}]},
+    {"id":"A2C-P05","type":"independent_practice","difficulty":"Challenging","prompt":"For f(x)=2ˣ, state its domain and range using words.","answer_key":"domain all real numbers; range positive real numbers","accepted_answers":["domain all real range positive","domain real numbers range y>0"],"diagnostic_tag":"exponential_domain_range","hint_steps":["Any real x can be an exponent.","Powers of 2 are always positive.","The domain is all reals and the range is positive reals."],"solution_steps":[{"equation":"domain: R","explanation":"Every real exponent is allowed."},{"equation":"range: y>0","explanation":"The exponential output is positive and never zero."}]},
+    {"id":"A2C-M01","type":"mastery_check","difficulty":"Foundational","prompt":"For f(x)=x² restricted to x≥0, what is the inverse?","answer_key":"√x","accepted_answers":["sqrt(x)","square root of x"],"diagnostic_tag":"quadratic_square_root_pair","solution_steps":[{"equation":"y=x², x≥0","explanation":"The restriction makes f one-to-one."},{"equation":"x=y², y≥0","explanation":"Swap variables and retain the restriction."},{"equation":"f⁻¹(x)=√x","explanation":"The inverse is the principal square root."}]},
+    {"id":"A2C-M02","type":"mastery_check","difficulty":"Grade-level","prompt":"For f(x)=x² restricted to x≤0, what is the inverse?","answer_key":"-√x","accepted_answers":["−sqrt(x)","-sqrt(x)"],"diagnostic_tag":"negative_quadratic_branch","critical_misconception":true,"solution_steps":[{"equation":"x=y², y≤0","explanation":"The original restriction selects nonpositive inverse outputs."},{"equation":"f⁻¹(x)=−√x","explanation":"Use the negative square-root branch."}]},
+    {"id":"A2C-M03","type":"mastery_check","difficulty":"Grade-level","prompt":"What is the domain of g(x)=log₂(x)?","answer_key":"x>0","accepted_answers":["positive x","x > 0"],"diagnostic_tag":"logarithm_domain","solution_steps":[{"equation":"x>0","explanation":"A logarithm's input must be positive."}]},
+    {"id":"A2C-M04","type":"mastery_check","difficulty":"Challenging","prompt":"For f(x)=2ˣ and f⁻¹(x)=log₂(x), what is the range of f and the domain of f⁻¹?","answer_key":"range y>0; inverse domain x>0","accepted_answers":["range positive; inverse domain positive","range y>0; domain x>0"],"diagnostic_tag":"inverse_domain_range_exchange","solution_steps":[{"equation":"range of 2ˣ: y>0","explanation":"Exponential values are positive."},{"equation":"domain of log₂(x): x>0","explanation":"The inverse's domain matches the original range."}]},
+    {"id":"A2C-M05","type":"mastery_check","difficulty":"Challenging","prompt":"Is f(x)=x² one-to-one on all real numbers, so that its inverse relation is a function? Answer yes or no.","answer_key":"no","accepted_answers":["no","no, it is not"],"diagnostic_tag":"quadratic_not_one_to_one","critical_misconception":true,"solution_steps":[{"equation":"f(2)=4 and f(−2)=4","explanation":"Two different inputs produce the same output."},{"equation":"not one-to-one","explanation":"Its unrestricted inverse relation would produce two square-root values."}]}
+  ]
+}

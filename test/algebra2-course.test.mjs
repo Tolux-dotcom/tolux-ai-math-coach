@@ -38,7 +38,9 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const modules = flattenCourseModules(catalog);
   const firstModule = findCourseModule(catalog, "alg2-2a-parent-graphs-and-attributes");
   const secondModule = findCourseModule(catalog, "alg2-2b-write-and-graph-inverses");
-  const remaining = modules.filter(module => ![firstModule.module_id, secondModule.module_id].includes(module.module_id));
+  const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id];
+  const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
   assert.equal(firstModule.status, "available");
@@ -48,6 +50,10 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   assert.equal(secondModule.status, "available");
   assert.equal(secondModule.lesson_path, "/algebra2-2b-write-and-graph-inverses.json");
   assert.deepEqual(secondModule.available_modes, ["lesson"]);
+  assert.equal(thirdModule.teks[0], "A.2C");
+  assert.equal(thirdModule.status, "available");
+  assert.equal(thirdModule.lesson_path, "/algebra2-2c-inverse-relationships-and-restricted-domains.json");
+  assert.deepEqual(thirdModule.available_modes, ["lesson"]);
   assert.ok(remaining.every(module => module.status === "planned"));
   assert.ok(remaining.every(module => module.available_modes.length === 0));
 });
@@ -65,6 +71,23 @@ test("A.2B lesson validates inverse notation, reflection, and mastery", async ()
   const visual = lesson.inverse_graphs[0];
   assert.deepEqual(visual.function_points.map(({x,y}) => [x,y]), visual.inverse_points.map(({x,y}) => [y,x]));
   assert.ok(visual.function_points.every(point => point.x >= visual.x_min && point.x <= visual.x_max && point.y >= visual.y_min && point.y <= visual.y_max));
+});
+
+test("A.2C lesson teaches the two required inverse pairs and domain restrictions", async () => {
+  const lesson = JSON.parse(
+    await readFile(new URL("../public/algebra2-2c-inverse-relationships-and-restricted-domains.json", import.meta.url), "utf8")
+  );
+
+  assert.deepEqual(validateLessonModule(lesson), []);
+  assert.equal(lesson.items.length, 20);
+  assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5);
+  assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)));
+  assert.equal(lesson.inverse_graphs.length, 2);
+  for (const graph of lesson.inverse_graphs) {
+    assert.deepEqual(graph.function_points.map(({x,y}) => [x,y]), graph.inverse_points.map(({x,y}) => [y,x]));
+  }
+  assert.match(lesson.items.find(item => item.id === "A2C-L01").answer_key, /√x/);
+  assert.match(lesson.items.find(item => item.id === "A2C-L03").answer_key, /log₂/);
 });
 
 test("A.2A lesson validates and includes every required lesson stage", async () => {
