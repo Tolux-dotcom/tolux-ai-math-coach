@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6d-model-absolute-value-equations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6D"
+  ],
+  "title": "Model Absolute Value Equations",
+  "student_objective": "I can formulate an absolute-value equation to represent a real situation involving a fixed distance or difference.",
+  "teacher_objective": "Assess learners' ability to formulate an absolute-value equation to represent a real situation involving a fixed distance or difference.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6D-D01",
+      "A6D-D02",
+      "A6D-D03"
+    ],
+    "guided_item_ids": [
+      "A6D-G01",
+      "A6D-G02",
+      "A6D-G03",
+      "A6D-G04"
+    ],
+    "independent_item_ids": [
+      "A6D-P01",
+      "A6D-P02",
+      "A6D-P03",
+      "A6D-P04",
+      "A6D-P05"
+    ],
+    "mastery_item_ids": [
+      "A6D-M01",
+      "A6D-M02",
+      "A6D-M03",
+      "A6D-M04",
+      "A6D-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6D-C01",
+      "title": "Absolute value represents distance",
+      "content": "|x−a| is the distance between x and a on a number line."
+    },
+    {
+      "id": "A6D-C02",
+      "title": "Translate a fixed difference",
+      "content": "“Exactly r units from a” becomes |x−a|=r."
+    },
+    {
+      "id": "A6D-C03",
+      "title": "Define variables and units",
+      "content": "Name the unknown and preserve the situation's units and reference value."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6D-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A number x is exactly 4 units from 7. Write an equation.",
+      "answer_key": "|x−7|=4",
+      "diagnostic_tag": "a6d_d",
+      "solution_steps": [
+        {
+          "equation": "|x−7|=4",
+          "explanation": "Absolute value measures distance from 7."
+        }
+      ]
+    },
+    {
+      "id": "A6D-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A number n is 5 units from −2. Model the condition.",
+      "answer_key": "|n+2|=5",
+      "diagnostic_tag": "a6d_d",
+      "solution_steps": [
+        {
+          "equation": "|n+2|=5",
+          "explanation": "Distance is measured from −2."
+        }
+      ]
+    },
+    {
+      "id": "A6D-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "A value t is exactly 4 units from 10. Write an equation.",
+      "answer_key": "|t−10|=4",
+      "diagnostic_tag": "a6d_d",
+      "solution_steps": [
+        {
+          "equation": "|t−10|=4",
+          "explanation": "The equation represents both sides of the reference value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A location x is exactly 3 miles from mile marker 2. Model it.",
+      "answer_key": "|x−2|=3",
+      "diagnostic_tag": "a6d_l",
+      "hint_steps": [
+        "Subtract positions and take the absolute value.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|x−2|=3",
+          "explanation": "Subtract positions and take the absolute value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A temperature T differs from 68°F by exactly 7°F. Write an equation.",
+      "answer_key": "|T−68|=7",
+      "diagnostic_tag": "a6d_l",
+      "hint_steps": [
+        "The magnitude of the difference is 7 degrees.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|T−68|=7",
+          "explanation": "The magnitude of the difference is 7 degrees."
+        }
+      ]
+    },
+    {
+      "id": "A6D-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A runner's time t is exactly 2 seconds from 14 seconds. Model it.",
+      "answer_key": "|t−14|=2",
+      "diagnostic_tag": "a6d_l",
+      "hint_steps": [
+        "The equation represents a time 2 seconds above or below 14.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|t−14|=2",
+          "explanation": "The equation represents a time 2 seconds above or below 14."
+        }
+      ]
+    },
+    {
+      "id": "A6D-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A diver is exactly 12 feet from sea level. Write an equation for elevation h.",
+      "answer_key": "|h|=12",
+      "diagnostic_tag": "a6d_g",
+      "hint_steps": [
+        "Distance from zero is the absolute value.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|h|=12",
+          "explanation": "Distance from zero is the absolute value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A quantity q is 1 unit from −5. Model the relationship.",
+      "answer_key": "|q+5|=1",
+      "diagnostic_tag": "a6d_g",
+      "hint_steps": [
+        "The quantity may lie on either side of −5.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|q+5|=1",
+          "explanation": "The quantity may lie on either side of −5."
+        }
+      ]
+    },
+    {
+      "id": "A6D-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A student's score is exactly 3 points from 20. Write an equation for score s.",
+      "answer_key": "|s−20|=3",
+      "diagnostic_tag": "a6d_g",
+      "hint_steps": [
+        "Absolute value records magnitude, not direction.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|s−20|=3",
+          "explanation": "Absolute value records magnitude, not direction."
+        }
+      ]
+    },
+    {
+      "id": "A6D-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A number n is exactly 2 units from 3. Write its absolute-value equation.",
+      "answer_key": "|n−3|=2",
+      "diagnostic_tag": "a6d_g",
+      "hint_steps": [
+        "The equation models all numbers two units from 3.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|n−3|=2",
+          "explanation": "The equation models all numbers two units from 3."
+        }
+      ]
+    },
+    {
+      "id": "A6D-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What does the center 7 represent?",
+      "answer_key": "the reference value",
+      "diagnostic_tag": "a6d_p",
+      "hint_steps": [
+        "Absolute value measures distance from 7.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the reference value",
+          "explanation": "Absolute value measures distance from 7."
+        }
+      ]
+    },
+    {
+      "id": "A6D-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Why is the expression n+2?",
+      "answer_key": "n−(−2)=n+2",
+      "diagnostic_tag": "a6d_p",
+      "hint_steps": [
+        "Distance is measured from −2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "n−(−2)=n+2",
+          "explanation": "Distance is measured from −2."
+        }
+      ]
+    },
+    {
+      "id": "A6D-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What two values are 4 units from 10?",
+      "answer_key": "6 and 14",
+      "diagnostic_tag": "a6d_p",
+      "hint_steps": [
+        "The equation represents both sides of the reference value.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "6 and 14",
+          "explanation": "The equation represents both sides of the reference value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What are the units of the distance?",
+      "answer_key": "miles",
+      "diagnostic_tag": "a6d_p",
+      "hint_steps": [
+        "Subtract positions and take the absolute value.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "miles",
+          "explanation": "Subtract positions and take the absolute value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What does 68 represent?",
+      "answer_key": "the reference temperature",
+      "diagnostic_tag": "a6d_p",
+      "hint_steps": [
+        "The magnitude of the difference is 7 degrees.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the reference temperature",
+          "explanation": "The magnitude of the difference is 7 degrees."
+        }
+      ]
+    },
+    {
+      "id": "A6D-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the measured distance between times?",
+      "answer_key": "2 seconds",
+      "diagnostic_tag": "a6d_m",
+      "hint_steps": [
+        "The equation represents a time 2 seconds above or below 14.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2 seconds",
+          "explanation": "The equation represents a time 2 seconds above or below 14."
+        }
+      ]
+    },
+    {
+      "id": "A6D-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is sea level's elevation?",
+      "answer_key": "0 feet",
+      "diagnostic_tag": "a6d_m",
+      "hint_steps": [
+        "Distance from zero is the absolute value.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "0 feet",
+          "explanation": "Distance from zero is the absolute value."
+        }
+      ]
+    },
+    {
+      "id": "A6D-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the center of the distance?",
+      "answer_key": "−5",
+      "diagnostic_tag": "a6d_m",
+      "hint_steps": [
+        "The quantity may lie on either side of −5.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−5",
+          "explanation": "The quantity may lie on either side of −5."
+        }
+      ]
+    },
+    {
+      "id": "A6D-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Why can there be two possible scores?",
+      "answer_key": "one can be below 20 and one above it",
+      "diagnostic_tag": "a6d_m",
+      "hint_steps": [
+        "Absolute value records magnitude, not direction.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "one can be below 20 and one above it",
+          "explanation": "Absolute value records magnitude, not direction."
+        }
+      ]
+    },
+    {
+      "id": "A6D-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does the right side measure?",
+      "answer_key": "the distance from 3",
+      "diagnostic_tag": "a6d_m",
+      "hint_steps": [
+        "The equation models all numbers two units from 3.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the distance from 3",
+          "explanation": "The equation models all numbers two units from 3."
+        }
+      ]
+    }
+  ]
+}

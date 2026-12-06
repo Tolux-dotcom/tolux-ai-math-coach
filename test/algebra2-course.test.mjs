@@ -120,6 +120,59 @@ const thirdAlgebra2Batch = [
   }
 ];
 
+const fourthAlgebra2Batch = [
+  {
+    "module_id": "alg2-6b-solve-cube-root-equations",
+    "teks": "A.6B",
+    "filename": "algebra2-6b-solve-cube-root-equations.json"
+  },
+  {
+    "module_id": "alg2-6c-absolute-value-transformations",
+    "teks": "A.6C",
+    "filename": "algebra2-6c-absolute-value-transformations.json"
+  },
+  {
+    "module_id": "alg2-6d-model-absolute-value-equations",
+    "teks": "A.6D",
+    "filename": "algebra2-6d-model-absolute-value-equations.json"
+  },
+  {
+    "module_id": "alg2-6e-solve-absolute-value-equations",
+    "teks": "A.6E",
+    "filename": "algebra2-6e-solve-absolute-value-equations.json"
+  },
+  {
+    "module_id": "alg2-6f-solve-absolute-value-inequalities",
+    "teks": "A.6F",
+    "filename": "algebra2-6f-solve-absolute-value-inequalities.json"
+  },
+  {
+    "module_id": "alg2-6g-reciprocal-graph-transformations",
+    "teks": "A.6G",
+    "filename": "algebra2-6g-reciprocal-graph-transformations.json"
+  },
+  {
+    "module_id": "alg2-6h-model-rational-equations",
+    "teks": "A.6H",
+    "filename": "algebra2-6h-model-rational-equations.json"
+  },
+  {
+    "module_id": "alg2-6i-solve-rational-equations",
+    "teks": "A.6I",
+    "filename": "algebra2-6i-solve-rational-equations.json"
+  },
+  {
+    "module_id": "alg2-6j-check-rational-solutions",
+    "teks": "A.6J",
+    "filename": "algebra2-6j-check-rational-solutions.json"
+  },
+  {
+    "module_id": "alg2-6k-rational-asymptotes-and-restrictions",
+    "teks": "A.6K",
+    "filename": "algebra2-6k-rational-asymptotes-and-restrictions.json"
+  }
+];
+
 test("Algebra 2 catalog validates all 48 content expectations", () => {
   const modules = flattenCourseModules(catalog);
   const standards = modules.map(module => module.teks[0]);
@@ -147,7 +200,7 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
   const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
   const fifthModule = findCourseModule(catalog, "alg2-3a-model-three-variable-and-nonlinear-systems");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id), ...thirdAlgebra2Batch.map(entry => entry.module_id)];
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id), ...thirdAlgebra2Batch.map(entry => entry.module_id), ...fourthAlgebra2Batch.map(entry => entry.module_id)];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -333,5 +386,30 @@ test("the third ten Algebra 2 lessons validate and are available", async () => {
     if (entry.teks === "A.5D") assert.ok(lesson.items.some(item => item.answer_key.includes("log₃(7)")));
     if (entry.teks === "A.5E") assert.ok(lesson.items.some(item => /domain/.test(item.prompt)));
     if (entry.teks === "A.6A") { assert.ok(lesson.items.some(item => /∛/.test(item.prompt))); assert.ok(lesson.items.some(item => /all real numbers/.test(item.answer_key))); }
+  }
+});
+
+test("the fourth ten Algebra 2 lessons validate and are available", async () => {
+  for (const entry of fourthAlgebra2Batch) {
+    const module = findCourseModule(catalog, entry.module_id);
+    assert.equal(module.teks[0], entry.teks);
+    assert.equal(module.status, "available");
+    assert.equal(module.lesson_path, `/${entry.filename}`);
+    assert.deepEqual(module.available_modes, ["lesson"]);
+    const lesson = JSON.parse(await readFile(new URL(`../public/${entry.filename}`, import.meta.url), "utf8"));
+    assert.deepEqual(validateLessonModule(lesson), [], entry.teks);
+    assert.equal(lesson.items.length, 20, entry.teks);
+    assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5, entry.teks);
+    assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)), entry.teks);
+    assert.doesNotMatch(lesson.teacher_objective, /learners i can/i);
+    if (entry.teks === "A.6B") assert.ok(lesson.items.some(item => item.prompt.includes("∛")));
+    if (entry.teks === "A.6C") assert.ok(lesson.items.some(item => item.prompt.includes("|x|")));
+    if (entry.teks === "A.6D") assert.ok(lesson.items.some(item => item.answer_key.includes("|x−")));
+    if (entry.teks === "A.6F") assert.ok(lesson.items.some(item => item.answer_key.includes("or")));
+    if (entry.teks === "A.6G") assert.ok(lesson.items.some(item => item.answer_key.includes("x=") && item.answer_key.includes("y=")));
+    if (entry.teks === "A.6H") assert.ok(lesson.items.some(item => /write a rate equation/i.test(item.prompt)));
+    if (entry.teks === "A.6I") assert.ok(lesson.items.some(item => item.answer_key.includes("√5")));
+    if (entry.teks === "A.6J") assert.ok(lesson.items.some(item => item.answer_key.includes("excluded")));
+    if (entry.teks === "A.6K") assert.ok(lesson.items.some(item => item.answer_key.includes("interval")) || lesson.items.some(item => item.prompt.includes("interval notation")));
   }
 });

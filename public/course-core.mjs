@@ -82,7 +82,17 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-5c-convert-exponential-and-logarithmic-forms": { lesson_path: "/algebra2-5c-convert-exponential-and-logarithmic-forms.json", available_modes: ["lesson"] },
   "alg2-5d-solve-exponential-and-logarithmic-equations": { lesson_path: "/algebra2-5d-solve-exponential-and-logarithmic-equations.json", available_modes: ["lesson"] },
   "alg2-5e-check-logarithmic-solutions": { lesson_path: "/algebra2-5e-check-logarithmic-solutions.json", available_modes: ["lesson"] },
-  "alg2-6a-cubic-and-cube-root-transformations": { lesson_path: "/algebra2-6a-cubic-and-cube-root-transformations.json", available_modes: ["lesson"] }
+  "alg2-6a-cubic-and-cube-root-transformations": { lesson_path: "/algebra2-6a-cubic-and-cube-root-transformations.json", available_modes: ["lesson"] },
+  "alg2-6b-solve-cube-root-equations": { lesson_path: "/algebra2-6b-solve-cube-root-equations.json", available_modes: ["lesson"] },
+  "alg2-6c-absolute-value-transformations": { lesson_path: "/algebra2-6c-absolute-value-transformations.json", available_modes: ["lesson"] },
+  "alg2-6d-model-absolute-value-equations": { lesson_path: "/algebra2-6d-model-absolute-value-equations.json", available_modes: ["lesson"] },
+  "alg2-6e-solve-absolute-value-equations": { lesson_path: "/algebra2-6e-solve-absolute-value-equations.json", available_modes: ["lesson"] },
+  "alg2-6f-solve-absolute-value-inequalities": { lesson_path: "/algebra2-6f-solve-absolute-value-inequalities.json", available_modes: ["lesson"] },
+  "alg2-6g-reciprocal-graph-transformations": { lesson_path: "/algebra2-6g-reciprocal-graph-transformations.json", available_modes: ["lesson"] },
+  "alg2-6h-model-rational-equations": { lesson_path: "/algebra2-6h-model-rational-equations.json", available_modes: ["lesson"] },
+  "alg2-6i-solve-rational-equations": { lesson_path: "/algebra2-6i-solve-rational-equations.json", available_modes: ["lesson"] },
+  "alg2-6j-check-rational-solutions": { lesson_path: "/algebra2-6j-check-rational-solutions.json", available_modes: ["lesson"] },
+  "alg2-6k-rational-asymptotes-and-restrictions": { lesson_path: "/algebra2-6k-rational-asymptotes-and-restrictions.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6f-solve-absolute-value-inequalities",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6F"
+  ],
+  "title": "Solve Absolute Value Inequalities",
+  "student_objective": "I can solve absolute-value inequalities and express their solutions with intervals or compound inequalities.",
+  "teacher_objective": "Assess learners' ability to solve absolute-value inequalities and express their solutions with intervals or compound inequalities.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6F-D01",
+      "A6F-D02",
+      "A6F-D03"
+    ],
+    "guided_item_ids": [
+      "A6F-G01",
+      "A6F-G02",
+      "A6F-G03",
+      "A6F-G04"
+    ],
+    "independent_item_ids": [
+      "A6F-P01",
+      "A6F-P02",
+      "A6F-P03",
+      "A6F-P04",
+      "A6F-P05"
+    ],
+    "mastery_item_ids": [
+      "A6F-M01",
+      "A6F-M02",
+      "A6F-M03",
+      "A6F-M04",
+      "A6F-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6F-C01",
+      "title": "Less than means between",
+      "content": "|x−a|<r describes values within r units of a: a−r<x<a+r."
+    },
+    {
+      "id": "A6F-C02",
+      "title": "Greater than means outside",
+      "content": "|x−a|>r describes values more than r units away: x<a−r or x>a+r."
+    },
+    {
+      "id": "A6F-C03",
+      "title": "Include endpoints for equality",
+      "content": "Use ≤ or ≥ to include boundary values; use strict inequalities to exclude them."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6F-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve |x|<4.",
+      "answer_key": "−4<x<4",
+      "diagnostic_tag": "a6f_d",
+      "solution_steps": [
+        {
+          "equation": "−4<x<4",
+          "explanation": "Values are less than 4 units from zero."
+        }
+      ]
+    },
+    {
+      "id": "A6F-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve |x−2|≤5.",
+      "answer_key": "−3≤x≤7",
+      "diagnostic_tag": "a6f_d",
+      "solution_steps": [
+        {
+          "equation": "−3≤x≤7",
+          "explanation": "The inequality includes equality."
+        }
+      ]
+    },
+    {
+      "id": "A6F-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve |x+1|>3.",
+      "answer_key": "x<−4 or x>2",
+      "diagnostic_tag": "a6f_d",
+      "solution_steps": [
+        {
+          "equation": "x<−4 or x>2",
+          "explanation": "Values are more than 3 units from −1."
+        }
+      ]
+    },
+    {
+      "id": "A6F-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Solve |2x−4|<6.",
+      "answer_key": "−1<x<5",
+      "diagnostic_tag": "a6f_l",
+      "hint_steps": [
+        "Divide the compound inequality −6<2x−4<6.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−1<x<5",
+          "explanation": "Divide the compound inequality −6<2x−4<6."
+        }
+      ]
+    },
+    {
+      "id": "A6F-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve |x/3+1|≥2.",
+      "answer_key": "x≤−9 or x≥3",
+      "diagnostic_tag": "a6f_l",
+      "hint_steps": [
+        "Split into x/3+1≤−2 or x/3+1≥2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x≤−9 or x≥3",
+          "explanation": "Split into x/3+1≤−2 or x/3+1≥2."
+        }
+      ]
+    },
+    {
+      "id": "A6F-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve 2|x−1|+3<11.",
+      "answer_key": "−3<x<5",
+      "diagnostic_tag": "a6f_l",
+      "hint_steps": [
+        "Values are within 4 units of 1.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−3<x<5",
+          "explanation": "Values are within 4 units of 1."
+        }
+      ]
+    },
+    {
+      "id": "A6F-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve |x+2|≤0.",
+      "answer_key": "x=−2",
+      "diagnostic_tag": "a6f_g",
+      "hint_steps": [
+        "It is at most zero only when it equals zero.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−2",
+          "explanation": "It is at most zero only when it equals zero."
+        }
+      ]
+    },
+    {
+      "id": "A6F-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve |3x|>6.",
+      "answer_key": "x<−2 or x>2",
+      "diagnostic_tag": "a6f_g",
+      "hint_steps": [
+        "Divide by 3 and take the outside intervals.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x<−2 or x>2",
+          "explanation": "Divide by 3 and take the outside intervals."
+        }
+      ]
+    },
+    {
+      "id": "A6F-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve |x−5|≥2.",
+      "answer_key": "x≤3 or x≥7",
+      "diagnostic_tag": "a6f_g",
+      "hint_steps": [
+        "At least 2 units from 5 includes both boundaries.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x≤3 or x≥7",
+          "explanation": "At least 2 units from 5 includes both boundaries."
+        }
+      ]
+    },
+    {
+      "id": "A6F-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve |2x+1|≤5.",
+      "answer_key": "−3≤x≤2",
+      "diagnostic_tag": "a6f_g",
+      "hint_steps": [
+        "Subtract 1 and divide by 2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−3≤x≤2",
+          "explanation": "Subtract 1 and divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "A6F-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What interval notation represents the solution?",
+      "answer_key": "(−4,4)",
+      "diagnostic_tag": "a6f_p",
+      "hint_steps": [
+        "Values are less than 4 units from zero.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−4,4)",
+          "explanation": "Values are less than 4 units from zero."
+        }
+      ]
+    },
+    {
+      "id": "A6F-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Are the endpoints included?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a6f_p",
+      "hint_steps": [
+        "The inequality includes equality.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The inequality includes equality."
+        }
+      ]
+    },
+    {
+      "id": "A6F-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Does this describe an inside or outside region?",
+      "answer_key": "outside the interval [−4,2]",
+      "diagnostic_tag": "a6f_p",
+      "hint_steps": [
+        "Values are more than 3 units from −1.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "outside the interval [−4,2]",
+          "explanation": "Values are more than 3 units from −1."
+        }
+      ]
+    },
+    {
+      "id": "A6F-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What interval notation represents the solution?",
+      "answer_key": "(−1,5)",
+      "diagnostic_tag": "a6f_p",
+      "hint_steps": [
+        "Divide the compound inequality −6<2x−4<6.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−1,5)",
+          "explanation": "Divide the compound inequality −6<2x−4<6."
+        }
+      ]
+    },
+    {
+      "id": "A6F-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Why are there two outside intervals?",
+      "answer_key": "the distance is at least 2 from −1",
+      "diagnostic_tag": "a6f_p",
+      "hint_steps": [
+        "Split into x/3+1≤−2 or x/3+1≥2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the distance is at least 2 from −1",
+          "explanation": "Split into x/3+1≤−2 or x/3+1≥2."
+        }
+      ]
+    },
+    {
+      "id": "A6F-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What inequality remains after isolating the absolute value?",
+      "answer_key": "|x−1|<4",
+      "diagnostic_tag": "a6f_m",
+      "hint_steps": [
+        "Values are within 4 units of 1.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|x−1|<4",
+          "explanation": "Values are within 4 units of 1."
+        }
+      ]
+    },
+    {
+      "id": "A6F-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Can an absolute value be negative?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6f_m",
+      "hint_steps": [
+        "It is at most zero only when it equals zero.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "It is at most zero only when it equals zero."
+        }
+      ]
+    },
+    {
+      "id": "A6F-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the distance threshold for x?",
+      "answer_key": "2",
+      "diagnostic_tag": "a6f_m",
+      "hint_steps": [
+        "Divide by 3 and take the outside intervals.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2",
+          "explanation": "Divide by 3 and take the outside intervals."
+        }
+      ]
+    },
+    {
+      "id": "A6F-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What are the boundary values?",
+      "answer_key": "3 and 7",
+      "diagnostic_tag": "a6f_m",
+      "hint_steps": [
+        "At least 2 units from 5 includes both boundaries.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3 and 7",
+          "explanation": "At least 2 units from 5 includes both boundaries."
+        }
+      ]
+    },
+    {
+      "id": "A6F-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What compound inequality follows?",
+      "answer_key": "−5≤2x+1≤5",
+      "diagnostic_tag": "a6f_m",
+      "hint_steps": [
+        "Subtract 1 and divide by 2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−5≤2x+1≤5",
+          "explanation": "Subtract 1 and divide by 2."
+        }
+      ]
+    }
+  ]
+}
