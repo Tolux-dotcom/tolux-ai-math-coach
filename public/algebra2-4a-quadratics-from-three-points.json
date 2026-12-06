@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-4a-quadratics-from-three-points",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.4A"
+  ],
+  "title": "Write Quadratics from Three Points",
+  "student_objective": "I can determine a quadratic function that passes through three specified points by using a, b, and c to build a system.",
+  "teacher_objective": "Assess whether learners i can determine a quadratic function that passes through three specified points by using a, b, and c to build a system.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A4A-D01",
+      "A4A-D02",
+      "A4A-D03"
+    ],
+    "guided_item_ids": [
+      "A4A-G01",
+      "A4A-G02",
+      "A4A-G03",
+      "A4A-G04"
+    ],
+    "independent_item_ids": [
+      "A4A-P01",
+      "A4A-P02",
+      "A4A-P03",
+      "A4A-P04",
+      "A4A-P05"
+    ],
+    "mastery_item_ids": [
+      "A4A-M01",
+      "A4A-M02",
+      "A4A-M03",
+      "A4A-M04",
+      "A4A-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A4A-C01",
+      "title": "Start with a general quadratic",
+      "content": "Use f(x)=ax²+bx+c when three points are given."
+    },
+    {
+      "id": "A4A-C02",
+      "title": "Substitute each point",
+      "content": "Each ordered pair creates one equation in a, b, and c."
+    },
+    {
+      "id": "A4A-C03",
+      "title": "Solve and verify",
+      "content": "Solve the resulting system and substitute all three points into the quadratic."
+    }
+  ],
+  "items": [
+    {
+      "id": "A4A-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Find the quadratic through (0,1), (1,3), and (2,9).",
+      "answer_key": "f(x)=2x²+1",
+      "diagnostic_tag": "a4a_core_skill",
+      "solution_steps": [
+        {
+          "equation": "f(x)=2x²+1",
+          "explanation": "Each input produces the given y-coordinate."
+        }
+      ]
+    },
+    {
+      "id": "A4A-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Find the quadratic through (0,2), (1,1), and (2,4).",
+      "answer_key": "f(x)=2x²−3x+2",
+      "diagnostic_tag": "a4a_core_skill",
+      "solution_steps": [
+        {
+          "equation": "f(x)=2x²−3x+2",
+          "explanation": "The y-intercept is 2; the other two points determine a=2,b=−3."
+        }
+      ]
+    },
+    {
+      "id": "A4A-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Find the quadratic through (−1,0), (0,−1), and (1,0).",
+      "answer_key": "f(x)=x²−1",
+      "diagnostic_tag": "a4a_core_skill",
+      "solution_steps": [
+        {
+          "equation": "f(x)=x²−1",
+          "explanation": "The graph is symmetric about the y-axis, and substitution confirms f=x²−1."
+        }
+      ]
+    },
+    {
+      "id": "A4A-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Find the quadratic through (0,0), (1,1), and (2,4).",
+      "answer_key": "f(x)=x²",
+      "diagnostic_tag": "a4a_worked",
+      "solution_steps": [
+        {
+          "equation": "f(x)=x²",
+          "explanation": "The function passes through all three points."
+        }
+      ]
+    },
+    {
+      "id": "A4A-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Find the quadratic through (0,3), (1,2), and (2,5).",
+      "answer_key": "f(x)=2x²−3x+3",
+      "diagnostic_tag": "a4a_worked",
+      "solution_steps": [
+        {
+          "equation": "f(x)=2x²−3x+3",
+          "explanation": "Substitution of the remaining points gives a=2,b=−3."
+        }
+      ]
+    },
+    {
+      "id": "A4A-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Find the quadratic through (0,1), (1,0), and (2,5).",
+      "answer_key": "f(x)=3x²−4x+1",
+      "diagnostic_tag": "a4a_worked",
+      "solution_steps": [
+        {
+          "equation": "f(x)=3x²−4x+1",
+          "explanation": "The formula reproduces the given value at x=1."
+        }
+      ]
+    },
+    {
+      "id": "A4A-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Find the quadratic through (−1,4), (0,1), and (1,0).",
+      "answer_key": "f(x)=x²−2x+1",
+      "diagnostic_tag": "a4a_guided",
+      "hint_steps": [
+        "Using the other two points gives a=1,b=−2.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(x)=x²−2x+1",
+          "explanation": "Using the other two points gives a=1,b=−2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Find the quadratic through (0,−2), (1,0), and (2,4).",
+      "answer_key": "f(x)=x²+x−2",
+      "diagnostic_tag": "a4a_guided",
+      "hint_steps": [
+        "The formula returns 4 when x=2.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(x)=x²+x−2",
+          "explanation": "The formula returns 4 when x=2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Find the quadratic through (−1,2), (0,0), and (1,2).",
+      "answer_key": "f(x)=2x²",
+      "diagnostic_tag": "a4a_guided",
+      "hint_steps": [
+        "Equal outputs at opposite inputs give b=0; the points determine a=2.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(x)=2x²",
+          "explanation": "Equal outputs at opposite inputs give b=0; the points determine a=2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Find the quadratic through (0,4), (1,1), and (2,0).",
+      "answer_key": "f(x)=x²−4x+4",
+      "diagnostic_tag": "a4a_guided",
+      "hint_steps": [
+        "All three ordered pairs lie on the quadratic.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(x)=x²−4x+4",
+          "explanation": "All three ordered pairs lie on the quadratic."
+        }
+      ]
+    },
+    {
+      "id": "A4A-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check the three points in your function.",
+      "answer_key": "f(0)=1; f(1)=3; f(2)=9",
+      "diagnostic_tag": "a4a_reasoning",
+      "hint_steps": [
+        "Each input produces the given y-coordinate.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(0)=1; f(1)=3; f(2)=9",
+          "explanation": "Each input produces the given y-coordinate."
+        }
+      ]
+    },
+    {
+      "id": "A4A-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What does the point (0,2) tell you about c?",
+      "answer_key": "c=2",
+      "diagnostic_tag": "a4a_reasoning",
+      "hint_steps": [
+        "The y-intercept is 2; the other two points determine a=2,b=−3.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "c=2",
+          "explanation": "The y-intercept is 2; the other two points determine a=2,b=−3."
+        }
+      ]
+    },
+    {
+      "id": "A4A-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Why is the linear coefficient zero?",
+      "answer_key": "the values at x=−1 and x=1 match",
+      "diagnostic_tag": "a4a_reasoning",
+      "hint_steps": [
+        "The graph is symmetric about the y-axis, and substitution confirms f=x²−1.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the values at x=−1 and x=1 match",
+          "explanation": "The graph is symmetric about the y-axis, and substitution confirms f=x²−1."
+        }
+      ]
+    },
+    {
+      "id": "A4A-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Check the point with x=2.",
+      "answer_key": "f(2)=4",
+      "diagnostic_tag": "a4a_reasoning",
+      "hint_steps": [
+        "The function passes through all three points.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(2)=4",
+          "explanation": "The function passes through all three points."
+        }
+      ]
+    },
+    {
+      "id": "A4A-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Use (0,3) to identify the constant term.",
+      "answer_key": "c=3",
+      "diagnostic_tag": "a4a_reasoning",
+      "hint_steps": [
+        "Substitution of the remaining points gives a=2,b=−3.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "c=3",
+          "explanation": "Substitution of the remaining points gives a=2,b=−3."
+        }
+      ]
+    },
+    {
+      "id": "A4A-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Verify the x=1 point.",
+      "answer_key": "3−4+1=0",
+      "diagnostic_tag": "a4a_mastery",
+      "hint_steps": [
+        "The formula reproduces the given value at x=1.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3−4+1=0",
+          "explanation": "The formula reproduces the given value at x=1."
+        }
+      ]
+    },
+    {
+      "id": "A4A-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What does the point (0,1) show?",
+      "answer_key": "c=1",
+      "diagnostic_tag": "a4a_mastery",
+      "hint_steps": [
+        "Using the other two points gives a=1,b=−2.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "c=1",
+          "explanation": "Using the other two points gives a=1,b=−2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Verify the point (2,4).",
+      "answer_key": "4+2−2=4",
+      "diagnostic_tag": "a4a_mastery",
+      "hint_steps": [
+        "The formula returns 4 when x=2.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4+2−2=4",
+          "explanation": "The formula returns 4 when x=2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What symmetry do the points show?",
+      "answer_key": "the graph is symmetric about the y-axis",
+      "diagnostic_tag": "a4a_mastery",
+      "hint_steps": [
+        "Equal outputs at opposite inputs give b=0; the points determine a=2.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the graph is symmetric about the y-axis",
+          "explanation": "Equal outputs at opposite inputs give b=0; the points determine a=2."
+        }
+      ]
+    },
+    {
+      "id": "A4A-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Check each specified point.",
+      "answer_key": "f(0)=4; f(1)=1; f(2)=0",
+      "diagnostic_tag": "a4a_mastery",
+      "hint_steps": [
+        "All three ordered pairs lie on the quadratic.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(0)=4; f(1)=1; f(2)=0",
+          "explanation": "All three ordered pairs lie on the quadratic."
+        }
+      ]
+    }
+  ]
+}

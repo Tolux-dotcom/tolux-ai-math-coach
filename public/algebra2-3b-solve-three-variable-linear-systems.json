@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-3b-solve-three-variable-linear-systems",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.3B"
+  ],
+  "title": "Solve Three-Variable Linear Systems",
+  "student_objective": "I can solve a system of three linear equations in three variables and verify the ordered triple in all three equations.",
+  "teacher_objective": "Assess whether learners i can solve a system of three linear equations in three variables and verify the ordered triple in all three equations.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A3B-D01",
+      "A3B-D02",
+      "A3B-D03"
+    ],
+    "guided_item_ids": [
+      "A3B-G01",
+      "A3B-G02",
+      "A3B-G03",
+      "A3B-G04"
+    ],
+    "independent_item_ids": [
+      "A3B-P01",
+      "A3B-P02",
+      "A3B-P03",
+      "A3B-P04",
+      "A3B-P05"
+    ],
+    "mastery_item_ids": [
+      "A3B-M01",
+      "A3B-M02",
+      "A3B-M03",
+      "A3B-M04",
+      "A3B-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A3B-C01",
+      "title": "Eliminate a variable",
+      "content": "Combine equations to remove a variable (Gaussian elimination), replace variables using an isolated equation (substitution), or represent the system as an augmented matrix and use technology to find its reduced row-echelon form."
+    },
+    {
+      "id": "A3B-C02",
+      "title": "Reduce to two variables",
+      "content": "Use the method named in the task. After each elimination or substitution step, reduce to two variables, solve, and back-substitute; a matrix RREF should display the same ordered triple."
+    },
+    {
+      "id": "A3B-C03",
+      "title": "Verify the triple",
+      "content": "Substitute the ordered triple into each original equation; all three statements must be true."
+    }
+  ],
+  "items": [
+    {
+      "id": "A3B-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve x+y+z=6, x−y=0, z=2.",
+      "answer_key": "(2,2,2)",
+      "diagnostic_tag": "a3b_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(2,2,2)",
+          "explanation": "Substitute x=2,y=2,z=2 into all three original equations."
+        }
+      ]
+    },
+    {
+      "id": "A3B-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve x+y+z=10, x−y=2, y−z=1.",
+      "answer_key": "(5,3,2)",
+      "diagnostic_tag": "a3b_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(5,3,2)",
+          "explanation": "Each stated relationship is satisfied."
+        }
+      ]
+    },
+    {
+      "id": "A3B-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve 2x+y+z=10, x+y+z=7, y−z=2.",
+      "answer_key": "(3,3,1)",
+      "diagnostic_tag": "a3b_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(3,3,1)",
+          "explanation": "The left sides differ by x, and the right sides differ by 3."
+        }
+      ]
+    },
+    {
+      "id": "A3B-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Solve x+y+z=12, x+y−z=4, x−y=2.",
+      "answer_key": "(5,3,4)",
+      "diagnostic_tag": "a3b_worked",
+      "solution_steps": [
+        {
+          "equation": "(5,3,4)",
+          "explanation": "Adding the first two equations gives 2x+2y=16; their difference gives 2z=8."
+        }
+      ]
+    },
+    {
+      "id": "A3B-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve 2x+y=11, x−y+z=0, y+z=7.",
+      "answer_key": "(3,5,2)",
+      "diagnostic_tag": "a3b_worked",
+      "solution_steps": [
+        {
+          "equation": "(3,5,2)",
+          "explanation": "The proposed values make the second equation true, and also satisfy the other two."
+        }
+      ]
+    },
+    {
+      "id": "A3B-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve x+y+z=9, x+y=6, y+z=5.",
+      "answer_key": "(4,2,3)",
+      "diagnostic_tag": "a3b_worked",
+      "solution_steps": [
+        {
+          "equation": "(4,2,3)",
+          "explanation": "Substitution into the total gives (6−y)+y+(5−y)=9, so y=2."
+        }
+      ]
+    },
+    {
+      "id": "A3B-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Solve by substitution: x=1, x+y=3, y+z=5.",
+      "answer_key": "(1,2,3)",
+      "diagnostic_tag": "a3b_guided",
+      "hint_steps": [
+        "Substitution produces the ordered triple (1,2,3).",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(1,2,3)",
+          "explanation": "Substitution produces the ordered triple (1,2,3)."
+        }
+      ]
+    },
+    {
+      "id": "A3B-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Use Gaussian elimination on x+y+z=6, x−y+z=2, 2x+y−z=1.",
+      "answer_key": "(1,2,3)",
+      "diagnostic_tag": "a3b_guided",
+      "hint_steps": [
+        "Row operations reduce the system to an equivalent triangular system; back-substitution gives x=1,y=2,z=3.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(1,2,3)",
+          "explanation": "Row operations reduce the system to an equivalent triangular system; back-substitution gives x=1,y=2,z=3."
+        }
+      ]
+    },
+    {
+      "id": "A3B-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Use the augmented matrix for x+y+z=6, y+z=5, z=3. What solution does its RREF show?",
+      "answer_key": "(1,2,3)",
+      "diagnostic_tag": "a3b_guided",
+      "hint_steps": [
+        "An identity matrix on the left with 1,2,3 on the right gives the solution triple.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(1,2,3)",
+          "explanation": "An identity matrix on the left with 1,2,3 on the right gives the solution triple."
+        }
+      ]
+    },
+    {
+      "id": "A3B-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve x+y+z=7, x+y=4, x−z=1.",
+      "answer_key": "(4,0,3)",
+      "diagnostic_tag": "a3b_guided",
+      "hint_steps": [
+        "The triple satisfies the total, the first-pair sum, and the difference.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(4,0,3)",
+          "explanation": "The triple satisfies the total, the first-pair sum, and the difference."
+        }
+      ]
+    },
+    {
+      "id": "A3B-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "How can you verify the solution?",
+      "answer_key": "2+2+2=6; 2−2=0; z=2",
+      "diagnostic_tag": "a3b_reasoning",
+      "hint_steps": [
+        "Substitute x=2,y=2,z=2 into all three original equations.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2+2+2=6; 2−2=0; z=2",
+          "explanation": "Substitute x=2,y=2,z=2 into all three original equations."
+        }
+      ]
+    },
+    {
+      "id": "A3B-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check the total and the two differences.",
+      "answer_key": "5+3+2=10; 5−3=2; 3−2=1",
+      "diagnostic_tag": "a3b_reasoning",
+      "hint_steps": [
+        "Each stated relationship is satisfied.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5+3+2=10; 5−3=2; 3−2=1",
+          "explanation": "Each stated relationship is satisfied."
+        }
+      ]
+    },
+    {
+      "id": "A3B-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What does subtracting the second equation from the first give?",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a3b_reasoning",
+      "hint_steps": [
+        "The left sides differ by x, and the right sides differ by 3.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "The left sides differ by x, and the right sides differ by 3."
+        }
+      ]
+    },
+    {
+      "id": "A3B-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Use the first two equations to find z.",
+      "answer_key": "z=4",
+      "diagnostic_tag": "a3b_reasoning",
+      "hint_steps": [
+        "Adding the first two equations gives 2x+2y=16; their difference gives 2z=8.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "z=4",
+          "explanation": "Adding the first two equations gives 2x+2y=16; their difference gives 2z=8."
+        }
+      ]
+    },
+    {
+      "id": "A3B-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Verify the equation that contains all three variables.",
+      "answer_key": "3−5+2=0",
+      "diagnostic_tag": "a3b_reasoning",
+      "hint_steps": [
+        "The proposed values make the second equation true, and also satisfy the other two.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3−5+2=0",
+          "explanation": "The proposed values make the second equation true, and also satisfy the other two."
+        }
+      ]
+    },
+    {
+      "id": "A3B-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Use x+y=6 and y+z=5 to express x and z in terms of y.",
+      "answer_key": "x=6−y; z=5−y",
+      "diagnostic_tag": "a3b_mastery",
+      "hint_steps": [
+        "Substitution into the total gives (6−y)+y+(5−y)=9, so y=2.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=6−y; z=5−y",
+          "explanation": "Substitution into the total gives (6−y)+y+(5−y)=9, so y=2."
+        }
+      ]
+    },
+    {
+      "id": "A3B-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Substitute x=1 into x+y=3, then use y to find z.",
+      "answer_key": "y=2; z=3",
+      "diagnostic_tag": "a3b_mastery",
+      "hint_steps": [
+        "Substitution produces the ordered triple (1,2,3).",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=2; z=3",
+          "explanation": "Substitution produces the ordered triple (1,2,3)."
+        }
+      ]
+    },
+    {
+      "id": "A3B-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "After row reduction, what ordered triple satisfies all three original equations?",
+      "answer_key": "(1,2,3)",
+      "diagnostic_tag": "a3b_mastery",
+      "hint_steps": [
+        "Row operations reduce the system to an equivalent triangular system; back-substitution gives x=1,y=2,z=3.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(1,2,3)",
+          "explanation": "Row operations reduce the system to an equivalent triangular system; back-substitution gives x=1,y=2,z=3."
+        }
+      ]
+    },
+    {
+      "id": "A3B-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Read the solution from the matrix [1 0 0 | 1; 0 1 0 | 2; 0 0 1 | 3].",
+      "answer_key": "x=1, y=2, z=3",
+      "diagnostic_tag": "a3b_mastery",
+      "hint_steps": [
+        "An identity matrix on the left with 1,2,3 on the right gives the solution triple.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=1, y=2, z=3",
+          "explanation": "An identity matrix on the left with 1,2,3 on the right gives the solution triple."
+        }
+      ]
+    },
+    {
+      "id": "A3B-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Substitute the triple into the three original equations.",
+      "answer_key": "4+0+3=7; 4+0=4; 4−3=1",
+      "diagnostic_tag": "a3b_mastery",
+      "hint_steps": [
+        "The triple satisfies the total, the first-pair sum, and the difference.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4+0+3=7; 4+0=4; 4−3=1",
+          "explanation": "The triple satisfies the total, the first-pair sum, and the difference."
+        }
+      ]
+    }
+  ]
+}

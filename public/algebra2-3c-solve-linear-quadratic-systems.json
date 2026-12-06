@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-3c-solve-linear-quadratic-systems",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.3C"
+  ],
+  "title": "Solve Linear–Quadratic Systems",
+  "student_objective": "I can solve a system with one linear equation and one quadratic equation using substitution and report every intersection point.",
+  "teacher_objective": "Assess whether learners i can solve a system with one linear equation and one quadratic equation using substitution and report every intersection point.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A3C-D01",
+      "A3C-D02",
+      "A3C-D03"
+    ],
+    "guided_item_ids": [
+      "A3C-G01",
+      "A3C-G02",
+      "A3C-G03",
+      "A3C-G04"
+    ],
+    "independent_item_ids": [
+      "A3C-P01",
+      "A3C-P02",
+      "A3C-P03",
+      "A3C-P04",
+      "A3C-P05"
+    ],
+    "mastery_item_ids": [
+      "A3C-M01",
+      "A3C-M02",
+      "A3C-M03",
+      "A3C-M04",
+      "A3C-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A3C-C01",
+      "title": "Substitute the linear rule",
+      "content": "Set the linear expression for y equal to the quadratic expression for y."
+    },
+    {
+      "id": "A3C-C02",
+      "title": "Solve for the coordinate",
+      "content": "Collect terms into a quadratic equation and factor or use another valid method."
+    },
+    {
+      "id": "A3C-C03",
+      "title": "Find both points",
+      "content": "Substitute each x-value into the linear equation to find y; intersections are ordered pairs."
+    }
+  ],
+  "items": [
+    {
+      "id": "A3C-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve y=x+2 and y=x².",
+      "answer_key": "(-1,1) and (2,4)",
+      "diagnostic_tag": "a3c_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(-1,1) and (2,4)",
+          "explanation": "The x-values are 2 and −1; substitution gives the two stated points."
+        }
+      ]
+    },
+    {
+      "id": "A3C-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve y=2x and y=x².",
+      "answer_key": "(0,0) and (2,4)",
+      "diagnostic_tag": "a3c_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(0,0) and (2,4)",
+          "explanation": "x(x−2)=0, so x=0 or 2; use y=2x."
+        }
+      ]
+    },
+    {
+      "id": "A3C-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve y=x−2 and y=x²−2.",
+      "answer_key": "(0,−2) and (1,−1)",
+      "diagnostic_tag": "a3c_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(0,−2) and (1,−1)",
+          "explanation": "Equating gives x²=x, so x=0 or 1."
+        }
+      ]
+    },
+    {
+      "id": "A3C-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Solve y=−x+4 and y=x²−2.",
+      "answer_key": "(-3,7) and (2,2)",
+      "diagnostic_tag": "a3c_worked",
+      "solution_steps": [
+        {
+          "equation": "(-3,7) and (2,2)",
+          "explanation": "Factor as (x+3)(x−2)=0, then substitute each root into y=−x+4."
+        }
+      ]
+    },
+    {
+      "id": "A3C-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve y=x and y=x²−2x.",
+      "answer_key": "(0,0) and (3,3)",
+      "diagnostic_tag": "a3c_worked",
+      "solution_steps": [
+        {
+          "equation": "(0,0) and (3,3)",
+          "explanation": "Equating gives x²−3x=0, so x=0 or x=3."
+        }
+      ]
+    },
+    {
+      "id": "A3C-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve y=0 and y=x².",
+      "answer_key": "(0,0)",
+      "diagnostic_tag": "a3c_worked",
+      "solution_steps": [
+        {
+          "equation": "(0,0)",
+          "explanation": "The line is tangent to the parabola at its vertex."
+        }
+      ]
+    },
+    {
+      "id": "A3C-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Solve y=−2x+6 and y=x²−3x.",
+      "answer_key": "(−2,10) and (3,0)",
+      "diagnostic_tag": "a3c_guided",
+      "hint_steps": [
+        "Factoring gives x=−2 or 3; substitute into the line.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−2,10) and (3,0)",
+          "explanation": "Factoring gives x=−2 or 3; substitute into the line."
+        }
+      ]
+    },
+    {
+      "id": "A3C-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Solve y=x−1 and y=x²−4x−1.",
+      "answer_key": "(0,−1) and (5,4)",
+      "diagnostic_tag": "a3c_guided",
+      "hint_steps": [
+        "Setting the expressions equal gives x²−5x=0, so x=0 or 5.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(0,−1) and (5,4)",
+          "explanation": "Setting the expressions equal gives x²−5x=0, so x=0 or 5."
+        }
+      ]
+    },
+    {
+      "id": "A3C-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve y=2x+1 and y=x²−2x+1.",
+      "answer_key": "(0,1) and (4,9)",
+      "diagnostic_tag": "a3c_guided",
+      "hint_steps": [
+        "The points lie on both equations.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(0,1) and (4,9)",
+          "explanation": "The points lie on both equations."
+        }
+      ]
+    },
+    {
+      "id": "A3C-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve y=0 and y=x²+1.",
+      "answer_key": "no real solution",
+      "diagnostic_tag": "a3c_guided",
+      "hint_steps": [
+        "The graphs never share a point.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no real solution",
+          "explanation": "The graphs never share a point."
+        }
+      ]
+    },
+    {
+      "id": "A3C-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Substitute y=x+2 into y=x² and factor.",
+      "answer_key": "x²−x−2=0=(x−2)(x+1)",
+      "diagnostic_tag": "a3c_reasoning",
+      "hint_steps": [
+        "The x-values are 2 and −1; substitution gives the two stated points.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²−x−2=0=(x−2)(x+1)",
+          "explanation": "The x-values are 2 and −1; substitution gives the two stated points."
+        }
+      ]
+    },
+    {
+      "id": "A3C-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What equation results from setting the expressions for y equal?",
+      "answer_key": "x²=2x",
+      "diagnostic_tag": "a3c_reasoning",
+      "hint_steps": [
+        "x(x−2)=0, so x=0 or 2; use y=2x.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²=2x",
+          "explanation": "x(x−2)=0, so x=0 or 2; use y=2x."
+        }
+      ]
+    },
+    {
+      "id": "A3C-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Substitute each x-value into the line to find y.",
+      "answer_key": "y=−2 when x=0; y=−1 when x=1",
+      "diagnostic_tag": "a3c_reasoning",
+      "hint_steps": [
+        "Equating gives x²=x, so x=0 or 1.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−2 when x=0; y=−1 when x=1",
+          "explanation": "Equating gives x²=x, so x=0 or 1."
+        }
+      ]
+    },
+    {
+      "id": "A3C-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What quadratic equation do you get by equating the expressions?",
+      "answer_key": "x²+x−6=0",
+      "diagnostic_tag": "a3c_reasoning",
+      "hint_steps": [
+        "Factor as (x+3)(x−2)=0, then substitute each root into y=−x+4.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²+x−6=0",
+          "explanation": "Factor as (x+3)(x−2)=0, then substitute each root into y=−x+4."
+        }
+      ]
+    },
+    {
+      "id": "A3C-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "How many real intersection points are there?",
+      "answer_key": "two",
+      "diagnostic_tag": "a3c_reasoning",
+      "hint_steps": [
+        "Equating gives x²−3x=0, so x=0 or x=3.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "two",
+          "explanation": "Equating gives x²−3x=0, so x=0 or x=3."
+        }
+      ]
+    },
+    {
+      "id": "A3C-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "How many intersections are there?",
+      "answer_key": "one, at (0,0)",
+      "diagnostic_tag": "a3c_mastery",
+      "hint_steps": [
+        "The line is tangent to the parabola at its vertex.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "one, at (0,0)",
+          "explanation": "The line is tangent to the parabola at its vertex."
+        }
+      ]
+    },
+    {
+      "id": "A3C-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Substitute the equation expressions and factor.",
+      "answer_key": "x²−x−6=0",
+      "diagnostic_tag": "a3c_mastery",
+      "hint_steps": [
+        "Factoring gives x=−2 or 3; substitute into the line.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²−x−6=0",
+          "explanation": "Factoring gives x=−2 or 3; substitute into the line."
+        }
+      ]
+    },
+    {
+      "id": "A3C-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Use the line to find y for x=0 and x=5.",
+      "answer_key": "(0,−1) and (5,4)",
+      "diagnostic_tag": "a3c_mastery",
+      "hint_steps": [
+        "Setting the expressions equal gives x²−5x=0, so x=0 or 5.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(0,−1) and (5,4)",
+          "explanation": "Setting the expressions equal gives x²−5x=0, so x=0 or 5."
+        }
+      ]
+    },
+    {
+      "id": "A3C-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Check the x-values in the original equations.",
+      "answer_key": "For x=0, y=1; for x=4, y=9",
+      "diagnostic_tag": "a3c_mastery",
+      "hint_steps": [
+        "The points lie on both equations.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "For x=0, y=1; for x=4, y=9",
+          "explanation": "The points lie on both equations."
+        }
+      ]
+    },
+    {
+      "id": "A3C-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Why are there no real intersections?",
+      "answer_key": "x²+1 is always positive, so it cannot equal 0",
+      "diagnostic_tag": "a3c_mastery",
+      "hint_steps": [
+        "The graphs never share a point.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²+1 is always positive, so it cannot equal 0",
+          "explanation": "The graphs never share a point."
+        }
+      ]
+    }
+  ]
+}

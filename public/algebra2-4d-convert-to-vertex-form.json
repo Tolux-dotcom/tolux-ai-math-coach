@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-4d-convert-to-vertex-form",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.4D"
+  ],
+  "title": "Convert Quadratics to Vertex Form",
+  "student_objective": "I can complete the square to rewrite a quadratic in vertex form and identify its vertex and other attributes.",
+  "teacher_objective": "Assess whether learners i can complete the square to rewrite a quadratic in vertex form and identify its vertex and other attributes.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A4D-D01",
+      "A4D-D02",
+      "A4D-D03"
+    ],
+    "guided_item_ids": [
+      "A4D-G01",
+      "A4D-G02",
+      "A4D-G03",
+      "A4D-G04"
+    ],
+    "independent_item_ids": [
+      "A4D-P01",
+      "A4D-P02",
+      "A4D-P03",
+      "A4D-P04",
+      "A4D-P05"
+    ],
+    "mastery_item_ids": [
+      "A4D-M01",
+      "A4D-M02",
+      "A4D-M03",
+      "A4D-M04",
+      "A4D-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A4D-C01",
+      "title": "Complete the square",
+      "content": "For x²+bx, add and subtract (b/2)²; factor the trinomial square."
+    },
+    {
+      "id": "A4D-C02",
+      "title": "Preserve equivalence",
+      "content": "When the leading coefficient is not 1, factor it from the x-terms before completing the square."
+    },
+    {
+      "id": "A4D-C03",
+      "title": "Read the attributes",
+      "content": "In a(x−h)²+k, the vertex is (h,k), the axis is x=h, and the sign of a gives opening direction."
+    }
+  ],
+  "items": [
+    {
+      "id": "A4D-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite x²+6x+5 in vertex form.",
+      "answer_key": "(x+3)²−4",
+      "diagnostic_tag": "a4d_core_skill",
+      "solution_steps": [
+        {
+          "equation": "(x+3)²−4",
+          "explanation": "Complete the square: x²+6x+9−9+5."
+        }
+      ]
+    },
+    {
+      "id": "A4D-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite 2x²+8x+1 in vertex form.",
+      "answer_key": "2(x+2)²−7",
+      "diagnostic_tag": "a4d_core_skill",
+      "solution_steps": [
+        {
+          "equation": "2(x+2)²−7",
+          "explanation": "Factor 2: 2(x²+4x)+1; add and subtract 4 inside."
+        }
+      ]
+    },
+    {
+      "id": "A4D-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite −x²+4x+1 in vertex form.",
+      "answer_key": "−(x−2)²+5",
+      "diagnostic_tag": "a4d_core_skill",
+      "solution_steps": [
+        {
+          "equation": "−(x−2)²+5",
+          "explanation": "The negative leading coefficient opens down; the vertex is (2,5)."
+        }
+      ]
+    },
+    {
+      "id": "A4D-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite 3x²−12x+7 in vertex form.",
+      "answer_key": "3(x−2)²−5",
+      "diagnostic_tag": "a4d_worked",
+      "solution_steps": [
+        {
+          "equation": "3(x−2)²−5",
+          "explanation": "Factor 3 and complete the square: 3[(x−2)²−4]+7."
+        }
+      ]
+    },
+    {
+      "id": "A4D-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite x²−10x+21 in vertex form.",
+      "answer_key": "(x−5)²−4",
+      "diagnostic_tag": "a4d_worked",
+      "solution_steps": [
+        {
+          "equation": "(x−5)²−4",
+          "explanation": "Add and subtract 25 to complete the square."
+        }
+      ]
+    },
+    {
+      "id": "A4D-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite 2x²−4x+7 in vertex form.",
+      "answer_key": "2(x−1)²+5",
+      "diagnostic_tag": "a4d_worked",
+      "solution_steps": [
+        {
+          "equation": "2(x−1)²+5",
+          "explanation": "The parabola opens upward and has vertex (1,5)."
+        }
+      ]
+    },
+    {
+      "id": "A4D-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite −2x²−8x−3 in vertex form.",
+      "answer_key": "−2(x+2)²+5",
+      "diagnostic_tag": "a4d_guided",
+      "hint_steps": [
+        "Factor −2 from the quadratic and linear terms, complete the square, then combine constants.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−2(x+2)²+5",
+          "explanation": "Factor −2 from the quadratic and linear terms, complete the square, then combine constants."
+        }
+      ]
+    },
+    {
+      "id": "A4D-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite 4x²+8x+1 in vertex form.",
+      "answer_key": "4(x+1)²−3",
+      "diagnostic_tag": "a4d_guided",
+      "hint_steps": [
+        "The leading coefficient 4 is positive.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4(x+1)²−3",
+          "explanation": "The leading coefficient 4 is positive."
+        }
+      ]
+    },
+    {
+      "id": "A4D-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite x²+2x−8 in vertex form.",
+      "answer_key": "(x+1)²−9",
+      "diagnostic_tag": "a4d_guided",
+      "hint_steps": [
+        "The vertex is (−1,−9), and the parabola opens upward.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+1)²−9",
+          "explanation": "The vertex is (−1,−9), and the parabola opens upward."
+        }
+      ]
+    },
+    {
+      "id": "A4D-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite −3x²+6x−2 in vertex form.",
+      "answer_key": "−3(x−1)²+1",
+      "diagnostic_tag": "a4d_guided",
+      "hint_steps": [
+        "The vertex is (1,1) and the negative coefficient means it opens down.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−3(x−1)²+1",
+          "explanation": "The vertex is (1,1) and the negative coefficient means it opens down."
+        }
+      ]
+    },
+    {
+      "id": "A4D-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the vertex?",
+      "answer_key": "(−3,−4)",
+      "diagnostic_tag": "a4d_reasoning",
+      "hint_steps": [
+        "Complete the square: x²+6x+9−9+5.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−3,−4)",
+          "explanation": "Complete the square: x²+6x+9−9+5."
+        }
+      ]
+    },
+    {
+      "id": "A4D-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the vertex?",
+      "answer_key": "(−2,−7)",
+      "diagnostic_tag": "a4d_reasoning",
+      "hint_steps": [
+        "Factor 2: 2(x²+4x)+1; add and subtract 4 inside.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−2,−7)",
+          "explanation": "Factor 2: 2(x²+4x)+1; add and subtract 4 inside."
+        }
+      ]
+    },
+    {
+      "id": "A4D-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the maximum value?",
+      "answer_key": "5",
+      "diagnostic_tag": "a4d_reasoning",
+      "hint_steps": [
+        "The negative leading coefficient opens down; the vertex is (2,5).",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5",
+          "explanation": "The negative leading coefficient opens down; the vertex is (2,5)."
+        }
+      ]
+    },
+    {
+      "id": "A4D-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the axis of symmetry?",
+      "answer_key": "x=2",
+      "diagnostic_tag": "a4d_reasoning",
+      "hint_steps": [
+        "Factor 3 and complete the square: 3[(x−2)²−4]+7.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=2",
+          "explanation": "Factor 3 and complete the square: 3[(x−2)²−4]+7."
+        }
+      ]
+    },
+    {
+      "id": "A4D-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Where is the vertex?",
+      "answer_key": "(5,−4)",
+      "diagnostic_tag": "a4d_reasoning",
+      "hint_steps": [
+        "Add and subtract 25 to complete the square.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(5,−4)",
+          "explanation": "Add and subtract 25 to complete the square."
+        }
+      ]
+    },
+    {
+      "id": "A4D-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the minimum value?",
+      "answer_key": "5",
+      "diagnostic_tag": "a4d_mastery",
+      "hint_steps": [
+        "The parabola opens upward and has vertex (1,5).",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5",
+          "explanation": "The parabola opens upward and has vertex (1,5)."
+        }
+      ]
+    },
+    {
+      "id": "A4D-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the vertex?",
+      "answer_key": "(−2,5)",
+      "diagnostic_tag": "a4d_mastery",
+      "hint_steps": [
+        "Factor −2 from the quadratic and linear terms, complete the square, then combine constants.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−2,5)",
+          "explanation": "Factor −2 from the quadratic and linear terms, complete the square, then combine constants."
+        }
+      ]
+    },
+    {
+      "id": "A4D-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Does it open upward or downward?",
+      "answer_key": "upward",
+      "diagnostic_tag": "a4d_mastery",
+      "hint_steps": [
+        "The leading coefficient 4 is positive.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "upward",
+          "explanation": "The leading coefficient 4 is positive."
+        }
+      ]
+    },
+    {
+      "id": "A4D-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the minimum value?",
+      "answer_key": "−9",
+      "diagnostic_tag": "a4d_mastery",
+      "hint_steps": [
+        "The vertex is (−1,−9), and the parabola opens upward.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−9",
+          "explanation": "The vertex is (−1,−9), and the parabola opens upward."
+        }
+      ]
+    },
+    {
+      "id": "A4D-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the maximum value?",
+      "answer_key": "1",
+      "diagnostic_tag": "a4d_mastery",
+      "hint_steps": [
+        "The vertex is (1,1) and the negative coefficient means it opens down.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1",
+          "explanation": "The vertex is (1,1) and the negative coefficient means it opens down."
+        }
+      ]
+    }
+  ]
+}

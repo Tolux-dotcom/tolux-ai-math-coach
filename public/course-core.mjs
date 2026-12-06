@@ -62,7 +62,17 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-2b-write-and-graph-inverses": { lesson_path: "/algebra2-2b-write-and-graph-inverses.json", available_modes: ["lesson"] },
   "alg2-2c-inverse-relationships-and-restricted-domains": { lesson_path: "/algebra2-2c-inverse-relationships-and-restricted-domains.json", available_modes: ["lesson"] },
   "alg2-2d-verify-inverses-by-composition": { lesson_path: "/algebra2-2d-verify-inverses-by-composition.json", available_modes: ["lesson"] },
-  "alg2-3a-model-three-variable-and-nonlinear-systems": { lesson_path: "/algebra2-3a-model-three-variable-and-nonlinear-systems.json", available_modes: ["lesson"] }
+  "alg2-3a-model-three-variable-and-nonlinear-systems": { lesson_path: "/algebra2-3a-model-three-variable-and-nonlinear-systems.json", available_modes: ["lesson"] },
+  "alg2-3b-solve-three-variable-linear-systems": { lesson_path: "/algebra2-3b-solve-three-variable-linear-systems.json", available_modes: ["lesson"] },
+  "alg2-3c-solve-linear-quadratic-systems": { lesson_path: "/algebra2-3c-solve-linear-quadratic-systems.json", available_modes: ["lesson"] },
+  "alg2-3d-evaluate-nonlinear-system-solutions": { lesson_path: "/algebra2-3d-evaluate-nonlinear-system-solutions.json", available_modes: ["lesson"] },
+  "alg2-3e-model-linear-inequality-systems": { lesson_path: "/algebra2-3e-model-linear-inequality-systems.json", available_modes: ["lesson"] },
+  "alg2-3f-solve-linear-inequality-systems": { lesson_path: "/algebra2-3f-solve-linear-inequality-systems.json", available_modes: ["lesson"] },
+  "alg2-3g-interpret-feasible-solutions": { lesson_path: "/algebra2-3g-interpret-feasible-solutions.json", available_modes: ["lesson"] },
+  "alg2-4a-quadratics-from-three-points": { lesson_path: "/algebra2-4a-quadratics-from-three-points.json", available_modes: ["lesson"] },
+  "alg2-4b-parabolas-from-geometric-attributes": { lesson_path: "/algebra2-4b-parabolas-from-geometric-attributes.json", available_modes: ["lesson"] },
+  "alg2-4c-square-root-transformations": { lesson_path: "/algebra2-4c-square-root-transformations.json", available_modes: ["lesson"] },
+  "alg2-4d-convert-to-vertex-form": { lesson_path: "/algebra2-4d-convert-to-vertex-form.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

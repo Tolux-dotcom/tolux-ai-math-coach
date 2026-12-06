@@ -14,6 +14,59 @@ const catalog = JSON.parse(
   await readFile(new URL("../public/algebra2-course.json", import.meta.url), "utf8")
 );
 
+const nextAlgebra2Batch = [
+  {
+    "module_id": "alg2-3b-solve-three-variable-linear-systems",
+    "teks": "A.3B",
+    "filename": "algebra2-3b-solve-three-variable-linear-systems.json"
+  },
+  {
+    "module_id": "alg2-3c-solve-linear-quadratic-systems",
+    "teks": "A.3C",
+    "filename": "algebra2-3c-solve-linear-quadratic-systems.json"
+  },
+  {
+    "module_id": "alg2-3d-evaluate-nonlinear-system-solutions",
+    "teks": "A.3D",
+    "filename": "algebra2-3d-evaluate-nonlinear-system-solutions.json"
+  },
+  {
+    "module_id": "alg2-3e-model-linear-inequality-systems",
+    "teks": "A.3E",
+    "filename": "algebra2-3e-model-linear-inequality-systems.json"
+  },
+  {
+    "module_id": "alg2-3f-solve-linear-inequality-systems",
+    "teks": "A.3F",
+    "filename": "algebra2-3f-solve-linear-inequality-systems.json"
+  },
+  {
+    "module_id": "alg2-3g-interpret-feasible-solutions",
+    "teks": "A.3G",
+    "filename": "algebra2-3g-interpret-feasible-solutions.json"
+  },
+  {
+    "module_id": "alg2-4a-quadratics-from-three-points",
+    "teks": "A.4A",
+    "filename": "algebra2-4a-quadratics-from-three-points.json"
+  },
+  {
+    "module_id": "alg2-4b-parabolas-from-geometric-attributes",
+    "teks": "A.4B",
+    "filename": "algebra2-4b-parabolas-from-geometric-attributes.json"
+  },
+  {
+    "module_id": "alg2-4c-square-root-transformations",
+    "teks": "A.4C",
+    "filename": "algebra2-4c-square-root-transformations.json"
+  },
+  {
+    "module_id": "alg2-4d-convert-to-vertex-form",
+    "teks": "A.4D",
+    "filename": "algebra2-4d-convert-to-vertex-form.json"
+  }
+];
+
 test("Algebra 2 catalog validates all 48 content expectations", () => {
   const modules = flattenCourseModules(catalog);
   const standards = modules.map(module => module.teks[0]);
@@ -41,7 +94,7 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
   const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
   const fifthModule = findCourseModule(catalog, "alg2-3a-model-three-variable-and-nonlinear-systems");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id];
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id)];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -164,4 +217,40 @@ test("Algebra 2 preview page links the live module through the course-aware less
   assert.match(pageScript, /module: module\.module_id/);
   assert.match(lessonScript, /courseCatalogPath\(requestedCourse\)/);
   assert.match(lessonScript, /renderInverseGraphs\(lessonModule\.inverse_graphs\)/);
+});
+
+test("the next ten Algebra 2 lessons validate and are available", async () => {
+  for (const entry of nextAlgebra2Batch) {
+    const module = findCourseModule(catalog, entry.module_id);
+    assert.equal(module.teks[0], entry.teks);
+    assert.equal(module.status, "available");
+    assert.equal(module.lesson_path, `/${entry.filename}`);
+    assert.deepEqual(module.available_modes, ["lesson"]);
+
+    const lesson = JSON.parse(
+      await readFile(new URL(`../public/${entry.filename}`, import.meta.url), "utf8")
+    );
+    assert.deepEqual(validateLessonModule(lesson), [], entry.teks);
+    assert.equal(lesson.items.length, 20, entry.teks);
+    assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5, entry.teks);
+    assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)), entry.teks);
+
+    if (entry.teks === "A.3B") {
+      assert.ok(lesson.concept_cards.some(card => /Gaussian elimination/.test(card.content)));
+      assert.ok(lesson.items.some(item => /augmented matrix|RREF/.test(item.prompt)));
+      assert.ok(lesson.items.some(item => /substitution/i.test(item.prompt)));
+    } else if (entry.teks === "A.3C") {
+      assert.ok(lesson.items.some(item => /no real solution/.test(item.answer_key)));
+      assert.ok(lesson.items.some(item => /one, at/.test(item.answer_key)));
+      assert.ok(lesson.items.some(item => /and/.test(item.answer_key) && item.answer_key.includes(")")));
+    } else if (entry.teks === "A.4B") {
+      assert.ok(lesson.concept_cards.some(card => /focus and directrix/i.test(card.title + card.content)));
+      assert.ok(lesson.items.some(item => /directrix/.test(item.prompt)));
+    } else if (entry.teks === "A.4C") {
+      assert.ok(lesson.items.some(item => /horizontal stretch/.test(item.answer_key)));
+      assert.ok(lesson.items.some(item => /reflection across the y-axis/.test(item.answer_key)));
+    } else if (entry.teks === "A.4D") {
+      assert.ok(lesson.items.filter(item => item.type === "worked_example").every(item => item.answer_key.includes("(x")));
+    }
+  }
 });
