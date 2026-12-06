@@ -214,10 +214,16 @@ export function answersEquivalent(studentAnswer, itemOrExpected) {
 
   const acceptedAnswers = [expected, ...(item.accepted_answers || [])];
   const normalizedStudent = normalizeAnswer(studentAnswer);
+  const answerForms = value => {
+    const normalized = normalizeAnswer(value);
+    const match = normalized.match(/^(?:y|f\(x\))=(.+)$/);
+    return match ? [normalized, match[1]] : [normalized];
+  };
+  const studentAnswerForms = answerForms(studentAnswer);
 
   if (
     acceptedAnswers.some(answer =>
-      normalizeAnswer(answer) === normalizedStudent
+      answerForms(answer).some(form => studentAnswerForms.includes(form))
     )
   ) {
     return true;

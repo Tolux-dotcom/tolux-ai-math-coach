@@ -366,6 +366,10 @@ test("A.2A lesson validates and includes every required lesson stage", async () 
   assert.deepEqual(validateLessonModule(lesson), []);
   assert.equal(lesson.items.length, 20);
   assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)));
+  const symmetryQuestion = lesson.items.find(item => item.id === "A2A-G02");
+  assert.ok(answersEquivalent("y = |x|", symmetryQuestion));
+  assert.ok(answersEquivalent("f(x) = |x|", symmetryQuestion));
+  assert.ok(!answersEquivalent("y = x³", symmetryQuestion));
   assert.deepEqual(lesson.graph_families, [
     "squareRoot", "reciprocal", "cubic", "cubeRoot", "exponential",
     "exponential10", "exponentialE", "absolute", "logarithmic",
