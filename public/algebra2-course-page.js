@@ -18,7 +18,7 @@ function renderModule(module) {
   const available = module.available_modes?.includes("lesson");
   const state = document.createElement("p");
   state.className = "module-state";
-  state.textContent = available ? "Lesson available · Preview" : "Planned · In development";
+  state.textContent = available ? "Lesson ready · Open to start" : "Coming soon";
   card.append(state);
 
   if (available) {
@@ -39,7 +39,9 @@ try {
   const response = await fetch("/algebra2-course.json");
   if (!response.ok) throw new Error(`Course map could not be loaded (${response.status}).`);
   const catalog = await response.json();
-  status.textContent = `${catalog.units.length} units · ${catalog.content_standard_count} content expectations · ${catalog.embedded_process_standards.length} process standards`;
+  const modules = catalog.units.flatMap(unit => unit.modules || []);
+  const readyCount = modules.filter(module => findCourseModule(catalog, module.module_id)?.available_modes?.includes("lesson")).length;
+  status.textContent = `${catalog.units.length} units · ${catalog.content_standard_count} content expectations · ${catalog.embedded_process_standards.length} process standards · ${readyCount} lessons ready`;
 
   for (const unit of catalog.units) {
     const section = document.createElement("section");

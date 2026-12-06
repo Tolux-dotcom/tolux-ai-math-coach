@@ -383,15 +383,24 @@ test("A.2A lesson validates and includes every required lesson stage", async () 
   assert.equal(courseCatalogPath("algebra-3"), null);
 });
 
-test("Algebra 2 preview page links the live module through the course-aware lesson route", async () => {
+test("Algebra 2 is linked from the Math Coach dashboard and lessons use the course-aware route", async () => {
+  const dashboard = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
   const page = await readFile(new URL("../public/algebra2.html", import.meta.url), "utf8");
   const pageScript = await readFile(new URL("../public/algebra2-course-page.js", import.meta.url), "utf8");
   const lessonScript = await readFile(new URL("../public/lesson.js", import.meta.url), "utf8");
 
+  assert.match(dashboard, /id="algebra2CoachEntry"/);
+  assert.match(dashboard, /href="\/algebra2\.html">Open Algebra 2/);
+  assert.match(dashboard, /48 content expectations/);
   assert.match(page, /public-auth-config\.js/);
+  assert.match(page, /Texas Algebra 2 Course/);
+  assert.match(page, /all 48 content expectations/);
+  assert.doesNotMatch(page, /Course preview|Preview status|noindex,nofollow/i);
   assert.match(page, /algebra2-course-page\.js/);
   assert.match(pageScript, /course: "algebra-2"/);
   assert.match(pageScript, /module: module\.module_id/);
+  assert.match(pageScript, /lessons ready/);
+  assert.match(pageScript, /Lesson ready · Open to start/);
   assert.match(lessonScript, /courseCatalogPath\(requestedCourse\)/);
   assert.match(lessonScript, /renderInverseGraphs\(lessonModule\.inverse_graphs\)/);
 });
