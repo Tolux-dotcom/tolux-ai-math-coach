@@ -40,7 +40,8 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const secondModule = findCourseModule(catalog, "alg2-2b-write-and-graph-inverses");
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
   const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id];
+  const fifthModule = findCourseModule(catalog, "alg2-3a-model-three-variable-and-nonlinear-systems");
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -59,6 +60,10 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   assert.equal(fourthModule.status, "available");
   assert.equal(fourthModule.lesson_path, "/algebra2-2d-verify-inverses-by-composition.json");
   assert.deepEqual(fourthModule.available_modes, ["lesson"]);
+  assert.equal(fifthModule.teks[0], "A.3A");
+  assert.equal(fifthModule.status, "available");
+  assert.equal(fifthModule.lesson_path, "/algebra2-3a-model-three-variable-and-nonlinear-systems.json");
+  assert.deepEqual(fifthModule.available_modes, ["lesson"]);
   assert.ok(remaining.every(module => module.status === "planned"));
   assert.ok(remaining.every(module => module.available_modes.length === 0));
 });
@@ -107,6 +112,20 @@ test("A.2D lesson verifies inverse pairs by composing in both orders", async () 
   assert.equal(lesson.lesson_settings.assessed_items_in_core_lesson, 20);
   assert.ok(lesson.items.some(item => item.solution_steps?.some(step => step.equation.includes("|x|"))));
   assert.ok(lesson.items.some(item => item.solution_steps?.some(step => step.equation.includes("g(f(x))"))));
+});
+
+test("A.3A lesson models three-variable and linear-quadratic situations", async () => {
+  const lesson = JSON.parse(
+    await readFile(new URL("../public/algebra2-3a-model-three-variable-and-nonlinear-systems.json", import.meta.url), "utf8")
+  );
+
+  assert.deepEqual(validateLessonModule(lesson), []);
+  assert.equal(lesson.items.length, 20);
+  assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5);
+  assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)));
+  assert.ok(lesson.items.some(item => item.answer_key.includes("x+y+z")));
+  assert.ok(lesson.items.some(item => item.answer_key.includes("xy=")));
+  assert.equal(lesson.lesson_settings.assessed_items_in_core_lesson, 20);
 });
 
 test("A.2A lesson validates and includes every required lesson stage", async () => {

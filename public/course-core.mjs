@@ -61,7 +61,8 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] },
   "alg2-2b-write-and-graph-inverses": { lesson_path: "/algebra2-2b-write-and-graph-inverses.json", available_modes: ["lesson"] },
   "alg2-2c-inverse-relationships-and-restricted-domains": { lesson_path: "/algebra2-2c-inverse-relationships-and-restricted-domains.json", available_modes: ["lesson"] },
-  "alg2-2d-verify-inverses-by-composition": { lesson_path: "/algebra2-2d-verify-inverses-by-composition.json", available_modes: ["lesson"] }
+  "alg2-2d-verify-inverses-by-composition": { lesson_path: "/algebra2-2d-verify-inverses-by-composition.json", available_modes: ["lesson"] },
+  "alg2-3a-model-three-variable-and-nonlinear-systems": { lesson_path: "/algebra2-3a-model-three-variable-and-nonlinear-systems.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {
