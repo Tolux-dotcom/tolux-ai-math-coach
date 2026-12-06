@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7a-complex-arithmetic",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7A"
+  ],
+  "title": "Add, Subtract, and Multiply Complex Numbers",
+  "student_objective": "I can add, subtract, and multiply complex numbers using i²=−1.",
+  "teacher_objective": "Assess learners' ability to add, subtract, and multiply complex numbers using i²=−1.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7A-D01",
+      "A7A-D02",
+      "A7A-D03"
+    ],
+    "guided_item_ids": [
+      "A7A-G01",
+      "A7A-G02",
+      "A7A-G03",
+      "A7A-G04"
+    ],
+    "independent_item_ids": [
+      "A7A-P01",
+      "A7A-P02",
+      "A7A-P03",
+      "A7A-P04",
+      "A7A-P05"
+    ],
+    "mastery_item_ids": [
+      "A7A-M01",
+      "A7A-M02",
+      "A7A-M03",
+      "A7A-M04",
+      "A7A-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7A-C01",
+      "title": "Combine like parts",
+      "content": "Add or subtract real parts together and imaginary parts together."
+    },
+    {
+      "id": "A7A-C02",
+      "title": "Use the distributive property",
+      "content": "Multiply complex numbers as binomials, then replace i² with −1."
+    },
+    {
+      "id": "A7A-C03",
+      "title": "Write standard form",
+      "content": "Express the result as a+bi with real part first and imaginary part second."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7A-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Add (3+2i)+(4−5i).",
+      "answer_key": "7−3i",
+      "diagnostic_tag": "a7a_d",
+      "solution_steps": [
+        {
+          "equation": "7−3i",
+          "explanation": "Combine real parts and then combine coefficients of i."
+        }
+      ]
+    },
+    {
+      "id": "A7A-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Subtract (5+2i)−(1−3i).",
+      "answer_key": "4+5i",
+      "diagnostic_tag": "a7a_d",
+      "solution_steps": [
+        {
+          "equation": "4+5i",
+          "explanation": "Distribute the subtraction sign to both terms."
+        }
+      ]
+    },
+    {
+      "id": "A7A-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Multiply (2+i)(3−2i).",
+      "answer_key": "8−i",
+      "diagnostic_tag": "a7a_d",
+      "solution_steps": [
+        {
+          "equation": "8−i",
+          "explanation": "Use i²=−1 after distributing."
+        }
+      ]
+    },
+    {
+      "id": "A7A-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Square 1−3i.",
+      "answer_key": "−8−6i",
+      "diagnostic_tag": "a7a_l",
+      "hint_steps": [
+        "Expand 1−6i+9i² and replace i² with −1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−8−6i",
+          "explanation": "Expand 1−6i+9i² and replace i² with −1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Add (−2+4i)+(3+i).",
+      "answer_key": "1+5i",
+      "diagnostic_tag": "a7a_l",
+      "hint_steps": [
+        "Add −2+3 and 4i+i.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1+5i",
+          "explanation": "Add −2+3 and 4i+i."
+        }
+      ]
+    },
+    {
+      "id": "A7A-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Multiply (2−i)(2+i).",
+      "answer_key": "5",
+      "diagnostic_tag": "a7a_l",
+      "hint_steps": [
+        "This is a product of conjugates: 4−i²=5.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5",
+          "explanation": "This is a product of conjugates: 4−i²=5."
+        }
+      ]
+    },
+    {
+      "id": "A7A-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Evaluate i⁴.",
+      "answer_key": "1",
+      "diagnostic_tag": "a7a_g",
+      "hint_steps": [
+        "Since i²=−1, its square is 1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1",
+          "explanation": "Since i²=−1, its square is 1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Multiply (3+i)(−1+2i).",
+      "answer_key": "−5+5i",
+      "diagnostic_tag": "a7a_g",
+      "hint_steps": [
+        "Distribute, then substitute i²=−1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−5+5i",
+          "explanation": "Distribute, then substitute i²=−1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Subtract (6−4i)−(−2+i).",
+      "answer_key": "8−5i",
+      "diagnostic_tag": "a7a_g",
+      "hint_steps": [
+        "Change both signs in the second complex number.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8−5i",
+          "explanation": "Change both signs in the second complex number."
+        }
+      ]
+    },
+    {
+      "id": "A7A-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Multiply (1+2i)².",
+      "answer_key": "−3+4i",
+      "diagnostic_tag": "a7a_g",
+      "hint_steps": [
+        "Expand 1+4i+4i².",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−3+4i",
+          "explanation": "Expand 1+4i+4i²."
+        }
+      ]
+    },
+    {
+      "id": "A7A-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What are the real and imaginary parts?",
+      "answer_key": "7 and −3",
+      "diagnostic_tag": "a7a_p",
+      "hint_steps": [
+        "Combine real parts and then combine coefficients of i.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "7 and −3",
+          "explanation": "Combine real parts and then combine coefficients of i."
+        }
+      ]
+    },
+    {
+      "id": "A7A-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Why does the imaginary part become 5i?",
+      "answer_key": "2i−(−3i)=5i",
+      "diagnostic_tag": "a7a_p",
+      "hint_steps": [
+        "Distribute the subtraction sign to both terms.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2i−(−3i)=5i",
+          "explanation": "Distribute the subtraction sign to both terms."
+        }
+      ]
+    },
+    {
+      "id": "A7A-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What does the product −2i² become?",
+      "answer_key": "2",
+      "diagnostic_tag": "a7a_p",
+      "hint_steps": [
+        "Use i²=−1 after distributing.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2",
+          "explanation": "Use i²=−1 after distributing."
+        }
+      ]
+    },
+    {
+      "id": "A7A-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is (−3i)²?",
+      "answer_key": "−9",
+      "diagnostic_tag": "a7a_p",
+      "hint_steps": [
+        "Expand 1−6i+9i² and replace i² with −1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−9",
+          "explanation": "Expand 1−6i+9i² and replace i² with −1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the real part?",
+      "answer_key": "1",
+      "diagnostic_tag": "a7a_p",
+      "hint_steps": [
+        "Add −2+3 and 4i+i.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1",
+          "explanation": "Add −2+3 and 4i+i."
+        }
+      ]
+    },
+    {
+      "id": "A7A-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Why do the imaginary terms cancel?",
+      "answer_key": "−2i+2i=0",
+      "diagnostic_tag": "a7a_m",
+      "hint_steps": [
+        "This is a product of conjugates: 4−i²=5.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−2i+2i=0",
+          "explanation": "This is a product of conjugates: 4−i²=5."
+        }
+      ]
+    },
+    {
+      "id": "A7A-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "How can i⁴ be grouped?",
+      "answer_key": "(i²)²",
+      "diagnostic_tag": "a7a_m",
+      "hint_steps": [
+        "Since i²=−1, its square is 1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(i²)²",
+          "explanation": "Since i²=−1, its square is 1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the real contribution from 2i²?",
+      "answer_key": "−2",
+      "diagnostic_tag": "a7a_m",
+      "hint_steps": [
+        "Distribute, then substitute i²=−1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−2",
+          "explanation": "Distribute, then substitute i²=−1."
+        }
+      ]
+    },
+    {
+      "id": "A7A-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does subtracting the second imaginary part do?",
+      "answer_key": "−4i−i=−5i",
+      "diagnostic_tag": "a7a_m",
+      "hint_steps": [
+        "Change both signs in the second complex number.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−4i−i=−5i",
+          "explanation": "Change both signs in the second complex number."
+        }
+      ]
+    },
+    {
+      "id": "A7A-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is 4i²?",
+      "answer_key": "−4",
+      "diagnostic_tag": "a7a_m",
+      "hint_steps": [
+        "Expand 1+4i+4i².",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−4",
+          "explanation": "Expand 1+4i+4i²."
+        }
+      ]
+    }
+  ]
+}

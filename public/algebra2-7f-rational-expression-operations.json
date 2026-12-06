@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7f-rational-expression-operations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7F"
+  ],
+  "title": "Operate on Rational Expressions",
+  "student_objective": "I can add, subtract, multiply, and divide rational expressions with linear and quadratic polynomials while preserving restrictions.",
+  "teacher_objective": "Assess learners' ability to add, subtract, multiply, and divide rational expressions with linear and quadratic polynomials while preserving restrictions.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7F-D01",
+      "A7F-D02",
+      "A7F-D03"
+    ],
+    "guided_item_ids": [
+      "A7F-G01",
+      "A7F-G02",
+      "A7F-G03",
+      "A7F-G04"
+    ],
+    "independent_item_ids": [
+      "A7F-P01",
+      "A7F-P02",
+      "A7F-P03",
+      "A7F-P04",
+      "A7F-P05"
+    ],
+    "mastery_item_ids": [
+      "A7F-M01",
+      "A7F-M02",
+      "A7F-M03",
+      "A7F-M04",
+      "A7F-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7F-C01",
+      "title": "Factor before operating",
+      "content": "Factor numerators and denominators to reveal common factors and the least common denominator."
+    },
+    {
+      "id": "A7F-C02",
+      "title": "Respect original restrictions",
+      "content": "Record values that make any original denominator zero; cancellation does not restore excluded values."
+    },
+    {
+      "id": "A7F-C03",
+      "title": "Simplify the result",
+      "content": "Combine like terms, factor, cancel common factors, and state the remaining domain restrictions."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7F-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Add 1/x+1/2 and state the restriction.",
+      "answer_key": "(x+2)/(2x), x≠0",
+      "diagnostic_tag": "a7f_d",
+      "solution_steps": [
+        {
+          "equation": "(x+2)/(2x), x≠0",
+          "explanation": "Rewrite each fraction over 2x, then add numerators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Add 1/(x−1)+1/(x+1).",
+      "answer_key": "2x/(x²−1), x≠±1",
+      "diagnostic_tag": "a7f_d",
+      "solution_steps": [
+        {
+          "equation": "2x/(x²−1), x≠±1",
+          "explanation": "Add the numerators x+1 and x−1."
+        }
+      ]
+    },
+    {
+      "id": "A7F-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Subtract 1/x²−1/x.",
+      "answer_key": "(1−x)/x², x≠0",
+      "diagnostic_tag": "a7f_d",
+      "solution_steps": [
+        {
+          "equation": "(1−x)/x², x≠0",
+          "explanation": "Subtract the numerators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Subtract 2/(x+3)−1/(x−3).",
+      "answer_key": "(x−9)/(x²−9), x≠±3",
+      "diagnostic_tag": "a7f_l",
+      "hint_steps": [
+        "The numerator becomes 2(x−3)−(x+3).",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−9)/(x²−9), x≠±3",
+          "explanation": "The numerator becomes 2(x−3)−(x+3)."
+        }
+      ]
+    },
+    {
+      "id": "A7F-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Multiply x/(x+1) by (x²−1)/x².",
+      "answer_key": "(x−1)/x, x≠0,−1",
+      "diagnostic_tag": "a7f_l",
+      "hint_steps": [
+        "Factor x²−1 before canceling.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)/x, x≠0,−1",
+          "explanation": "Factor x²−1 before canceling."
+        }
+      ]
+    },
+    {
+      "id": "A7F-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Divide (x+2)/x by (x²−4)/x.",
+      "answer_key": "1/(x−2), x≠0,−2,2",
+      "diagnostic_tag": "a7f_l",
+      "hint_steps": [
+        "Keep restrictions from the original expressions and divisor.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1/(x−2), x≠0,−2,2",
+          "explanation": "Keep restrictions from the original expressions and divisor."
+        }
+      ]
+    },
+    {
+      "id": "A7F-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Simplify (x²−9)/(x²−x−6).",
+      "answer_key": "(x+3)/(x+2), x≠3,−2",
+      "diagnostic_tag": "a7f_g",
+      "hint_steps": [
+        "Factor both quadratic polynomials first.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+3)/(x+2), x≠3,−2",
+          "explanation": "Factor both quadratic polynomials first."
+        }
+      ]
+    },
+    {
+      "id": "A7F-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Subtract 3/x−2/x².",
+      "answer_key": "(3x−2)/x², x≠0",
+      "diagnostic_tag": "a7f_g",
+      "hint_steps": [
+        "Rewrite 3/x as 3x/x².",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(3x−2)/x², x≠0",
+          "explanation": "Rewrite 3/x as 3x/x²."
+        }
+      ]
+    },
+    {
+      "id": "A7F-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Multiply (2x)/(x²−1) by (x+1)/(4x).",
+      "answer_key": "1/[2(x−1)], x≠0,±1",
+      "diagnostic_tag": "a7f_g",
+      "hint_steps": [
+        "Preserve restrictions from all original denominators.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1/[2(x−1)], x≠0,±1",
+          "explanation": "Preserve restrictions from all original denominators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Divide (1/x+1/(x+1)) by 1/x.",
+      "answer_key": "(2x+1)/(x+1), x≠0,−1",
+      "diagnostic_tag": "a7f_g",
+      "hint_steps": [
+        "Multiply by the reciprocal of 1/x and simplify.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2x+1)/(x+1), x≠0,−1",
+          "explanation": "Multiply by the reciprocal of 1/x and simplify."
+        }
+      ]
+    },
+    {
+      "id": "A7F-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the least common denominator?",
+      "answer_key": "2x",
+      "diagnostic_tag": "a7f_p",
+      "hint_steps": [
+        "Rewrite each fraction over 2x, then add numerators.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x",
+          "explanation": "Rewrite each fraction over 2x, then add numerators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the common denominator?",
+      "answer_key": "(x−1)(x+1)",
+      "diagnostic_tag": "a7f_p",
+      "hint_steps": [
+        "Add the numerators x+1 and x−1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)",
+          "explanation": "Add the numerators x+1 and x−1."
+        }
+      ]
+    },
+    {
+      "id": "A7F-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "How can 1/x be rewritten over x²?",
+      "answer_key": "x/x²",
+      "diagnostic_tag": "a7f_p",
+      "hint_steps": [
+        "Subtract the numerators.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x/x²",
+          "explanation": "Subtract the numerators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What common denominator is used?",
+      "answer_key": "(x+3)(x−3)",
+      "diagnostic_tag": "a7f_p",
+      "hint_steps": [
+        "The numerator becomes 2(x−3)−(x+3).",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+3)(x−3)",
+          "explanation": "The numerator becomes 2(x−3)−(x+3)."
+        }
+      ]
+    },
+    {
+      "id": "A7F-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Which factors can be canceled?",
+      "answer_key": "x+1 and one factor of x",
+      "diagnostic_tag": "a7f_p",
+      "hint_steps": [
+        "Factor x²−1 before canceling.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x+1 and one factor of x",
+          "explanation": "Factor x²−1 before canceling."
+        }
+      ]
+    },
+    {
+      "id": "A7F-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Why is x=2 excluded even after simplification?",
+      "answer_key": "the divisor is zero at x=2",
+      "diagnostic_tag": "a7f_m",
+      "hint_steps": [
+        "Keep restrictions from the original expressions and divisor.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the divisor is zero at x=2",
+          "explanation": "Keep restrictions from the original expressions and divisor."
+        }
+      ]
+    },
+    {
+      "id": "A7F-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which factors cancel?",
+      "answer_key": "x−3",
+      "diagnostic_tag": "a7f_m",
+      "hint_steps": [
+        "Factor both quadratic polynomials first.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x−3",
+          "explanation": "Factor both quadratic polynomials first."
+        }
+      ]
+    },
+    {
+      "id": "A7F-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the common denominator?",
+      "answer_key": "x²",
+      "diagnostic_tag": "a7f_m",
+      "hint_steps": [
+        "Rewrite 3/x as 3x/x².",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²",
+          "explanation": "Rewrite 3/x as 3x/x²."
+        }
+      ]
+    },
+    {
+      "id": "A7F-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Which factors cancel after factoring x²−1?",
+      "answer_key": "2x and x+1",
+      "diagnostic_tag": "a7f_m",
+      "hint_steps": [
+        "Preserve restrictions from all original denominators.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x and x+1",
+          "explanation": "Preserve restrictions from all original denominators."
+        }
+      ]
+    },
+    {
+      "id": "A7F-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the combined numerator before dividing?",
+      "answer_key": "(2x+1)/[x(x+1)]",
+      "diagnostic_tag": "a7f_m",
+      "hint_steps": [
+        "Multiply by the reciprocal of 1/x and simplify.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2x+1)/[x(x+1)]",
+          "explanation": "Multiply by the reciprocal of 1/x and simplify."
+        }
+      ]
+    }
+  ]
+}

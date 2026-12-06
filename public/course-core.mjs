@@ -92,7 +92,17 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-6h-model-rational-equations": { lesson_path: "/algebra2-6h-model-rational-equations.json", available_modes: ["lesson"] },
   "alg2-6i-solve-rational-equations": { lesson_path: "/algebra2-6i-solve-rational-equations.json", available_modes: ["lesson"] },
   "alg2-6j-check-rational-solutions": { lesson_path: "/algebra2-6j-check-rational-solutions.json", available_modes: ["lesson"] },
-  "alg2-6k-rational-asymptotes-and-restrictions": { lesson_path: "/algebra2-6k-rational-asymptotes-and-restrictions.json", available_modes: ["lesson"] }
+  "alg2-6k-rational-asymptotes-and-restrictions": { lesson_path: "/algebra2-6k-rational-asymptotes-and-restrictions.json", available_modes: ["lesson"] },
+  "alg2-6l-inverse-variation": { lesson_path: "/algebra2-6l-inverse-variation.json", available_modes: ["lesson"] },
+  "alg2-7a-complex-arithmetic": { lesson_path: "/algebra2-7a-complex-arithmetic.json", available_modes: ["lesson"] },
+  "alg2-7b-polynomial-arithmetic": { lesson_path: "/algebra2-7b-polynomial-arithmetic.json", available_modes: ["lesson"] },
+  "alg2-7c-polynomial-division": { lesson_path: "/algebra2-7c-polynomial-division.json", available_modes: ["lesson"] },
+  "alg2-7d-linear-factors-of-cubic-and-quartic-functions": { lesson_path: "/algebra2-7d-linear-factors-of-cubic-and-quartic-functions.json", available_modes: ["lesson"] },
+  "alg2-7e-advanced-polynomial-factoring": { lesson_path: "/algebra2-7e-advanced-polynomial-factoring.json", available_modes: ["lesson"] },
+  "alg2-7f-rational-expression-operations": { lesson_path: "/algebra2-7f-rational-expression-operations.json", available_modes: ["lesson"] },
+  "alg2-7g-equivalent-variable-radicals": { lesson_path: "/algebra2-7g-equivalent-variable-radicals.json", available_modes: ["lesson"] },
+  "alg2-7h-rational-exponent-equations": { lesson_path: "/algebra2-7h-rational-exponent-equations.json", available_modes: ["lesson"] },
+  "alg2-7i-domain-and-range-notation": { lesson_path: "/algebra2-7i-domain-and-range-notation.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

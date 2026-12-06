@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6l-inverse-variation",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6L"
+  ],
+  "title": "Model and Solve Inverse Variation",
+  "student_objective": "I can formulate and solve equations involving inverse variation using y=k/x and an equivalent constant-product relationship.",
+  "teacher_objective": "Assess learners' ability to formulate and solve equations involving inverse variation using y=k/x and an equivalent constant-product relationship.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6L-D01",
+      "A6L-D02",
+      "A6L-D03"
+    ],
+    "guided_item_ids": [
+      "A6L-G01",
+      "A6L-G02",
+      "A6L-G03",
+      "A6L-G04"
+    ],
+    "independent_item_ids": [
+      "A6L-P01",
+      "A6L-P02",
+      "A6L-P03",
+      "A6L-P04",
+      "A6L-P05"
+    ],
+    "mastery_item_ids": [
+      "A6L-M01",
+      "A6L-M02",
+      "A6L-M03",
+      "A6L-M04",
+      "A6L-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6L-C01",
+      "title": "Inverse variation model",
+      "content": "If y varies inversely with x, write y=k/x or xy=k, where k is a nonzero constant."
+    },
+    {
+      "id": "A6L-C02",
+      "title": "Find the constant",
+      "content": "Substitute a known ordered pair to determine k."
+    },
+    {
+      "id": "A6L-C03",
+      "title": "Solve and interpret",
+      "content": "Use the model to find an unknown value and check that the input is not zero."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6L-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "y varies inversely with x, and y=12 when x=3. Find the model.",
+      "answer_key": "y=36/x",
+      "diagnostic_tag": "a6l_d",
+      "solution_steps": [
+        {
+          "equation": "y=36/x",
+          "explanation": "For inverse variation, k=xy=12·3."
+        }
+      ]
+    },
+    {
+      "id": "A6L-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "x and y vary inversely. If x=5 and y=8, write the equation.",
+      "answer_key": "y=40/x",
+      "diagnostic_tag": "a6l_d",
+      "solution_steps": [
+        {
+          "equation": "y=40/x",
+          "explanation": "The constant of variation is 5·8=40."
+        }
+      ]
+    },
+    {
+      "id": "A6L-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "y varies inversely with x. When x=4, y=6. Find y when x=8.",
+      "answer_key": "y=3",
+      "diagnostic_tag": "a6l_d",
+      "solution_steps": [
+        {
+          "equation": "y=3",
+          "explanation": "Use y=24/x; at x=8, y=3."
+        }
+      ]
+    },
+    {
+      "id": "A6L-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Travel time t varies inversely with speed v for a 180-mile trip. Write the model.",
+      "answer_key": "t=180/v",
+      "diagnostic_tag": "a6l_l",
+      "hint_steps": [
+        "Time equals distance divided by speed.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "t=180/v",
+          "explanation": "Time equals distance divided by speed."
+        }
+      ]
+    },
+    {
+      "id": "A6L-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Pressure P varies inversely with volume V. If P=60 when V=2, write the model.",
+      "answer_key": "P=120/V",
+      "diagnostic_tag": "a6l_l",
+      "hint_steps": [
+        "The constant PV is 120.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "P=120/V",
+          "explanation": "The constant PV is 120."
+        }
+      ]
+    },
+    {
+      "id": "A6L-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A fixed job takes t hours with n workers, and time varies inversely with n. If 4 workers take 6 hours, find the model.",
+      "answer_key": "t=24/n",
+      "diagnostic_tag": "a6l_l",
+      "hint_steps": [
+        "The product nt=24 worker-hours.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "t=24/n",
+          "explanation": "The product nt=24 worker-hours."
+        }
+      ]
+    },
+    {
+      "id": "A6L-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "The equation y=72/x models inverse variation. Find x when y=9.",
+      "answer_key": "x=8",
+      "diagnostic_tag": "a6l_g",
+      "hint_steps": [
+        "Solve 9=72/x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=8",
+          "explanation": "Solve 9=72/x."
+        }
+      ]
+    },
+    {
+      "id": "A6L-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "x and y vary inversely with constant 20. Write the relationship in product form.",
+      "answer_key": "xy=20",
+      "diagnostic_tag": "a6l_g",
+      "hint_steps": [
+        "Divide the constant product by x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "xy=20",
+          "explanation": "Divide the constant product by x."
+        }
+      ]
+    },
+    {
+      "id": "A6L-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "The table has (x,y)=(2,18),(3,12),(6,6). Does it show inverse variation?",
+      "answer_key": "yes; xy=36 for every pair",
+      "diagnostic_tag": "a6l_g",
+      "hint_steps": [
+        "Each product equals 36.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes; xy=36 for every pair",
+          "explanation": "Each product equals 36."
+        }
+      ]
+    },
+    {
+      "id": "A6L-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For y=48/x, what happens to y when x doubles from 4 to 8?",
+      "answer_key": "y decreases from 12 to 6",
+      "diagnostic_tag": "a6l_g",
+      "hint_steps": [
+        "Doubling x halves y.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y decreases from 12 to 6",
+          "explanation": "Doubling x halves y."
+        }
+      ]
+    },
+    {
+      "id": "A6L-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is k?",
+      "answer_key": "36",
+      "diagnostic_tag": "a6l_p",
+      "hint_steps": [
+        "For inverse variation, k=xy=12·3.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "36",
+          "explanation": "For inverse variation, k=xy=12·3."
+        }
+      ]
+    },
+    {
+      "id": "A6L-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What product stays constant?",
+      "answer_key": "xy=40",
+      "diagnostic_tag": "a6l_p",
+      "hint_steps": [
+        "The constant of variation is 5·8=40.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "xy=40",
+          "explanation": "The constant of variation is 5·8=40."
+        }
+      ]
+    },
+    {
+      "id": "A6L-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What value of k does the given pair produce?",
+      "answer_key": "24",
+      "diagnostic_tag": "a6l_p",
+      "hint_steps": [
+        "Use y=24/x; at x=8, y=3.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "24",
+          "explanation": "Use y=24/x; at x=8, y=3."
+        }
+      ]
+    },
+    {
+      "id": "A6L-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is t at 60 miles per hour?",
+      "answer_key": "3 hours",
+      "diagnostic_tag": "a6l_p",
+      "hint_steps": [
+        "Time equals distance divided by speed.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3 hours",
+          "explanation": "Time equals distance divided by speed."
+        }
+      ]
+    },
+    {
+      "id": "A6L-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What pressure corresponds to V=5?",
+      "answer_key": "24",
+      "diagnostic_tag": "a6l_p",
+      "hint_steps": [
+        "The constant PV is 120.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "24",
+          "explanation": "The constant PV is 120."
+        }
+      ]
+    },
+    {
+      "id": "A6L-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "How long do 8 workers take under the model?",
+      "answer_key": "3 hours",
+      "diagnostic_tag": "a6l_m",
+      "hint_steps": [
+        "The product nt=24 worker-hours.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3 hours",
+          "explanation": "The product nt=24 worker-hours."
+        }
+      ]
+    },
+    {
+      "id": "A6L-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What product is constant?",
+      "answer_key": "xy=72",
+      "diagnostic_tag": "a6l_m",
+      "hint_steps": [
+        "Solve 9=72/x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "xy=72",
+          "explanation": "Solve 9=72/x."
+        }
+      ]
+    },
+    {
+      "id": "A6L-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Write y explicitly as a function of x.",
+      "answer_key": "y=20/x",
+      "diagnostic_tag": "a6l_m",
+      "hint_steps": [
+        "Divide the constant product by x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=20/x",
+          "explanation": "Divide the constant product by x."
+        }
+      ]
+    },
+    {
+      "id": "A6L-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the constant?",
+      "answer_key": "36",
+      "diagnostic_tag": "a6l_m",
+      "hint_steps": [
+        "Each product equals 36.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "36",
+          "explanation": "Each product equals 36."
+        }
+      ]
+    },
+    {
+      "id": "A6L-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What product stays unchanged?",
+      "answer_key": "xy=48",
+      "diagnostic_tag": "a6l_m",
+      "hint_steps": [
+        "Doubling x halves y.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "xy=48",
+          "explanation": "Doubling x halves y."
+        }
+      ]
+    }
+  ]
+}

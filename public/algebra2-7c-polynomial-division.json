@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7c-polynomial-division",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7C"
+  ],
+  "title": "Divide Cubic and Quartic Polynomials",
+  "student_objective": "I can determine the quotient, and any remainder, when a cubic or quartic polynomial is divided by a linear or quadratic polynomial.",
+  "teacher_objective": "Assess learners' ability to determine the quotient, and any remainder, when a cubic or quartic polynomial is divided by a linear or quadratic polynomial.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7C-D01",
+      "A7C-D02",
+      "A7C-D03"
+    ],
+    "guided_item_ids": [
+      "A7C-G01",
+      "A7C-G02",
+      "A7C-G03",
+      "A7C-G04"
+    ],
+    "independent_item_ids": [
+      "A7C-P01",
+      "A7C-P02",
+      "A7C-P03",
+      "A7C-P04",
+      "A7C-P05"
+    ],
+    "mastery_item_ids": [
+      "A7C-M01",
+      "A7C-M02",
+      "A7C-M03",
+      "A7C-M04",
+      "A7C-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7C-C01",
+      "title": "Use long or synthetic division",
+      "content": "Synthetic division is efficient for a linear divisor x−r; polynomial long division works for linear or quadratic divisors."
+    },
+    {
+      "id": "A7C-C02",
+      "title": "Keep degree order",
+      "content": "Write missing powers with zero coefficients so division steps align."
+    },
+    {
+      "id": "A7C-C03",
+      "title": "Check quotient and remainder",
+      "content": "Dividend = divisor·quotient + remainder; the remainder's degree is below the divisor's degree."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7C-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Divide x²+5x+6 by x+2.",
+      "answer_key": "quotient x+3, remainder 0",
+      "diagnostic_tag": "a7c_d",
+      "solution_steps": [
+        {
+          "equation": "quotient x+3, remainder 0",
+          "explanation": "Multiply divisor by quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Divide x³−1 by x−1.",
+      "answer_key": "quotient x²+x+1, remainder 0",
+      "diagnostic_tag": "a7c_d",
+      "solution_steps": [
+        {
+          "equation": "quotient x²+x+1, remainder 0",
+          "explanation": "The quotient is the other factor."
+        }
+      ]
+    },
+    {
+      "id": "A7C-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Divide x³+2x²−x−2 by x²−1.",
+      "answer_key": "quotient x+2, remainder 0",
+      "diagnostic_tag": "a7c_d",
+      "solution_steps": [
+        {
+          "equation": "quotient x+2, remainder 0",
+          "explanation": "Multiplying the divisor by x+2 reproduces the dividend."
+        }
+      ]
+    },
+    {
+      "id": "A7C-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Divide 2x³+3x²−8x−12 by x+2.",
+      "answer_key": "quotient 2x²−x−6, remainder 0",
+      "diagnostic_tag": "a7c_l",
+      "hint_steps": [
+        "Divide the leading term 2x³ by x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient 2x²−x−6, remainder 0",
+          "explanation": "Divide the leading term 2x³ by x."
+        }
+      ]
+    },
+    {
+      "id": "A7C-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Divide x⁴−1 by x−1.",
+      "answer_key": "quotient x³+x²+x+1, remainder 0",
+      "diagnostic_tag": "a7c_l",
+      "hint_steps": [
+        "Multiplication verifies the quotient.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient x³+x²+x+1, remainder 0",
+          "explanation": "Multiplication verifies the quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Divide x⁴−3x³+3x²−3x+2 by x²−3x+2.",
+      "answer_key": "quotient x²+1, remainder 0",
+      "diagnostic_tag": "a7c_l",
+      "hint_steps": [
+        "Distribute the quadratic factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient x²+1, remainder 0",
+          "explanation": "Distribute the quadratic factors."
+        }
+      ]
+    },
+    {
+      "id": "A7C-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Divide x³+1 by x²+1.",
+      "answer_key": "quotient x, remainder −x+1",
+      "diagnostic_tag": "a7c_g",
+      "hint_steps": [
+        "The remainder has degree less than 2.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient x, remainder −x+1",
+          "explanation": "The remainder has degree less than 2."
+        }
+      ]
+    },
+    {
+      "id": "A7C-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Divide x⁴+2x²+1 by x²+1.",
+      "answer_key": "quotient x²+1, remainder 0",
+      "diagnostic_tag": "a7c_g",
+      "hint_steps": [
+        "The divisor is also the quotient.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient x²+1, remainder 0",
+          "explanation": "The divisor is also the quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Divide 2x⁴−x³+3x²+5x−1 by x−2 and state the remainder.",
+      "answer_key": "quotient 2x³+3x²+9x+23, remainder 45",
+      "diagnostic_tag": "a7c_g",
+      "hint_steps": [
+        "Synthetic division gives the quotient and remainder.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient 2x³+3x²+9x+23, remainder 45",
+          "explanation": "Synthetic division gives the quotient and remainder."
+        }
+      ]
+    },
+    {
+      "id": "A7C-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Divide x⁴−5x²+4 by x²−1.",
+      "answer_key": "quotient x²−4, remainder 0",
+      "diagnostic_tag": "a7c_g",
+      "hint_steps": [
+        "Multiply the two quadratic factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "quotient x²−4, remainder 0",
+          "explanation": "Multiply the two quadratic factors."
+        }
+      ]
+    },
+    {
+      "id": "A7C-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "How can the result be checked?",
+      "answer_key": "(x+2)(x+3)=x²+5x+6",
+      "diagnostic_tag": "a7c_p",
+      "hint_steps": [
+        "Multiply divisor by quotient.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+2)(x+3)=x²+5x+6",
+          "explanation": "Multiply divisor by quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What identity helps factor the numerator?",
+      "answer_key": "x³−1=(x−1)(x²+x+1)",
+      "diagnostic_tag": "a7c_p",
+      "hint_steps": [
+        "The quotient is the other factor.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x³−1=(x−1)(x²+x+1)",
+          "explanation": "The quotient is the other factor."
+        }
+      ]
+    },
+    {
+      "id": "A7C-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "How can the numerator be grouped?",
+      "answer_key": "(x+2)(x²−1)",
+      "diagnostic_tag": "a7c_p",
+      "hint_steps": [
+        "Multiplying the divisor by x+2 reproduces the dividend.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+2)(x²−1)",
+          "explanation": "Multiplying the divisor by x+2 reproduces the dividend."
+        }
+      ]
+    },
+    {
+      "id": "A7C-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the first quotient term?",
+      "answer_key": "2x²",
+      "diagnostic_tag": "a7c_p",
+      "hint_steps": [
+        "Divide the leading term 2x³ by x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x²",
+          "explanation": "Divide the leading term 2x³ by x."
+        }
+      ]
+    },
+    {
+      "id": "A7C-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is x⁴−1 factored by difference of powers?",
+      "answer_key": "(x−1)(x³+x²+x+1)",
+      "diagnostic_tag": "a7c_p",
+      "hint_steps": [
+        "Multiplication verifies the quotient.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x³+x²+x+1)",
+          "explanation": "Multiplication verifies the quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What product confirms the result?",
+      "answer_key": "(x²−3x+2)(x²+1)",
+      "diagnostic_tag": "a7c_m",
+      "hint_steps": [
+        "Distribute the quadratic factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x²−3x+2)(x²+1)",
+          "explanation": "Distribute the quadratic factors."
+        }
+      ]
+    },
+    {
+      "id": "A7C-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is left after subtracting x(x²+1)?",
+      "answer_key": "−x+1",
+      "diagnostic_tag": "a7c_m",
+      "hint_steps": [
+        "The remainder has degree less than 2.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−x+1",
+          "explanation": "The remainder has degree less than 2."
+        }
+      ]
+    },
+    {
+      "id": "A7C-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What perfect-square identity appears?",
+      "answer_key": "(x²+1)²=x⁴+2x²+1",
+      "diagnostic_tag": "a7c_m",
+      "hint_steps": [
+        "The divisor is also the quotient.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x²+1)²=x⁴+2x²+1",
+          "explanation": "The divisor is also the quotient."
+        }
+      ]
+    },
+    {
+      "id": "A7C-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the remainder theorem value P(2)?",
+      "answer_key": "45",
+      "diagnostic_tag": "a7c_m",
+      "hint_steps": [
+        "Synthetic division gives the quotient and remainder.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "45",
+          "explanation": "Synthetic division gives the quotient and remainder."
+        }
+      ]
+    },
+    {
+      "id": "A7C-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What product checks the division?",
+      "answer_key": "(x²−1)(x²−4)=x⁴−5x²+4",
+      "diagnostic_tag": "a7c_m",
+      "hint_steps": [
+        "Multiply the two quadratic factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x²−1)(x²−4)=x⁴−5x²+4",
+          "explanation": "Multiply the two quadratic factors."
+        }
+      ]
+    }
+  ]
+}
