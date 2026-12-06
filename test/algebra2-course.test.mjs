@@ -395,6 +395,7 @@ test("Algebra 2 is linked from the Math Coach dashboard and lessons use the cour
   assert.match(page, /public-auth-config\.js/);
   assert.match(page, /Texas Algebra 2 Course/);
   assert.match(page, /all 48 content expectations/);
+  assert.match(page, /across seven course units/);
   assert.doesNotMatch(page, /Course preview|Preview status|noindex,nofollow/i);
   assert.match(page, /algebra2-course-page\.js/);
   assert.match(pageScript, /course: "algebra-2"/);
