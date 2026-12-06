@@ -58,7 +58,8 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a4a-correlation-coefficient": { lesson_path: "/a4a-correlation-coefficient.json", available_modes: ["lesson", "practice"] },
   "alg1-a4b-association-causation": { lesson_path: "/a4b-association-causation.json", available_modes: ["lesson", "practice"] },
   "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] },
-  "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] }
+  "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] },
+  "alg2-2b-write-and-graph-inverses": { lesson_path: "/algebra2-2b-write-and-graph-inverses.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

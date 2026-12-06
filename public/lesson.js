@@ -76,6 +76,35 @@ function renderAlgebra2Graphs(familyIds = []) {
   return `<section class="algebra2-graph-section" aria-labelledby="parentGraphTitle"><h3 id="parentGraphTitle">Parent function graph sketches</h3><p>Use each sketch to connect the equation with its domain, range, intercepts, symmetry, and asymptotes. The reciprocal and logarithm sketches show their breaks or boundaries.</p><div class="algebra2-graph-grid">${graphs.join("")}</div></section>`;
 }
 
+function renderInverseGraphs(graphs = []) {
+  const rendered = graphs.flatMap(graph => {
+    const bounds = [graph.x_min, graph.x_max, graph.y_min, graph.y_max];
+    if (!bounds.every(Number.isFinite) || graph.x_min >= graph.x_max || graph.y_min >= graph.y_max) return [];
+    const width = 360;
+    const height = 320;
+    const pad = 36;
+    const toX = x => pad + ((x - graph.x_min) / (graph.x_max - graph.x_min)) * (width - 2 * pad);
+    const toY = y => height - pad - ((y - graph.y_min) / (graph.y_max - graph.y_min)) * (height - 2 * pad);
+    const makePath = points => {
+      if (!Array.isArray(points) || points.length < 2 || !points.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) return "";
+      return points.map((point, index) => `${index ? "L" : "M"}${toX(point.x).toFixed(1)},${toY(point.y).toFixed(1)}`).join(" ");
+    };
+    const first = Math.max(graph.x_min, graph.y_min);
+    const last = Math.min(graph.x_max, graph.y_max);
+    const mirror = last > first
+      ? `<path class="inverse-graph-mirror" d="M${toX(first).toFixed(1)},${toY(first).toFixed(1)} L${toX(last).toFixed(1)},${toY(last).toFixed(1)}" />`
+      : "";
+    const axes = `${graph.y_min <= 0 && graph.y_max >= 0 ? `<line class="algebra2-graph-axis" x1="${pad}" y1="${toY(0)}" x2="${width - pad}" y2="${toY(0)}" />` : ""}${graph.x_min <= 0 && graph.x_max >= 0 ? `<line class="algebra2-graph-axis" x1="${toX(0)}" y1="${pad}" x2="${toX(0)}" y2="${height - pad}" />` : ""}`;
+    const functionPath = makePath(graph.function_points);
+    const inversePath = makePath(graph.inverse_points);
+    if (!functionPath || !inversePath) return [];
+    return [`<figure class="inverse-graph-card"><figcaption>${escapeHtml(graph.title || "Function and inverse graph")}</figcaption><p><span class="inverse-graph-key inverse-graph-key-function">${escapeHtml(graph.function_label || "f(x)")}</span><span class="inverse-graph-key inverse-graph-key-inverse">${escapeHtml(graph.inverse_label || "f⁻¹(x)")}</span><span class="inverse-graph-key inverse-graph-key-mirror">mirror y=x</span></p><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(graph.function_label || "Function")} and ${escapeHtml(graph.inverse_label || "its inverse")} reflect across y equals x"><rect class="algebra2-graph-frame" x="${pad}" y="${pad}" width="${width - 2 * pad}" height="${height - 2 * pad}" />${axes}${mirror}<path class="inverse-graph-function" d="${functionPath}" /><path class="inverse-graph-inverse" d="${inversePath}" /><text x="${width - pad + 5}" y="${toY(0) + 4}">x</text><text x="${toX(0) + 4}" y="${pad - 6}">y</text></svg></figure>`];
+  });
+  return rendered.length
+    ? `<section class="inverse-graph-section" aria-labelledby="inverseGraphTitle"><h3 id="inverseGraphTitle">Function and inverse: a reflection across y=x</h3><div class="inverse-graph-grid">${rendered.join("")}</div></section>`
+    : "";
+}
+
 function displayText(value) {
   return escapeHtml(formatMathNotation(value));
 }
@@ -558,6 +587,7 @@ function renderConceptStage() {
     </p>
     <div class="concept-grid">${cards}</div>
     ${renderAlgebra2Graphs(lessonModule.graph_families)}
+    ${renderInverseGraphs(lessonModule.inverse_graphs)}
     <button id="continueLessonBtn" class="lesson-primary-button" type="button">
       Continue to Worked Examples →
     </button>

@@ -37,14 +37,34 @@ test("Algebra 2 embeds the seven official process-standard codes", () => {
 test("the first Algebra 2 module is available while unfinished modules stay planned", () => {
   const modules = flattenCourseModules(catalog);
   const firstModule = findCourseModule(catalog, "alg2-2a-parent-graphs-and-attributes");
-  const remaining = modules.filter(module => module.module_id !== firstModule.module_id);
+  const secondModule = findCourseModule(catalog, "alg2-2b-write-and-graph-inverses");
+  const remaining = modules.filter(module => ![firstModule.module_id, secondModule.module_id].includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
   assert.equal(firstModule.status, "available");
   assert.equal(firstModule.lesson_path, "/algebra2-2a-parent-graphs-and-attributes.json");
   assert.deepEqual(firstModule.available_modes, ["lesson"]);
+  assert.equal(secondModule.teks[0], "A.2B");
+  assert.equal(secondModule.status, "available");
+  assert.equal(secondModule.lesson_path, "/algebra2-2b-write-and-graph-inverses.json");
+  assert.deepEqual(secondModule.available_modes, ["lesson"]);
   assert.ok(remaining.every(module => module.status === "planned"));
   assert.ok(remaining.every(module => module.available_modes.length === 0));
+});
+
+test("A.2B lesson validates inverse notation, reflection, and mastery", async () => {
+  const lesson = JSON.parse(
+    await readFile(new URL("../public/algebra2-2b-write-and-graph-inverses.json", import.meta.url), "utf8")
+  );
+
+  assert.deepEqual(validateLessonModule(lesson), []);
+  assert.equal(lesson.items.length, 20);
+  assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)));
+  assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5);
+  assert.equal(lesson.inverse_graphs.length, 1);
+  const visual = lesson.inverse_graphs[0];
+  assert.deepEqual(visual.function_points.map(({x,y}) => [x,y]), visual.inverse_points.map(({x,y}) => [y,x]));
+  assert.ok(visual.function_points.every(point => point.x >= visual.x_min && point.x <= visual.x_max && point.y >= visual.y_min && point.y <= visual.y_max));
 });
 
 test("A.2A lesson validates and includes every required lesson stage", async () => {
@@ -82,4 +102,5 @@ test("Algebra 2 preview page links the live module through the course-aware less
   assert.match(pageScript, /course: "algebra-2"/);
   assert.match(pageScript, /module: module\.module_id/);
   assert.match(lessonScript, /courseCatalogPath\(requestedCourse\)/);
+  assert.match(lessonScript, /renderInverseGraphs\(lessonModule\.inverse_graphs\)/);
 });
