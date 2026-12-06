@@ -16,13 +16,17 @@ export const families = Object.freeze({
  cubeRoot:{evaluate:x=>Math.cbrt(x),domain:'R',range:'R'},
  reciprocal:{evaluate:x=>x===0?null:1/x,domain:'R\\{0}',range:'R\\{0}'},
  exponential:{evaluate:x=>2**x,domain:'R',range:'(0,∞)'},
- logarithmic:{evaluate:x=>x>0?Math.log2(x):null,domain:'(0,∞)',range:'R'}
+ exponential10:{evaluate:x=>10**x,domain:'R',range:'(0,∞)'},
+ exponentialE:{evaluate:x=>Math.exp(x),domain:'R',range:'(0,∞)'},
+ logarithmic:{evaluate:x=>x>0?Math.log2(x):null,domain:'(0,∞)',range:'R'},
+ logarithmic10:{evaluate:x=>x>0?Math.log10(x):null,domain:'(0,∞)',range:'R'},
+ logarithmicE:{evaluate:x=>x>0?Math.log(x):null,domain:'(0,∞)',range:'R'}
 });
 export function practice(seed=0) {
  if(!Number.isSafeInteger(seed)||seed<0) throw new RangeError('Invalid seed');
- const family=Object.keys(families)[seed%9];
+ const family=Object.keys(families)[seed%Object.keys(families).length];
  const n=1+Math.floor(seed/9)%5;
- const x=family==='squareRoot'?n*n:family==='cubeRoot'?n**3:family==='logarithmic'?2**n:n;
+ const x=family==='squareRoot'?n*n:family==='cubeRoot'?n**3:family.startsWith('logarithmic')?({logarithmic:2,logarithmic10:10,logarithmicE:Math.E}[family])**n:n;
  return {family,x,prompt:'Evaluate the '+family+' parent function at x='+x,answer:families[family].evaluate(x)};
 }
 export function grade(question,response) {

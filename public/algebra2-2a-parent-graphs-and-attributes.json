@@ -1,0 +1,629 @@
+{
+  "module_id": "alg2-2a-parent-graphs-and-attributes",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.2A"
+  ],
+  "title": "Parent Functions: Graphs and Key Attributes",
+  "student_objective": "I can recognize the Algebra 2 parent functions and use their graphs to describe domain, range, intercepts, symmetry, asymptotes, and extrema on an interval.",
+  "teacher_objective": "Check whether students can connect each parent rule to its graph and state only attributes that apply to that family.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A2A-D01",
+      "A2A-D02",
+      "A2A-D03"
+    ],
+    "guided_item_ids": [
+      "A2A-G01",
+      "A2A-G02",
+      "A2A-G03",
+      "A2A-G04"
+    ],
+    "independent_item_ids": [
+      "A2A-P01",
+      "A2A-P02",
+      "A2A-P03",
+      "A2A-P04",
+      "A2A-P05"
+    ],
+    "mastery_item_ids": [
+      "A2A-M01",
+      "A2A-M02",
+      "A2A-M03",
+      "A2A-M04",
+      "A2A-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Graph and function readiness"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Recognize the parent families"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Read key graph attributes"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try the attributes yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check what you know"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A2A-C01",
+      "title": "Match the rule to its shape",
+      "content": "The square-root parent f(x)=√x begins at (0,0) and extends right. The reciprocal parent f(x)=1/x has two branches and a break at x=0. The cubic x³ and cube-root ∛x pass through the origin and have origin symmetry. The exponential bˣ (b=2, 10, or e) passes through (0,1). The absolute-value graph |x| is a V with y-axis symmetry. The logarithm log_b(x) (b=2, 10, or e) passes through (1,0)."
+    },
+    {
+      "id": "A2A-C02",
+      "title": "Domain and range come from the graph",
+      "content": "Domain lists allowed x-values; range lists resulting y-values. For √x, both are [0,∞). For 1/x, zero is excluded from both. For x³, ∛x, and |x|, the domain is all real numbers; the ranges are all reals for x³ and ∛x, and y≥0 for |x|. For bˣ, the domain is all reals and the range is y>0. For log_b(x), the domain is x>0 and the range is all reals."
+    },
+    {
+      "id": "A2A-C03",
+      "title": "Intercepts, symmetry, and asymptotes",
+      "content": "An x-intercept occurs where y=0; a y-intercept occurs where x=0. The reciprocal graph has asymptotes x=0 and y=0 and no intercepts. The exponential has y-intercept (0,1) and horizontal asymptote y=0. The logarithm has x-intercept (1,0) and vertical asymptote x=0. The absolute-value graph is symmetric across the y-axis; x³ and ∛x are symmetric about the origin."
+    },
+    {
+      "id": "A2A-C04",
+      "title": "Maximum and minimum depend on the interval",
+      "content": "A graph can have an extreme value on a restricted interval even when it has none over all real numbers. Check the endpoints and any turning point that lies inside the interval. For example, |x| on [-2,3] has a minimum of 0 at x=0 and a maximum of 3 at x=3."
+    }
+  ],
+  "items": [
+    {
+      "id": "A2A-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=√x, what is the smallest allowed x-value? Enter a number.",
+      "answer_key": "0",
+      "diagnostic_tag": "square_root_domain",
+      "hint_steps": [
+        "A real square root cannot have a negative radicand.",
+        "The boundary occurs when x=0.",
+        "The smallest allowed value is 0."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x ≥ 0",
+          "explanation": "The radicand must be nonnegative."
+        },
+        {
+          "equation": "smallest x = 0",
+          "explanation": "Zero is allowed and is the domain boundary."
+        }
+      ]
+    },
+    {
+      "id": "A2A-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=1/x, which x-value is excluded from the domain? Enter a number.",
+      "answer_key": "0",
+      "diagnostic_tag": "reciprocal_restriction",
+      "critical_misconception": true,
+      "hint_steps": [
+        "A denominator cannot equal zero.",
+        "Find the input that makes the denominator zero.",
+        "That input is excluded."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x ≠ 0",
+          "explanation": "Division by zero is undefined."
+        },
+        {
+          "equation": "excluded value = 0",
+          "explanation": "The reciprocal graph has a vertical asymptote at x=0."
+        }
+      ]
+    },
+    {
+      "id": "A2A-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "What is the y-intercept of f(x)=2ˣ? Enter its y-value.",
+      "answer_key": "1",
+      "diagnostic_tag": "exponential_intercept",
+      "hint_steps": [
+        "A y-intercept happens when x=0.",
+        "Evaluate 2⁰.",
+        "The y-value is 1."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(0)=2⁰",
+          "explanation": "Substitute x=0."
+        },
+        {
+          "equation": "f(0)=1",
+          "explanation": "Any positive-base exponential parent bˣ has y-intercept 1."
+        }
+      ]
+    },
+    {
+      "id": "A2A-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "State the domain, range, and intercept of f(x)=√x.",
+      "answer_key": "domain x≥0; range y≥0; intercept (0,0)",
+      "accepted_answers": [
+        "domain x>=0 range y>=0 intercept (0,0)"
+      ],
+      "solution_steps": [
+        {
+          "equation": "x ≥ 0",
+          "explanation": "Only nonnegative inputs produce real square roots."
+        },
+        {
+          "equation": "y ≥ 0",
+          "explanation": "A principal square root never produces a negative output."
+        },
+        {
+          "equation": "f(0)=0",
+          "explanation": "The graph touches both axes at (0,0)."
+        }
+      ]
+    },
+    {
+      "id": "A2A-L02",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=1/x, identify the vertical and horizontal asymptotes and say whether either axis is an intercept.",
+      "answer_key": "x=0 and y=0; neither is an intercept",
+      "accepted_answers": [
+        "x=0 y=0 neither is an intercept",
+        "vertical x=0 horizontal y=0 no intercepts"
+      ],
+      "critical_misconception": true,
+      "solution_steps": [
+        {
+          "equation": "x=0",
+          "explanation": "The function is undefined when x=0, so the y-axis is a vertical asymptote."
+        },
+        {
+          "equation": "y=0",
+          "explanation": "As |x| grows, 1/x approaches zero, so the x-axis is a horizontal asymptote."
+        },
+        {
+          "equation": "no intercepts",
+          "explanation": "The graph approaches both axes but never crosses either one."
+        }
+      ]
+    },
+    {
+      "id": "A2A-L03",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=|x| on [-2,3], give the minimum and maximum values.",
+      "answer_key": "minimum 0; maximum 3",
+      "accepted_answers": [
+        "min 0 max 3",
+        "minimum=0 maximum=3"
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(0)=0",
+          "explanation": "The vertex x=0 is inside the interval and gives the minimum."
+        },
+        {
+          "equation": "f(-2)=2; f(3)=3",
+          "explanation": "Check the endpoints for the largest value."
+        },
+        {
+          "equation": "minimum 0; maximum 3",
+          "explanation": "Compare the vertex and endpoint values."
+        }
+      ]
+    },
+    {
+      "id": "A2A-G01",
+      "type": "guided_practice",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=log₁₀(x), what is the x-intercept? Enter it as an ordered pair.",
+      "answer_key": "(1,0)",
+      "accepted_answers": [
+        "(1,0)",
+        "1,0"
+      ],
+      "diagnostic_tag": "log_intercept",
+      "hint_steps": [
+        "Set the output equal to zero.",
+        "log₁₀(x)=0 means 10⁰=x.",
+        "So x=1 and the point is (1,0)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "log₁₀(x)=0",
+          "explanation": "An x-intercept has y=0."
+        },
+        {
+          "equation": "x=10⁰=1",
+          "explanation": "Rewrite in exponential form."
+        },
+        {
+          "equation": "(1,0)",
+          "explanation": "This is the x-intercept for every log_b(x) parent."
+        }
+      ]
+    },
+    {
+      "id": "A2A-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Which parent function has a graph symmetric across the y-axis: |x| or x³? Answer |x| or x³.",
+      "answer_key": "|x|",
+      "accepted_answers": [
+        "|x|",
+        "absolute value",
+        "abs(x)"
+      ],
+      "diagnostic_tag": "symmetry",
+      "hint_steps": [
+        "Reflect each graph across the y-axis.",
+        "The V-shaped graph stays in the same place.",
+        "That graph is |x|."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|-x|=|x|",
+          "explanation": "The output is unchanged when x is replaced by -x."
+        },
+        {
+          "equation": "|x| has y-axis symmetry",
+          "explanation": "The cubic instead has origin symmetry."
+        }
+      ]
+    },
+    {
+      "id": "A2A-G03",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=10ˣ, state the horizontal asymptote as an equation.",
+      "answer_key": "y=0",
+      "accepted_answers": [
+        "y=0",
+        "0"
+      ],
+      "diagnostic_tag": "exponential_asymptote",
+      "hint_steps": [
+        "The parent exponential approaches the x-axis on one end.",
+        "It does not cross the x-axis.",
+        "The x-axis equation is y=0."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3ˣ > 0",
+          "explanation": "The output remains positive."
+        },
+        {
+          "equation": "y approaches 0",
+          "explanation": "The graph approaches the x-axis without reaching it."
+        },
+        {
+          "equation": "horizontal asymptote: y=0",
+          "explanation": "This holds for bˣ when b is 2, 10, or e."
+        }
+      ]
+    },
+    {
+      "id": "A2A-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the range of f(x)=∛x? Answer using words.",
+      "answer_key": "all real numbers",
+      "accepted_answers": [
+        "all real numbers",
+        "all real",
+        "real numbers"
+      ],
+      "diagnostic_tag": "cube_root_range",
+      "hint_steps": [
+        "A cube root can take a positive or negative input.",
+        "Its output can also be positive, zero, or negative.",
+        "There is no upper or lower bound."
+      ],
+      "solution_steps": [
+        {
+          "equation": "∛(-8)=-2; ∛8=2",
+          "explanation": "The graph reaches negative and positive outputs."
+        },
+        {
+          "equation": "range: all real numbers",
+          "explanation": "Every real output has a real cube root input."
+        }
+      ]
+    },
+    {
+      "id": "A2A-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the domain of f(x)=∛x? Answer using words.",
+      "answer_key": "all real numbers",
+      "accepted_answers": [
+        "all real numbers",
+        "all real",
+        "real numbers"
+      ],
+      "diagnostic_tag": "cube_root_domain",
+      "hint_steps": [
+        "Cube roots are defined for negative and positive real inputs.",
+        "There is no denominator or even root restriction.",
+        "The domain is all real numbers."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x ∈ R",
+          "explanation": "Negative, zero, and positive inputs are allowed."
+        }
+      ]
+    },
+    {
+      "id": "A2A-P02",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the range of f(x)=|x|? Answer as an inequality.",
+      "answer_key": "y≥0",
+      "accepted_answers": [
+        "y>=0",
+        "range y>=0"
+      ],
+      "diagnostic_tag": "absolute_value_range",
+      "hint_steps": [
+        "Absolute value is never negative.",
+        "The vertex reaches zero.",
+        "The outputs satisfy y≥0."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|x| ≥ 0",
+          "explanation": "Absolute value gives distance from zero."
+        },
+        {
+          "equation": "range: y ≥ 0",
+          "explanation": "The minimum output is zero."
+        }
+      ]
+    },
+    {
+      "id": "A2A-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=log₂(x), state the vertical asymptote as an equation.",
+      "answer_key": "x=0",
+      "accepted_answers": [
+        "x=0",
+        "0"
+      ],
+      "diagnostic_tag": "log_asymptote",
+      "hint_steps": [
+        "The logarithm is defined only for x>0.",
+        "The graph approaches the boundary of its domain.",
+        "That boundary is x=0."
+      ],
+      "solution_steps": [
+        {
+          "equation": "domain: x > 0",
+          "explanation": "Inputs must be positive."
+        },
+        {
+          "equation": "vertical asymptote: x=0",
+          "explanation": "The graph approaches the y-axis from the right."
+        }
+      ]
+    },
+    {
+      "id": "A2A-P04",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=x³ on [-2,1], give the minimum and maximum values.",
+      "answer_key": "minimum -8; maximum 1",
+      "accepted_answers": [
+        "min -8 max 1",
+        "minimum=-8 maximum=1"
+      ],
+      "diagnostic_tag": "cubic_extrema",
+      "hint_steps": [
+        "The cubic increases across the real line.",
+        "Evaluate the two interval endpoints.",
+        "Compare f(-2) and f(1)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "f(-2)=(-2)³=-8",
+          "explanation": "The left endpoint gives the minimum."
+        },
+        {
+          "equation": "f(1)=1³=1",
+          "explanation": "The right endpoint gives the maximum."
+        }
+      ]
+    },
+    {
+      "id": "A2A-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the range of f(x)=10ˣ? Answer as an inequality.",
+      "answer_key": "y>0",
+      "accepted_answers": [
+        "y>0",
+        "range y>0"
+      ],
+      "diagnostic_tag": "exponential_range",
+      "hint_steps": [
+        "A positive base raised to any real exponent stays positive.",
+        "The output can get close to zero but never equals zero.",
+        "Write y>0."
+      ],
+      "solution_steps": [
+        {
+          "equation": "10ˣ > 0",
+          "explanation": "Every output is positive."
+        },
+        {
+          "equation": "range: y > 0",
+          "explanation": "Zero is approached but not attained."
+        }
+      ]
+    },
+    {
+      "id": "A2A-M01",
+      "type": "mastery_check",
+      "difficulty": "Foundational",
+      "prompt": "What is the domain of f(x)=1/x? Answer in words or set notation.",
+      "answer_key": "all real x except 0",
+      "accepted_answers": [
+        "all real x except 0",
+        "x∈r, x≠0",
+        "real numbers except 0"
+      ],
+      "diagnostic_tag": "reciprocal_domain",
+      "critical_misconception": true,
+      "solution_steps": [
+        {
+          "equation": "x ≠ 0",
+          "explanation": "Zero makes the denominator zero."
+        },
+        {
+          "equation": "domain: all real numbers except 0",
+          "explanation": "Every other real input is allowed."
+        }
+      ]
+    },
+    {
+      "id": "A2A-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the y-intercept of f(x)=eˣ? Enter it as an ordered pair.",
+      "answer_key": "(0,1)",
+      "accepted_answers": [
+        "(0,1)",
+        "0,1"
+      ],
+      "diagnostic_tag": "exponential_intercept",
+      "solution_steps": [
+        {
+          "equation": "f(0)=e⁰=1",
+          "explanation": "At x=0, every positive-base exponential equals one."
+        },
+        {
+          "equation": "y-intercept: (0,1)",
+          "explanation": "The graph crosses the y-axis at this point."
+        }
+      ]
+    },
+    {
+      "id": "A2A-M03",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which symmetry does f(x)=x³ have: y-axis symmetry, origin symmetry, or neither?",
+      "answer_key": "origin symmetry",
+      "accepted_answers": [
+        "origin symmetry",
+        "symmetric about the origin",
+        "origin"
+      ],
+      "diagnostic_tag": "cubic_symmetry",
+      "solution_steps": [
+        {
+          "equation": "(-x)³=-x³",
+          "explanation": "Opposite inputs produce opposite outputs."
+        },
+        {
+          "equation": "origin symmetry",
+          "explanation": "A 180-degree rotation about the origin leaves the graph unchanged."
+        }
+      ]
+    },
+    {
+      "id": "A2A-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=|x| on [-4,2], what is the maximum value? Enter a number.",
+      "answer_key": "4",
+      "diagnostic_tag": "interval_maximum",
+      "solution_steps": [
+        {
+          "equation": "f(-4)=4; f(2)=2",
+          "explanation": "Evaluate the endpoints and check the vertex."
+        },
+        {
+          "equation": "f(0)=0",
+          "explanation": "The vertex is the minimum, not the maximum."
+        },
+        {
+          "equation": "maximum = 4",
+          "explanation": "The largest value on this interval is at x=-4."
+        }
+      ]
+    },
+    {
+      "id": "A2A-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=log₁₀(x), state its domain and range using inequalities or words.",
+      "answer_key": "domain x>0; range all real numbers",
+      "accepted_answers": [
+        "domain x>0 range all real numbers",
+        "domain positive real numbers range all real numbers",
+        "x>0; all real y"
+      ],
+      "diagnostic_tag": "log_domain_range",
+      "solution_steps": [
+        {
+          "equation": "x > 0",
+          "explanation": "A logarithm requires a positive input."
+        },
+        {
+          "equation": "range: all real numbers",
+          "explanation": "Log outputs can be any real number."
+        }
+      ]
+    }
+  ],
+  "graph_families": [
+    "squareRoot",
+    "reciprocal",
+    "cubic",
+    "cubeRoot",
+    "exponential",
+    "exponential10",
+    "exponentialE",
+    "absolute",
+    "logarithmic",
+    "logarithmic10",
+    "logarithmicE"
+  ]
+}

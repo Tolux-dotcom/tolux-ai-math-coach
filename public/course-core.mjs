@@ -1,4 +1,12 @@
 const TEKS_PATTERN = /^A\.(?:[1-9]|1[0-2])[A-Z]$/;
+const COURSE_CATALOG_PATHS = Object.freeze({
+  "algebra-1": "/algebra1-course.json",
+  "algebra-2": "/algebra2-course.json"
+});
+
+export function courseCatalogPath(courseId = "algebra-1") {
+  return COURSE_CATALOG_PATHS[courseId] || null;
+}
 
 const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a5a-linear-equations": { lesson_path: "/a5a-linear-equations.json", available_modes: ["lesson", "practice"] },
@@ -49,7 +57,8 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a3h-graph-systems-of-inequalities": { lesson_path: "/a3h-graph-systems-of-inequalities.json", available_modes: ["lesson", "practice"] },
   "alg1-a4a-correlation-coefficient": { lesson_path: "/a4a-correlation-coefficient.json", available_modes: ["lesson", "practice"] },
   "alg1-a4b-association-causation": { lesson_path: "/a4b-association-causation.json", available_modes: ["lesson", "practice"] },
-  "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] }
+  "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] },
+  "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {
