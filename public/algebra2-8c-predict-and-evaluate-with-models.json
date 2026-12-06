@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-8c-predict-and-evaluate-with-models",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.8C"
+  ],
+  "title": "Predict and evaluate with models",
+  "student_objective": "I can use linear, quadratic, and exponential models to predict, make decisions, and judge whether conclusions are reasonable.",
+  "teacher_objective": "Assess learners' ability to use linear, quadratic, and exponential models to predict, make decisions, and judge whether conclusions are reasonable.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A8C-D01",
+      "A8C-D02",
+      "A8C-D03"
+    ],
+    "guided_item_ids": [
+      "A8C-G01",
+      "A8C-G02",
+      "A8C-G03",
+      "A8C-G04"
+    ],
+    "independent_item_ids": [
+      "A8C-P01",
+      "A8C-P02",
+      "A8C-P03",
+      "A8C-P04",
+      "A8C-P05"
+    ],
+    "mastery_item_ids": [
+      "A8C-M01",
+      "A8C-M02",
+      "A8C-M03",
+      "A8C-M04",
+      "A8C-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A-C01",
+      "title": "Predict with the model",
+      "content": "Substitute the input and keep the variable units attached to the result."
+    },
+    {
+      "id": "A-C02",
+      "title": "Know the data range",
+      "content": "Interpolation is within observed inputs; extrapolation is outside and usually less certain."
+    },
+    {
+      "id": "A-C03",
+      "title": "Judge the conclusion",
+      "content": "Check residuals, assumptions, context, and whether a decision threshold is crossed."
+    }
+  ],
+  "items": [
+    {
+      "id": "A8C-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A linear model C=12+4m gives cost in dollars for m months. Predict C at m=5.",
+      "answer_key": "$32",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "$32",
+          "explanation": "Substitute the input into the linear model and interpret the output units."
+        }
+      ]
+    },
+    {
+      "id": "A8C-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A projectile model h=−5t²+20t+1 gives height in meters. Predict h at t=2.",
+      "answer_key": "21 m",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "21 m",
+          "explanation": "Evaluate the quadratic expression at the given time."
+        }
+      ]
+    },
+    {
+      "id": "A8C-D03",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A population model P=200(1.5)^t gives population after t years. Predict at t=2.",
+      "answer_key": "450",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "450",
+          "explanation": "Use the exponential model and interpret the result as a prediction."
+        }
+      ]
+    },
+    {
+      "id": "A8C-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Observed x-values range from 2 to 10. Is predicting at x=7 interpolation or extrapolation?",
+      "answer_key": "Interpolation; 7 is within the observed range.",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "Interpolation; 7 is within the observed range.",
+          "explanation": "Predictions within the observed input range are interpolations."
+        }
+      ],
+      "hint_steps": [
+        "Predictions within the observed input range are interpolations.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-L02",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Observed x-values range from 2 to 10. Is predicting at x=14 interpolation or extrapolation?",
+      "answer_key": "Extrapolation; 14 is outside the observed range.",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "Extrapolation; 14 is outside the observed range.",
+          "explanation": "Extrapolation extends the model beyond collected inputs and carries greater uncertainty."
+        }
+      ],
+      "hint_steps": [
+        "Extrapolation extends the model beyond collected inputs and carries greater uncertainty.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-L03",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A model predicts 52 units; actual value is 49. Find residual actual−predicted.",
+      "answer_key": "−3 units",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "−3 units",
+          "explanation": "Residual equals observed value minus predicted value."
+        }
+      ],
+      "hint_steps": [
+        "Residual equals observed value minus predicted value.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A store model predicts revenue $2,400 and a decision rule requires at least $2,500. Does it meet the rule?",
+      "answer_key": "No; $2,400 is $100 below the $2,500 threshold.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "No; $2,400 is $100 below the $2,500 threshold.",
+          "explanation": "Compare the model prediction directly with the stated threshold."
+        }
+      ],
+      "hint_steps": [
+        "Compare the model prediction directly with the stated threshold.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A linear population model predicts −20 people after 30 years. Is this a reasonable prediction?",
+      "answer_key": "No; a negative population is impossible, so the model or extrapolation is unsuitable.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "No; a negative population is impossible, so the model or extrapolation is unsuitable.",
+          "explanation": "Context can make a numerical model output invalid."
+        }
+      ],
+      "hint_steps": [
+        "Context can make a numerical model output invalid.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Data span x=0 to 6; a model predicts at x=5. What limitation should be mentioned?",
+      "answer_key": "It is interpolation, but uncertainty and measurement/model error remain; check fit and residuals.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "It is interpolation, but uncertainty and measurement/model error remain; check fit and residuals.",
+          "explanation": "Being within the observed range does not guarantee an exact prediction."
+        }
+      ],
+      "hint_steps": [
+        "Being within the observed range does not guarantee an exact prediction.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A quadratic model fits well for observed times 0–4 seconds but is used at 20 seconds. Give a critical judgment.",
+      "answer_key": "Extrapolation is far beyond the data; the prediction is uncertain and may violate the physical context.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "Extrapolation is far beyond the data; the prediction is uncertain and may violate the physical context.",
+          "explanation": "Long extrapolations compound assumptions and may stop representing real conditions."
+        }
+      ],
+      "hint_steps": [
+        "Long extrapolations compound assumptions and may stop representing real conditions.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8C-P01",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A linear model T=7+3d gives total distance in km after d days. Predict at d=6.",
+      "answer_key": "25 km",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Substitute the input into the linear model and interpret the output units.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "25 km",
+          "explanation": "Substitute the input into the linear model and interpret the output units."
+        }
+      ]
+    },
+    {
+      "id": "A8C-P02",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A toy rocket model h=−4t²+16t+2. Predict at t=1.",
+      "answer_key": "14 m",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Evaluate the quadratic expression at the given time.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "14 m",
+          "explanation": "Evaluate the quadratic expression at the given time."
+        }
+      ]
+    },
+    {
+      "id": "A8C-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A value model V=1000(0.8)^t gives value after t years. Predict at t=3.",
+      "answer_key": "512",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Use the exponential model and interpret the result as a prediction.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "512",
+          "explanation": "Use the exponential model and interpret the result as a prediction."
+        }
+      ]
+    },
+    {
+      "id": "A8C-P04",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Observed times range from 0 to 12 hours. Classify a prediction at t=8.",
+      "answer_key": "Interpolation; 8 lies within the data range.",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Predictions within the observed input range are interpolations.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Interpolation; 8 lies within the data range.",
+          "explanation": "Predictions within the observed input range are interpolations."
+        }
+      ]
+    },
+    {
+      "id": "A8C-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Observed data cover years 2018–2024. Predicting for 2028 is what kind?",
+      "answer_key": "Extrapolation; 2028 is beyond the observed years.",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Extrapolation extends the model beyond collected inputs and carries greater uncertainty.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Extrapolation; 2028 is beyond the observed years.",
+          "explanation": "Extrapolation extends the model beyond collected inputs and carries greater uncertainty."
+        }
+      ]
+    },
+    {
+      "id": "A8C-M01",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Predicted 108, actual 115. Find residual actual−predicted.",
+      "answer_key": "7",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Residual equals observed value minus predicted value.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "7",
+          "explanation": "Residual equals observed value minus predicted value."
+        }
+      ]
+    },
+    {
+      "id": "A8C-M02",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "A plan predicts 68 sign-ups; the goal is at least 70. Does it meet the goal?",
+      "answer_key": "No; it is 2 sign-ups short.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Compare the model prediction directly with the stated threshold.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "No; it is 2 sign-ups short.",
+          "explanation": "Compare the model prediction directly with the stated threshold."
+        }
+      ]
+    },
+    {
+      "id": "A8C-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "A model predicts a negative number of sales. Is that output reasonable?",
+      "answer_key": "No; sales cannot be negative, so the prediction or model must be reconsidered.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Context can make a numerical model output invalid.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "No; sales cannot be negative, so the prediction or model must be reconsidered.",
+          "explanation": "Context can make a numerical model output invalid."
+        }
+      ]
+    },
+    {
+      "id": "A8C-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "A model predicts at x=4 within data x=1 to 8. What should still be checked?",
+      "answer_key": "Check residuals and context; interpolation can still be inaccurate.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Being within the observed range does not guarantee an exact prediction.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Check residuals and context; interpolation can still be inaccurate.",
+          "explanation": "Being within the observed range does not guarantee an exact prediction."
+        }
+      ]
+    },
+    {
+      "id": "A8C-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "An exponential trend fits years 1–5 and is projected 40 years ahead. Give a critical judgment.",
+      "answer_key": "Long-range extrapolation is unreliable; assumptions and changing conditions must be checked.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Long extrapolations compound assumptions and may stop representing real conditions.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Long-range extrapolation is unreliable; assumptions and changing conditions must be checked.",
+          "explanation": "Long extrapolations compound assumptions and may stop representing real conditions."
+        }
+      ]
+    }
+  ]
+}

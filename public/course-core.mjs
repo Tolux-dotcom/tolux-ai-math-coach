@@ -102,7 +102,10 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-7f-rational-expression-operations": { lesson_path: "/algebra2-7f-rational-expression-operations.json", available_modes: ["lesson"] },
   "alg2-7g-equivalent-variable-radicals": { lesson_path: "/algebra2-7g-equivalent-variable-radicals.json", available_modes: ["lesson"] },
   "alg2-7h-rational-exponent-equations": { lesson_path: "/algebra2-7h-rational-exponent-equations.json", available_modes: ["lesson"] },
-  "alg2-7i-domain-and-range-notation": { lesson_path: "/algebra2-7i-domain-and-range-notation.json", available_modes: ["lesson"] }
+  "alg2-7i-domain-and-range-notation": { lesson_path: "/algebra2-7i-domain-and-range-notation.json", available_modes: ["lesson"] },
+  "alg2-8a-choose-a-model": { lesson_path: "/algebra2-8a-choose-a-model.json", available_modes: ["lesson"] },
+  "alg2-8b-linear-quadratic-and-exponential-regression": { lesson_path: "/algebra2-8b-linear-quadratic-and-exponential-regression.json", available_modes: ["lesson"] },
+  "alg2-8c-predict-and-evaluate-with-models": { lesson_path: "/algebra2-8c-predict-and-evaluate-with-models.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

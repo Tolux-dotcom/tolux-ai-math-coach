@@ -226,6 +226,24 @@ const fifthAlgebra2Batch = [
   }
 ];
 
+const sixthAlgebra2Batch = [
+  {
+    "module_id": "alg2-8a-choose-a-model",
+    "teks": "A.8A",
+    "filename": "algebra2-8a-choose-a-model.json"
+  },
+  {
+    "module_id": "alg2-8b-linear-quadratic-and-exponential-regression",
+    "teks": "A.8B",
+    "filename": "algebra2-8b-linear-quadratic-and-exponential-regression.json"
+  },
+  {
+    "module_id": "alg2-8c-predict-and-evaluate-with-models",
+    "teks": "A.8C",
+    "filename": "algebra2-8c-predict-and-evaluate-with-models.json"
+  }
+];
+
 test("Algebra 2 catalog validates all 48 content expectations", () => {
   const modules = flattenCourseModules(catalog);
   const standards = modules.map(module => module.teks[0]);
@@ -253,7 +271,7 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
   const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
   const fifthModule = findCourseModule(catalog, "alg2-3a-model-three-variable-and-nonlinear-systems");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id), ...thirdAlgebra2Batch.map(entry => entry.module_id), ...fourthAlgebra2Batch.map(entry => entry.module_id), ...fifthAlgebra2Batch.map(entry => entry.module_id)];
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id), ...thirdAlgebra2Batch.map(entry => entry.module_id), ...fourthAlgebra2Batch.map(entry => entry.module_id), ...fifthAlgebra2Batch.map(entry => entry.module_id), ...sixthAlgebra2Batch.map(entry => entry.module_id)];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -490,5 +508,21 @@ test("the fifth ten Algebra 2 lessons validate and are available", async () => {
     if (entry.teks === "A.7G") assert.ok(lesson.items.some(item => item.answer_key.includes("|x|")));
     if (entry.teks === "A.7H") assert.ok(lesson.items.some(item => item.answer_key.includes("x=−8 or x=8")));
     if (entry.teks === "A.7I") assert.ok(lesson.items.some(item => item.prompt.includes("set notation")));
+  }
+});
+
+test("the sixth set of Algebra 2 lessons validate and are available", async () => {
+  for (const entry of sixthAlgebra2Batch) {
+    const module = findCourseModule(catalog, entry.module_id);
+    assert.equal(module.teks[0], entry.teks);
+    assert.equal(module.status, "available");
+    assert.equal(module.lesson_path, `/${entry.filename}`);
+    assert.deepEqual(module.available_modes, ["lesson"]);
+    const lesson = JSON.parse(await readFile(new URL(`../public/${entry.filename}`, import.meta.url), "utf8"));
+    assert.deepEqual(validateLessonModule(lesson), [], entry.teks);
+    assert.equal(lesson.items.length, 20, entry.teks);
+    assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5, entry.teks);
+    assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)), entry.teks);
+    assert.ok(lesson.concept_cards.length >= 3, entry.teks);
   }
 });

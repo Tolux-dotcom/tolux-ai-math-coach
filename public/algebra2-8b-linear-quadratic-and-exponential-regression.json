@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-8b-linear-quadratic-and-exponential-regression",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.8B"
+  ],
+  "title": "Use regression to write models",
+  "student_objective": "I can use regression output from technology to write and interpret linear, quadratic, and exponential functions.",
+  "teacher_objective": "Assess learners' ability to use regression output from technology to write and interpret linear, quadratic, and exponential functions.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A8B-D01",
+      "A8B-D02",
+      "A8B-D03"
+    ],
+    "guided_item_ids": [
+      "A8B-G01",
+      "A8B-G02",
+      "A8B-G03",
+      "A8B-G04"
+    ],
+    "independent_item_ids": [
+      "A8B-P01",
+      "A8B-P02",
+      "A8B-P03",
+      "A8B-P04",
+      "A8B-P05"
+    ],
+    "mastery_item_ids": [
+      "A8B-M01",
+      "A8B-M02",
+      "A8B-M03",
+      "A8B-M04",
+      "A8B-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A-C01",
+      "title": "Choose the regression form",
+      "content": "Linear: y=a+bx. Quadratic: y=ax²+bx+c. Exponential: y=abˣ."
+    },
+    {
+      "id": "A-C02",
+      "title": "Use technology output carefully",
+      "content": "Enter paired data, choose the regression type, and record coefficients with the stated rounding."
+    },
+    {
+      "id": "A-C03",
+      "title": "Interpret the model",
+      "content": "Identify variables, units, coefficient meaning, and whether the fit and context support the model."
+    }
+  ],
+  "items": [
+    {
+      "id": "A8B-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Technology reports linear regression y=2.5x+4. Write the model and interpret slope.",
+      "answer_key": "y=2.5x+4; output increases 2.5 units for each 1-unit increase in x.",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "y=2.5x+4; output increases 2.5 units for each 1-unit increase in x.",
+          "explanation": "In y=a+bx, b is the change in predicted y for one-unit increase in x."
+        }
+      ]
+    },
+    {
+      "id": "A8B-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A calculator gives quadratic regression y=−2x²+8x+1. State the model and opening direction.",
+      "answer_key": "y=−2x²+8x+1; opens downward because a<0.",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "y=−2x²+8x+1; opens downward because a<0.",
+          "explanation": "The sign of the quadratic coefficient determines the opening direction."
+        }
+      ]
+    },
+    {
+      "id": "A8B-D03",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Exponential regression output is y=120(1.08)^x. Identify initial value and percent growth.",
+      "answer_key": "Initial value 120; growth rate 8% per x-unit.",
+      "diagnostic_tag": "a_d",
+      "solution_steps": [
+        {
+          "equation": "Initial value 120; growth rate 8% per x-unit.",
+          "explanation": "For y=abˣ, a is the predicted value at x=0 and b−1 is the growth rate."
+        }
+      ]
+    },
+    {
+      "id": "A8B-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Use the supplied regression output y=4.2x+10.6 to predict y at x=5.",
+      "answer_key": "31.6",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "31.6",
+          "explanation": "Substitute the requested x into the fitted function."
+        }
+      ],
+      "hint_steps": [
+        "Substitute the requested x into the fitted function.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-L02",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "18",
+      "answer_key": "9",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "9",
+          "explanation": "Substitute x=3: 2(9)−3+3=18."
+        }
+      ],
+      "hint_steps": [
+        "Substitute x=3: 2(9)−3+3=18.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-L03",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Use the quadratic fit y=−x²+6x+2 to predict y at x=2.",
+      "answer_key": "10",
+      "diagnostic_tag": "a_l",
+      "solution_steps": [
+        {
+          "equation": "10",
+          "explanation": "Substitute the requested input into each quadratic expression and simplify; both predictions are 10 and 18, respectively."
+        }
+      ],
+      "hint_steps": [
+        "Substitute x into the exponent and evaluate the power.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Technology reports y=1.236x+4.891. Round coefficients to nearest hundredth and write model.",
+      "answer_key": "y≈1.24x+4.89",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "y≈1.24x+4.89",
+          "explanation": "Round each coefficient consistently and preserve its sign."
+        }
+      ],
+      "hint_steps": [
+        "Round each coefficient consistently and preserve its sign.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For y=3(1.2)^x, classify growth or decay and give percent rate.",
+      "answer_key": "Growth; 20% per x-unit.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "Growth; 20% per x-unit.",
+          "explanation": "A base above 1 means growth; a positive base below 1 means decay."
+        }
+      ],
+      "hint_steps": [
+        "A base above 1 means growth; a positive base below 1 means decay.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A quadratic regression yields y=0.8x²+2.1x−5.4. Identify a, b, and c.",
+      "answer_key": "a=0.8, b=2.1, c=−5.4",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "a=0.8, b=2.1, c=−5.4",
+          "explanation": "Match each coefficient to the corresponding power and constant term."
+        }
+      ],
+      "hint_steps": [
+        "Match each coefficient to the corresponding power and constant term.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A dataset has 5 paired observations; a regression tool reports exponential y=40(1.1)^x. What technology task produced this equation?",
+      "answer_key": "Exponential regression on the paired data; it estimates a and b for y=abˣ.",
+      "diagnostic_tag": "a_g",
+      "solution_steps": [
+        {
+          "equation": "Exponential regression on the paired data; it estimates a and b for y=abˣ.",
+          "explanation": "Regression fits the selected function family to the paired data."
+        }
+      ],
+      "hint_steps": [
+        "Regression fits the selected function family to the paired data.",
+        "Substitute carefully, keep units, and check that the conclusion fits the context."
+      ]
+    },
+    {
+      "id": "A8B-P01",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A linear regression output is y=−3x+18. State the model and slope meaning.",
+      "answer_key": "y=−3x+18; output decreases 3 units per 1-unit increase in x.",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "In y=a+bx, b is the change in predicted y for one-unit increase in x.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−3x+18; output decreases 3 units per 1-unit increase in x.",
+          "explanation": "In y=a+bx, b is the change in predicted y for one-unit increase in x."
+        }
+      ]
+    },
+    {
+      "id": "A8B-P02",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Regression gives y=0.5x²−3x+7. Write the function and opening direction.",
+      "answer_key": "9",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "The sign of the quadratic coefficient determines the opening direction.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "9",
+          "explanation": "The sign of the quadratic coefficient determines the opening direction."
+        }
+      ]
+    },
+    {
+      "id": "A8B-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Exponential regression gives y=500(0.94)^t. Identify initial value and percent change.",
+      "answer_key": "Initial value 500; decreases 6% per t-unit.",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "For y=abˣ, a is the predicted value at x=0 and b−1 is the growth rate.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Initial value 500; decreases 6% per t-unit.",
+          "explanation": "For y=abˣ, a is the predicted value at x=0 and b−1 is the growth rate."
+        }
+      ]
+    },
+    {
+      "id": "A8B-P04",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Use regression output y=7.5x−2 to predict y at x=4.",
+      "answer_key": "28",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Substitute the requested x into the fitted function.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "28",
+          "explanation": "Substitute the requested x into the fitted function."
+        }
+      ]
+    },
+    {
+      "id": "A8B-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Use the quadratic fit y=2x²−x+3 to predict y at x=3.",
+      "answer_key": "18",
+      "diagnostic_tag": "a_p",
+      "hint_steps": [
+        "Substitute x=3: 2(9)−3+3=18.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "18",
+          "explanation": "Substitute the requested input into each quadratic expression and simplify; both predictions are 10 and 18, respectively."
+        }
+      ]
+    },
+    {
+      "id": "A8B-M01",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "An exponential fit is y=64(0.5)^x. Find the prediction at x=3.",
+      "answer_key": "8",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Substitute x into the exponent and evaluate the power.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8",
+          "explanation": "Substitute x into the exponent and evaluate the power."
+        }
+      ]
+    },
+    {
+      "id": "A8B-M02",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Technology reports y=−2.764x+10.138. Round to nearest hundredth.",
+      "answer_key": "y≈−2.76x+10.14",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Round each coefficient consistently and preserve its sign.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y≈−2.76x+10.14",
+          "explanation": "Round each coefficient consistently and preserve its sign."
+        }
+      ]
+    },
+    {
+      "id": "A8B-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "For y=900(0.97)^t, classify and give percent rate.",
+      "answer_key": "Decay; 3% per t-unit.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "A base above 1 means growth; a positive base below 1 means decay.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Decay; 3% per t-unit.",
+          "explanation": "A base above 1 means growth; a positive base below 1 means decay."
+        }
+      ]
+    },
+    {
+      "id": "A8B-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "A quadratic regression yields y=−1.5x²+7x+0.2. Identify coefficients.",
+      "answer_key": "a=−1.5, b=7, c=0.2",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Match each coefficient to the corresponding power and constant term.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "a=−1.5, b=7, c=0.2",
+          "explanation": "Match each coefficient to the corresponding power and constant term."
+        }
+      ]
+    },
+    {
+      "id": "A8B-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "A tool reports quadratic y=2x²−x+9 from paired observations. Name the regression form used.",
+      "answer_key": "Quadratic regression; it estimates a, b, c in y=ax²+bx+c.",
+      "diagnostic_tag": "a_m",
+      "hint_steps": [
+        "Regression fits the selected function family to the paired data.",
+        "Show the relationship or calculation that supports your answer."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Quadratic regression; it estimates a, b, c in y=ax²+bx+c.",
+          "explanation": "Regression fits the selected function family to the paired data."
+        }
+      ]
+    }
+  ]
+}
