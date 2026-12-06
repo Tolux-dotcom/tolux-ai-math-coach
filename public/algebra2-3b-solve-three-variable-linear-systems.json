@@ -7,7 +7,7 @@
   ],
   "title": "Solve Three-Variable Linear Systems",
   "student_objective": "I can solve a system of three linear equations in three variables and verify the ordered triple in all three equations.",
-  "teacher_objective": "Assess whether learners i can solve a system of three linear equations in three variables and verify the ordered triple in all three equations.",
+  "teacher_objective": "Assess learners' ability to solve a system of three linear equations in three variables and verify the ordered triple in all three equations.",
   "mastery_policy": {
     "threshold_percent": 80,
     "minimum_mastery_items": 5,
@@ -222,7 +222,7 @@
       "id": "A3B-G03",
       "type": "guided_practice",
       "difficulty": "Challenging",
-      "prompt": "Use the augmented matrix for x+y+z=6, y+z=5, z=3. What solution does its RREF show?",
+      "prompt": "Enter the augmented matrix for x+y+z=6, y+z=5, z=3 into a matrix tool and find RREF. What solution should the tool report?",
       "answer_key": "(1,2,3)",
       "diagnostic_tag": "a3b_guided",
       "hint_steps": [

@@ -232,6 +232,7 @@ test("the next ten Algebra 2 lessons validate and are available", async () => {
     );
     assert.deepEqual(validateLessonModule(lesson), [], entry.teks);
     assert.equal(lesson.items.length, 20, entry.teks);
+    assert.doesNotMatch(lesson.teacher_objective, /learners i can/i);
     assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5, entry.teks);
     assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)), entry.teks);
 

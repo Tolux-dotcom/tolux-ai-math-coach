@@ -7,7 +7,7 @@
   ],
   "title": "Write Quadratics from Three Points",
   "student_objective": "I can determine a quadratic function that passes through three specified points by using a, b, and c to build a system.",
-  "teacher_objective": "Assess whether learners i can determine a quadratic function that passes through three specified points by using a, b, and c to build a system.",
+  "teacher_objective": "Assess learners' ability to determine a quadratic function that passes through three specified points by using a, b, and c to build a system.",
   "mastery_policy": {
     "threshold_percent": 80,
     "minimum_mastery_items": 5,
