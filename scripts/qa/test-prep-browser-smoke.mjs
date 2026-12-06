@@ -293,6 +293,60 @@ async function runAccessScenario(viewport, scenario) {
   } finally { release(); await context.close(); }
 }
 
+async function runDashboardRetry(viewport) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = [], network = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await context.route('**/*', route => { network.push(route.request().url()); return route.abort(); });
+  try {
+    await page.setContent('<main><h1>Isolated dashboard recovery QA</h1><p id="progressStatus" aria-live="polite"></p></main>');
+    const app = await fs.readFile(path.join(root, 'app.js'), 'utf8');
+    const fn = app.slice(app.indexOf('async function refreshDashboardProgress('), app.indexOf('\nfunction updateDashboardActivity('));
+    assert.match(fn, /Retry account progress/);
+    await page.addScriptTag({ content: `
+      var progressRefreshSequence = 0;
+      window.__session = { access_token: 'synthetic-owner', user: { id: 'owner-a' } };
+      window.__calls = 0; window.__allow = false; window.__hold = false;
+      window.toluxTestPrepProgress = { flushPending: async () => {} };
+      const supabaseClient = { auth: { getSession: async () => ({ data: { session: window.__session } }) } };
+      async function syncPendingLessonProgress() {}
+      function readLocalLessonActivities() { return []; }
+      function renderDeviceOnlyTestPrep() {}
+      function renderDashboardProgress(activities, source) { document.querySelector('#progressStatus').textContent = source === 'account' ? 'Synced' : ''; }
+      window.fetch = async () => { window.__calls++;
+        if (window.__hold) await new Promise(resolve => { window.__release = resolve; });
+        return { status: window.__allow ? 200 : 503, ok: window.__allow,
+          json: async () => ({ activities: [] }) };
+      };
+      ${fn}
+    ` });
+    await page.evaluate(() => refreshDashboardProgress(window.__session));
+    const retry = page.getByRole('button', { name: 'Retry account progress', exact: true });
+    await retry.waitFor();
+    await page.evaluate(() => { window.__allow = true; window.__hold = true; });
+    await retry.focus(); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__calls === 2 && typeof window.__release === 'function');
+    assert.equal(await retry.isDisabled(), true);
+    await page.evaluate(() => { window.__hold = false; window.__release(); });
+    await page.waitForFunction(() => document.querySelector('#progressStatus').textContent === 'Synced');
+    assert.equal(await retry.count(), 0);
+    await page.evaluate(async () => { window.__allow = false; await refreshDashboardProgress(window.__session); });
+    await retry.click();
+    await page.waitForFunction(() => window.__calls === 4 && !document.querySelector('#progressStatus button').disabled);
+    assert.equal(await retry.count(), 1);
+    await page.evaluate(async () => {
+      const stale = document.querySelector('#progressStatus button');
+      await refreshDashboardProgress(null);
+      stale.click();
+    });
+    assert.equal(await retry.count(), 0);
+    assert.equal(await page.evaluate(() => window.__calls), 4);
+    assert.deepEqual(errors, []); assert.deepEqual(network, []);
+    console.log(JSON.stringify({ dashboardRetry: true, viewport, passed: true, keyboardRecovery: true }));
+  } finally { await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
@@ -300,8 +354,9 @@ try {
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
     for (const scenario of ['queued-retry', 'unconfirmed-record', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
     for (const scenario of ['signed-out', 'free', 'subscriber', 'administrator', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
+    await runDashboardRetry(viewport);
   }
-  console.log('Browser smoke: 28/28 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 30/30 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

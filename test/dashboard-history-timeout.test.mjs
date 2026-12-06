@@ -11,7 +11,7 @@ const success = () => ({ status: 200, ok: true, json: async () => ({ activities:
 function fixture(fetchImpl) {
   const timers = new Map(), requests = [], renders = [];
   let next = 0, refreshes = 0;
-  const status = { textContent: '' };
+  const status = { textContent: '', append() {} };
   const storage = new Map([['owned-pending', 'keep-intact']]);
   const context = vm.createContext({
     AbortController,
@@ -27,7 +27,7 @@ function fixture(fetchImpl) {
     renderDeviceOnlyTestPrep: () => {}, readLocalLessonActivities: () => [],
     localStorage: { getItem: key => storage.get(key), setItem() { throw Error('Unexpected storage write'); },
       removeItem() { throw Error('Unexpected storage removal'); } },
-    document: { querySelector: () => status }, console: { error() {} }
+    document: { querySelector: () => status, createElement: () => ({ addEventListener() {} }) }, console: { error() {} }
   });
   vm.runInContext(fn, context);
   return { context, requests, renders, status, timers, storage, get refreshes() { return refreshes; },

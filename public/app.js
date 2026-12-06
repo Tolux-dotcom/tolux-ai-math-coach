@@ -1693,6 +1693,19 @@ async function refreshDashboardProgress(session) {
     if (progressStatus) {
       progressStatus.textContent =
         "Account progress is temporarily unavailable; showing this device's saved activity.";
+      const retryButton = document.createElement("button");
+      retryButton.type = "button";
+      retryButton.textContent = "Retry account progress";
+      retryButton.addEventListener("click", async () => {
+        if (retryButton.disabled || refreshId !== progressRefreshSequence) return;
+        retryButton.disabled = true;
+        try {
+          await refreshDashboardProgress(session);
+        } finally {
+          retryButton.disabled = false;
+        }
+      });
+      progressStatus.append(" ", retryButton);
     }
   }
 }
