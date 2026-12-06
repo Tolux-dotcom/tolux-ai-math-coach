@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6a-cubic-and-cube-root-transformations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6A"
+  ],
+  "title": "Transform Cubic and Cube Root Graphs",
+  "student_objective": "I can analyze how vertical and horizontal scales, reflections, and shifts affect cubic and cube-root graphs.",
+  "teacher_objective": "Assess learners' ability to analyze how vertical and horizontal scales, reflections, and shifts affect cubic and cube-root graphs.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6A-D01",
+      "A6A-D02",
+      "A6A-D03"
+    ],
+    "guided_item_ids": [
+      "A6A-G01",
+      "A6A-G02",
+      "A6A-G03",
+      "A6A-G04"
+    ],
+    "independent_item_ids": [
+      "A6A-P01",
+      "A6A-P02",
+      "A6A-P03",
+      "A6A-P04",
+      "A6A-P05"
+    ],
+    "mastery_item_ids": [
+      "A6A-M01",
+      "A6A-M02",
+      "A6A-M03",
+      "A6A-M04",
+      "A6A-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6A-C01",
+      "title": "Scale and reflect",
+      "content": "af(x) changes vertical scale; a negative a reflects over the x-axis. f(bx) changes horizontal scale and a negative b reflects over the y-axis."
+    },
+    {
+      "id": "A6A-C02",
+      "title": "Shift horizontally and vertically",
+      "content": "f(x−c) moves right c units; f(x)+d moves up d units."
+    },
+    {
+      "id": "A6A-C03",
+      "title": "Compare both parent families",
+      "content": "Cubic and cube-root graphs both have domain and range all real numbers; their center/inflection point moves with the shifts."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6A-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Describe g(x)=2x³ relative to x³.",
+      "answer_key": "vertical stretch by 2",
+      "diagnostic_tag": "a6a_d",
+      "solution_steps": [
+        {
+          "equation": "vertical stretch by 2",
+          "explanation": "Multiplying outputs by 3 vertically stretches each graph."
+        }
+      ]
+    },
+    {
+      "id": "A6A-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Describe g(x)=−x³ relative to x³.",
+      "answer_key": "reflection across the x-axis",
+      "diagnostic_tag": "a6a_d",
+      "solution_steps": [
+        {
+          "equation": "reflection across the x-axis",
+          "explanation": "A negative output multiplier reflects the graph and factor 2 stretches it."
+        }
+      ]
+    },
+    {
+      "id": "A6A-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Describe g(x)=(2x)³ relative to x³.",
+      "answer_key": "horizontal compression by 1/2",
+      "diagnostic_tag": "a6a_d",
+      "solution_steps": [
+        {
+          "equation": "horizontal compression by 1/2",
+          "explanation": "Replacing x with x/2 stretches the cube-root graph horizontally by 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Describe g(x)=(−x)³.",
+      "answer_key": "reflection across the y-axis",
+      "diagnostic_tag": "a6a_l",
+      "hint_steps": [
+        "The negative input reflects horizontally, and factor 2 compresses.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "reflection across the y-axis",
+          "explanation": "The negative input reflects horizontally, and factor 2 compresses."
+        }
+      ]
+    },
+    {
+      "id": "A6A-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=(x−3)³.",
+      "answer_key": "shift right 3",
+      "diagnostic_tag": "a6a_l",
+      "hint_steps": [
+        "The parent center at the origin shifts right 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift right 3",
+          "explanation": "The parent center at the origin shifts right 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=(x+2)³.",
+      "answer_key": "shift left 2",
+      "diagnostic_tag": "a6a_l",
+      "hint_steps": [
+        "The parent center shifts left 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift left 2",
+          "explanation": "The parent center shifts left 3."
+        }
+      ]
+    },
+    {
+      "id": "A6A-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=x³+4.",
+      "answer_key": "shift up 4",
+      "diagnostic_tag": "a6a_g",
+      "hint_steps": [
+        "The vertical shift moves the center up 5.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift up 4",
+          "explanation": "The vertical shift moves the center up 5."
+        }
+      ]
+    },
+    {
+      "id": "A6A-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=x³−4.",
+      "answer_key": "shift down 4",
+      "diagnostic_tag": "a6a_g",
+      "hint_steps": [
+        "The vertical shift moves the center down 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift down 4",
+          "explanation": "The vertical shift moves the center down 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=(x−1)³+2.",
+      "answer_key": "shift right 1 and up 2",
+      "diagnostic_tag": "a6a_g",
+      "hint_steps": [
+        "The cube-root graph remains defined for every real input and can produce every real output.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift right 1 and up 2",
+          "explanation": "The cube-root graph remains defined for every real input and can produce every real output."
+        }
+      ]
+    },
+    {
+      "id": "A6A-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=−2(x+2)³−1.",
+      "answer_key": "reflect over x-axis, stretch vertically by 2, shift left 2 and down 1",
+      "diagnostic_tag": "a6a_g",
+      "hint_steps": [
+        "A reflected and shifted cube-root function still accepts all real inputs and outputs all real values.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "reflect over x-axis, stretch vertically by 2, shift left 2 and down 1",
+          "explanation": "A reflected and shifted cube-root function still accepts all real inputs and outputs all real values."
+        }
+      ]
+    },
+    {
+      "id": "A6A-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "For h(x)=3∛x, what happens to the parent point (8,2)?",
+      "answer_key": "it moves to (8,6)",
+      "diagnostic_tag": "a6a_p",
+      "hint_steps": [
+        "Multiplying outputs by 3 vertically stretches each graph.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "it moves to (8,6)",
+          "explanation": "Multiplying outputs by 3 vertically stretches each graph."
+        }
+      ]
+    },
+    {
+      "id": "A6A-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "For h(x)=−2∛x, where does (8,2) move?",
+      "answer_key": "(8,−4)",
+      "diagnostic_tag": "a6a_p",
+      "hint_steps": [
+        "A negative output multiplier reflects the graph and factor 2 stretches it.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(8,−4)",
+          "explanation": "A negative output multiplier reflects the graph and factor 2 stretches it."
+        }
+      ]
+    },
+    {
+      "id": "A6A-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For h(x)=∛(x/2), where does the parent point (1,1) move?",
+      "answer_key": "(2,1)",
+      "diagnostic_tag": "a6a_p",
+      "hint_steps": [
+        "Replacing x with x/2 stretches the cube-root graph horizontally by 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2,1)",
+          "explanation": "Replacing x with x/2 stretches the cube-root graph horizontally by 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For h(x)=∛(−2x), describe the horizontal transformations.",
+      "answer_key": "reflection across the y-axis and compression by 1/2",
+      "diagnostic_tag": "a6a_p",
+      "hint_steps": [
+        "The negative input reflects horizontally, and factor 2 compresses.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "reflection across the y-axis and compression by 1/2",
+          "explanation": "The negative input reflects horizontally, and factor 2 compresses."
+        }
+      ]
+    },
+    {
+      "id": "A6A-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "For h(x)=∛(x−2), where is its center point?",
+      "answer_key": "(2,0)",
+      "diagnostic_tag": "a6a_p",
+      "hint_steps": [
+        "The parent center at the origin shifts right 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2,0)",
+          "explanation": "The parent center at the origin shifts right 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "For h(x)=∛(x+3), where is its center point?",
+      "answer_key": "(−3,0)",
+      "diagnostic_tag": "a6a_m",
+      "hint_steps": [
+        "The parent center shifts left 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−3,0)",
+          "explanation": "The parent center shifts left 3."
+        }
+      ]
+    },
+    {
+      "id": "A6A-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "For h(x)=∛x+5, what is the center point?",
+      "answer_key": "(0,5)",
+      "diagnostic_tag": "a6a_m",
+      "hint_steps": [
+        "The vertical shift moves the center up 5.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(0,5)",
+          "explanation": "The vertical shift moves the center up 5."
+        }
+      ]
+    },
+    {
+      "id": "A6A-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "For h(x)=∛x−2, what is the center point?",
+      "answer_key": "(0,−2)",
+      "diagnostic_tag": "a6a_m",
+      "hint_steps": [
+        "The vertical shift moves the center down 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(0,−2)",
+          "explanation": "The vertical shift moves the center down 2."
+        }
+      ]
+    },
+    {
+      "id": "A6A-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the domain and range of h(x)=∛(x−1)+2?",
+      "answer_key": "all real numbers for both",
+      "diagnostic_tag": "a6a_m",
+      "hint_steps": [
+        "The cube-root graph remains defined for every real input and can produce every real output.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "all real numbers for both",
+          "explanation": "The cube-root graph remains defined for every real input and can produce every real output."
+        }
+      ]
+    },
+    {
+      "id": "A6A-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Does h(x)=−∛(x+2)−1 have a restricted domain or range?",
+      "answer_key": "no; both are all real numbers",
+      "diagnostic_tag": "a6a_m",
+      "hint_steps": [
+        "A reflected and shifted cube-root function still accepts all real inputs and outputs all real values.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no; both are all real numbers",
+          "explanation": "A reflected and shifted cube-root function still accepts all real inputs and outputs all real values."
+        }
+      ]
+    }
+  ]
+}

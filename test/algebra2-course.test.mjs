@@ -67,6 +67,59 @@ const nextAlgebra2Batch = [
   }
 ];
 
+const thirdAlgebra2Batch = [
+  {
+    "module_id": "alg2-4e-fit-quadratic-and-square-root-models",
+    "teks": "A.4E",
+    "filename": "algebra2-4e-fit-quadratic-and-square-root-models.json"
+  },
+  {
+    "module_id": "alg2-4f-solve-quadratic-and-square-root-equations",
+    "teks": "A.4F",
+    "filename": "algebra2-4f-solve-quadratic-and-square-root-equations.json"
+  },
+  {
+    "module_id": "alg2-4g-check-extraneous-radical-solutions",
+    "teks": "A.4G",
+    "filename": "algebra2-4g-check-extraneous-radical-solutions.json"
+  },
+  {
+    "module_id": "alg2-4h-solve-quadratic-inequalities",
+    "teks": "A.4H",
+    "filename": "algebra2-4h-solve-quadratic-inequalities.json"
+  },
+  {
+    "module_id": "alg2-5a-transform-exponential-and-logarithmic-graphs",
+    "teks": "A.5A",
+    "filename": "algebra2-5a-transform-exponential-and-logarithmic-graphs.json"
+  },
+  {
+    "module_id": "alg2-5b-model-exponential-and-logarithmic-relationships",
+    "teks": "A.5B",
+    "filename": "algebra2-5b-model-exponential-and-logarithmic-relationships.json"
+  },
+  {
+    "module_id": "alg2-5c-convert-exponential-and-logarithmic-forms",
+    "teks": "A.5C",
+    "filename": "algebra2-5c-convert-exponential-and-logarithmic-forms.json"
+  },
+  {
+    "module_id": "alg2-5d-solve-exponential-and-logarithmic-equations",
+    "teks": "A.5D",
+    "filename": "algebra2-5d-solve-exponential-and-logarithmic-equations.json"
+  },
+  {
+    "module_id": "alg2-5e-check-logarithmic-solutions",
+    "teks": "A.5E",
+    "filename": "algebra2-5e-check-logarithmic-solutions.json"
+  },
+  {
+    "module_id": "alg2-6a-cubic-and-cube-root-transformations",
+    "teks": "A.6A",
+    "filename": "algebra2-6a-cubic-and-cube-root-transformations.json"
+  }
+];
+
 test("Algebra 2 catalog validates all 48 content expectations", () => {
   const modules = flattenCourseModules(catalog);
   const standards = modules.map(module => module.teks[0]);
@@ -94,7 +147,7 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
   const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
   const fifthModule = findCourseModule(catalog, "alg2-3a-model-three-variable-and-nonlinear-systems");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id)];
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id, fifthModule.module_id, ...nextAlgebra2Batch.map(entry => entry.module_id), ...thirdAlgebra2Batch.map(entry => entry.module_id)];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -253,5 +306,32 @@ test("the next ten Algebra 2 lessons validate and are available", async () => {
     } else if (entry.teks === "A.4D") {
       assert.ok(lesson.items.filter(item => item.type === "worked_example").every(item => item.answer_key.includes("(x")));
     }
+  }
+});
+
+test("the third ten Algebra 2 lessons validate and are available", async () => {
+  for (const entry of thirdAlgebra2Batch) {
+    const module = findCourseModule(catalog, entry.module_id);
+    assert.equal(module.teks[0], entry.teks);
+    assert.equal(module.status, "available");
+    assert.equal(module.lesson_path, `/${entry.filename}`);
+    assert.deepEqual(module.available_modes, ["lesson"]);
+    const lesson = JSON.parse(await readFile(new URL(`../public/${entry.filename}`, import.meta.url), "utf8"));
+    assert.deepEqual(validateLessonModule(lesson), [], entry.teks);
+    assert.equal(lesson.items.length, 20, entry.teks);
+    assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5, entry.teks);
+    assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)), entry.teks);
+    assert.doesNotMatch(lesson.teacher_objective, /learners i can/i);
+
+    if (entry.teks === "A.4E") assert.ok(lesson.items.some(item => /regression/.test(item.prompt)) && lesson.items.some(item => /square-root/.test(item.prompt)));
+    if (entry.teks === "A.4F") assert.ok(lesson.items.some(item => /√2/.test(item.answer_key)));
+    if (entry.teks === "A.4G") assert.ok(lesson.items.some(item => /extraneous/.test(item.answer_key)));
+    if (entry.teks === "A.4H") assert.ok(lesson.items.some(item => /x≤2 or x≥3/.test(item.answer_key)));
+    if (entry.teks === "A.5A") assert.ok(lesson.items.some(item => /eˣ/.test(item.prompt)) && lesson.items.some(item => /logₑ/.test(item.prompt)));
+    if (entry.teks === "A.5B") assert.ok(lesson.items.some(item => /recursive/.test(item.prompt)) && lesson.items.some(item => /log₂/.test(item.answer_key)));
+    if (entry.teks === "A.5C") assert.ok(lesson.items.some(item => item.answer_key.includes("ln(7)=x")));
+    if (entry.teks === "A.5D") assert.ok(lesson.items.some(item => item.answer_key.includes("log₃(7)")));
+    if (entry.teks === "A.5E") assert.ok(lesson.items.some(item => /domain/.test(item.prompt)));
+    if (entry.teks === "A.6A") { assert.ok(lesson.items.some(item => /∛/.test(item.prompt))); assert.ok(lesson.items.some(item => /all real numbers/.test(item.answer_key))); }
   }
 });

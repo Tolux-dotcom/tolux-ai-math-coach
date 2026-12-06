@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-5a-transform-exponential-and-logarithmic-graphs",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.5A"
+  ],
+  "title": "Transform Exponential and Logarithmic Graphs",
+  "student_objective": "I can describe how transformations change key attributes of exponential and logarithmic graphs with bases 2, 10, and e.",
+  "teacher_objective": "Assess learners' ability to describe how transformations change key attributes of exponential and logarithmic graphs with bases 2, 10, and e.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A5A-D01",
+      "A5A-D02",
+      "A5A-D03"
+    ],
+    "guided_item_ids": [
+      "A5A-G01",
+      "A5A-G02",
+      "A5A-G03",
+      "A5A-G04"
+    ],
+    "independent_item_ids": [
+      "A5A-P01",
+      "A5A-P02",
+      "A5A-P03",
+      "A5A-P04",
+      "A5A-P05"
+    ],
+    "mastery_item_ids": [
+      "A5A-M01",
+      "A5A-M02",
+      "A5A-M03",
+      "A5A-M04",
+      "A5A-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A5A-C01",
+      "title": "Vertical scale and reflection",
+      "content": "af(x) scales outputs by |a|; when a<0, it reflects the graph across the x-axis."
+    },
+    {
+      "id": "A5A-C02",
+      "title": "Vertical and horizontal shifts",
+      "content": "f(x)+d moves the graph vertically; f(x−c) shifts it right c units and moves a logarithm's vertical asymptote."
+    },
+    {
+      "id": "A5A-C03",
+      "title": "Track key attributes",
+      "content": "Check intercepts, range, domain, and horizontal or vertical asymptotes after each transformation."
+    }
+  ],
+  "items": [
+    {
+      "id": "A5A-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=2ˣ, describe g(x)=2·2ˣ.",
+      "answer_key": "vertical stretch by 2",
+      "diagnostic_tag": "a5a_d",
+      "solution_steps": [
+        {
+          "equation": "vertical stretch by 2",
+          "explanation": "The y-intercept doubles from 1 to 2."
+        }
+      ]
+    },
+    {
+      "id": "A5A-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=10ˣ, describe g(x)=−10ˣ.",
+      "answer_key": "reflection across the x-axis",
+      "diagnostic_tag": "a5a_d",
+      "solution_steps": [
+        {
+          "equation": "reflection across the x-axis",
+          "explanation": "The exponential outputs become negative."
+        }
+      ]
+    },
+    {
+      "id": "A5A-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=eˣ, describe g(x)=eˣ+3.",
+      "answer_key": "shift up 3",
+      "diagnostic_tag": "a5a_d",
+      "solution_steps": [
+        {
+          "equation": "shift up 3",
+          "explanation": "The parent asymptote y=0 moves up 3."
+        }
+      ]
+    },
+    {
+      "id": "A5A-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=2ˣ, describe g(x)=2^(x+4).",
+      "answer_key": "shift left 4",
+      "diagnostic_tag": "a5a_l",
+      "hint_steps": [
+        "Replacing x with x+4 shifts the graph left and leaves its asymptote unchanged.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift left 4",
+          "explanation": "Replacing x with x+4 shifts the graph left and leaves its asymptote unchanged."
+        }
+      ]
+    },
+    {
+      "id": "A5A-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=log₂x, describe g(x)=log₂x−2.",
+      "answer_key": "shift down 2",
+      "diagnostic_tag": "a5a_l",
+      "hint_steps": [
+        "A vertical shift leaves the logarithm's vertical asymptote unchanged.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift down 2",
+          "explanation": "A vertical shift leaves the logarithm's vertical asymptote unchanged."
+        }
+      ]
+    },
+    {
+      "id": "A5A-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=log₁₀x, describe g(x)=−log₁₀x.",
+      "answer_key": "reflection across the x-axis",
+      "diagnostic_tag": "a5a_l",
+      "hint_steps": [
+        "A vertical reflection does not change valid inputs.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "reflection across the x-axis",
+          "explanation": "A vertical reflection does not change valid inputs."
+        }
+      ]
+    },
+    {
+      "id": "A5A-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=logₑx, describe g(x)=logₑ(x−3).",
+      "answer_key": "shift right 3",
+      "diagnostic_tag": "a5a_g",
+      "hint_steps": [
+        "The domain moves to x>3 and the asymptote shifts to x=3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift right 3",
+          "explanation": "The domain moves to x>3 and the asymptote shifts to x=3."
+        }
+      ]
+    },
+    {
+      "id": "A5A-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=2ˣ, describe g(x)=2^(2x).",
+      "answer_key": "horizontal compression by 1/2",
+      "diagnostic_tag": "a5a_g",
+      "hint_steps": [
+        "Set 2x=1; the parent point (1,2) moves to (1/2,2).",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "horizontal compression by 1/2",
+          "explanation": "Set 2x=1; the parent point (1,2) moves to (1/2,2)."
+        }
+      ]
+    },
+    {
+      "id": "A5A-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=log₂x, describe g(x)=log₂(2x).",
+      "answer_key": "horizontal compression by 1/2",
+      "diagnostic_tag": "a5a_g",
+      "hint_steps": [
+        "The positive input scale changes but the asymptote remains x=0.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "horizontal compression by 1/2",
+          "explanation": "The positive input scale changes but the asymptote remains x=0."
+        }
+      ]
+    },
+    {
+      "id": "A5A-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=10ˣ, describe g(x)=10ˣ−1.",
+      "answer_key": "shift down 1",
+      "diagnostic_tag": "a5a_g",
+      "hint_steps": [
+        "The original positive range shifts down by 1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift down 1",
+          "explanation": "The original positive range shifts down by 1."
+        }
+      ]
+    },
+    {
+      "id": "A5A-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is g(0)?",
+      "answer_key": "2",
+      "diagnostic_tag": "a5a_p",
+      "hint_steps": [
+        "The y-intercept doubles from 1 to 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2",
+          "explanation": "The y-intercept doubles from 1 to 2."
+        }
+      ]
+    },
+    {
+      "id": "A5A-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the range of g?",
+      "answer_key": "y<0",
+      "diagnostic_tag": "a5a_p",
+      "hint_steps": [
+        "The exponential outputs become negative.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y<0",
+          "explanation": "The exponential outputs become negative."
+        }
+      ]
+    },
+    {
+      "id": "A5A-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the horizontal asymptote?",
+      "answer_key": "y=3",
+      "diagnostic_tag": "a5a_p",
+      "hint_steps": [
+        "The parent asymptote y=0 moves up 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=3",
+          "explanation": "The parent asymptote y=0 moves up 3."
+        }
+      ]
+    },
+    {
+      "id": "A5A-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the horizontal asymptote?",
+      "answer_key": "y=0",
+      "diagnostic_tag": "a5a_p",
+      "hint_steps": [
+        "Replacing x with x+4 shifts the graph left and leaves its asymptote unchanged.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=0",
+          "explanation": "Replacing x with x+4 shifts the graph left and leaves its asymptote unchanged."
+        }
+      ]
+    },
+    {
+      "id": "A5A-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the vertical asymptote?",
+      "answer_key": "x=0",
+      "diagnostic_tag": "a5a_p",
+      "hint_steps": [
+        "A vertical shift leaves the logarithm's vertical asymptote unchanged.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=0",
+          "explanation": "A vertical shift leaves the logarithm's vertical asymptote unchanged."
+        }
+      ]
+    },
+    {
+      "id": "A5A-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the domain?",
+      "answer_key": "x>0",
+      "diagnostic_tag": "a5a_m",
+      "hint_steps": [
+        "A vertical reflection does not change valid inputs.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x>0",
+          "explanation": "A vertical reflection does not change valid inputs."
+        }
+      ]
+    },
+    {
+      "id": "A5A-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Where is the vertical asymptote?",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a5a_m",
+      "hint_steps": [
+        "The domain moves to x>3 and the asymptote shifts to x=3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "The domain moves to x>3 and the asymptote shifts to x=3."
+        }
+      ]
+    },
+    {
+      "id": "A5A-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What input gives g(x)=2?",
+      "answer_key": "x=1/2",
+      "diagnostic_tag": "a5a_m",
+      "hint_steps": [
+        "Set 2x=1; the parent point (1,2) moves to (1/2,2).",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=1/2",
+          "explanation": "Set 2x=1; the parent point (1,2) moves to (1/2,2)."
+        }
+      ]
+    },
+    {
+      "id": "A5A-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Where is the vertical asymptote?",
+      "answer_key": "x=0",
+      "diagnostic_tag": "a5a_m",
+      "hint_steps": [
+        "The positive input scale changes but the asymptote remains x=0.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=0",
+          "explanation": "The positive input scale changes but the asymptote remains x=0."
+        }
+      ]
+    },
+    {
+      "id": "A5A-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the range?",
+      "answer_key": "y>−1",
+      "diagnostic_tag": "a5a_m",
+      "hint_steps": [
+        "The original positive range shifts down by 1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y>−1",
+          "explanation": "The original positive range shifts down by 1."
+        }
+      ]
+    }
+  ]
+}

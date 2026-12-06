@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-5c-convert-exponential-and-logarithmic-forms",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.5C"
+  ],
+  "title": "Convert Exponential and Logarithmic Forms",
+  "student_objective": "I can rewrite an exponential equation as a logarithmic equation and rewrite a logarithmic equation in exponential form.",
+  "teacher_objective": "Assess learners' ability to rewrite an exponential equation as a logarithmic equation and rewrite a logarithmic equation in exponential form.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A5C-D01",
+      "A5C-D02",
+      "A5C-D03"
+    ],
+    "guided_item_ids": [
+      "A5C-G01",
+      "A5C-G02",
+      "A5C-G03",
+      "A5C-G04"
+    ],
+    "independent_item_ids": [
+      "A5C-P01",
+      "A5C-P02",
+      "A5C-P03",
+      "A5C-P04",
+      "A5C-P05"
+    ],
+    "mastery_item_ids": [
+      "A5C-M01",
+      "A5C-M02",
+      "A5C-M03",
+      "A5C-M04",
+      "A5C-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A5C-C01",
+      "title": "Connect the forms",
+      "content": "bᵞ=x is equivalent to log_b(x)=y."
+    },
+    {
+      "id": "A5C-C02",
+      "title": "Match base, result, and exponent",
+      "content": "The base stays the base; the exponential result becomes the logarithm's argument; the exponent becomes the logarithm's value."
+    },
+    {
+      "id": "A5C-C03",
+      "title": "Check restrictions",
+      "content": "A logarithm requires a positive argument and a positive base different from 1."
+    }
+  ],
+  "items": [
+    {
+      "id": "A5C-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite 2³=8 in logarithmic form.",
+      "answer_key": "log₂(8)=3",
+      "diagnostic_tag": "a5c_d",
+      "solution_steps": [
+        {
+          "equation": "log₂(8)=3",
+          "explanation": "The logarithm asks which power of 2 equals 8."
+        }
+      ]
+    },
+    {
+      "id": "A5C-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite log₃(81)=4 in exponential form.",
+      "answer_key": "3⁴=81",
+      "diagnostic_tag": "a5c_d",
+      "solution_steps": [
+        {
+          "equation": "3⁴=81",
+          "explanation": "The logarithm's base becomes the exponential base."
+        }
+      ]
+    },
+    {
+      "id": "A5C-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite 10²=100 in logarithmic form.",
+      "answer_key": "log₁₀(100)=2",
+      "diagnostic_tag": "a5c_d",
+      "solution_steps": [
+        {
+          "equation": "log₁₀(100)=2",
+          "explanation": "The exponential result becomes the log argument."
+        }
+      ]
+    },
+    {
+      "id": "A5C-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite log₂(1/8)=−3 in exponential form.",
+      "answer_key": "2⁻³=1/8",
+      "diagnostic_tag": "a5c_l",
+      "hint_steps": [
+        "The statement says 2 raised to −3 equals one eighth.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2⁻³=1/8",
+          "explanation": "The statement says 2 raised to −3 equals one eighth."
+        }
+      ]
+    },
+    {
+      "id": "A5C-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite eˣ=7 in logarithmic form.",
+      "answer_key": "ln(7)=x",
+      "diagnostic_tag": "a5c_l",
+      "hint_steps": [
+        "The inverse relation gives ln(7)=x.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "ln(7)=x",
+          "explanation": "The inverse relation gives ln(7)=x."
+        }
+      ]
+    },
+    {
+      "id": "A5C-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite log₅(25)=2 in exponential form.",
+      "answer_key": "5²=25",
+      "diagnostic_tag": "a5c_l",
+      "hint_steps": [
+        "The exponential form states the same power relationship.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5²=25",
+          "explanation": "The exponential form states the same power relationship."
+        }
+      ]
+    },
+    {
+      "id": "A5C-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite 4⁰=1 in logarithmic form.",
+      "answer_key": "log₄(1)=0",
+      "diagnostic_tag": "a5c_g",
+      "hint_steps": [
+        "The logarithmic form records that exponent.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "log₄(1)=0",
+          "explanation": "The logarithmic form records that exponent."
+        }
+      ]
+    },
+    {
+      "id": "A5C-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite log₁₀(0.01)=−2 in exponential form.",
+      "answer_key": "10⁻²=0.01",
+      "diagnostic_tag": "a5c_g",
+      "hint_steps": [
+        "A negative exponent represents a reciprocal power.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "10⁻²=0.01",
+          "explanation": "A negative exponent represents a reciprocal power."
+        }
+      ]
+    },
+    {
+      "id": "A5C-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite 7ˣ=20 in logarithmic form.",
+      "answer_key": "log₇(20)=x",
+      "diagnostic_tag": "a5c_g",
+      "hint_steps": [
+        "Logarithm arguments must be positive.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "log₇(20)=x",
+          "explanation": "Logarithm arguments must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A5C-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite log₁/₂(8)=−3 in exponential form.",
+      "answer_key": "(1/2)⁻³=8",
+      "diagnostic_tag": "a5c_g",
+      "hint_steps": [
+        "The reciprocal base raised to −3 equals 8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(1/2)⁻³=8",
+          "explanation": "The reciprocal base raised to −3 equals 8."
+        }
+      ]
+    },
+    {
+      "id": "A5C-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What exponent does log₂(8) represent?",
+      "answer_key": "3",
+      "diagnostic_tag": "a5c_p",
+      "hint_steps": [
+        "The logarithm asks which power of 2 equals 8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3",
+          "explanation": "The logarithm asks which power of 2 equals 8."
+        }
+      ]
+    },
+    {
+      "id": "A5C-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the base?",
+      "answer_key": "3",
+      "diagnostic_tag": "a5c_p",
+      "hint_steps": [
+        "The logarithm's base becomes the exponential base.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3",
+          "explanation": "The logarithm's base becomes the exponential base."
+        }
+      ]
+    },
+    {
+      "id": "A5C-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the logarithm's argument?",
+      "answer_key": "100",
+      "diagnostic_tag": "a5c_p",
+      "hint_steps": [
+        "The exponential result becomes the log argument.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "100",
+          "explanation": "The exponential result becomes the log argument."
+        }
+      ]
+    },
+    {
+      "id": "A5C-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Why is the exponent negative?",
+      "answer_key": "a negative power gives a reciprocal",
+      "diagnostic_tag": "a5c_p",
+      "hint_steps": [
+        "The statement says 2 raised to −3 equals one eighth.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "a negative power gives a reciprocal",
+          "explanation": "The statement says 2 raised to −3 equals one eighth."
+        }
+      ]
+    },
+    {
+      "id": "A5C-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Which logarithm is base e?",
+      "answer_key": "natural logarithm ln",
+      "diagnostic_tag": "a5c_p",
+      "hint_steps": [
+        "The inverse relation gives ln(7)=x.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "natural logarithm ln",
+          "explanation": "The inverse relation gives ln(7)=x."
+        }
+      ]
+    },
+    {
+      "id": "A5C-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "How can you verify the equality?",
+      "answer_key": "5·5=25",
+      "diagnostic_tag": "a5c_m",
+      "hint_steps": [
+        "The exponential form states the same power relationship.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5·5=25",
+          "explanation": "The exponential form states the same power relationship."
+        }
+      ]
+    },
+    {
+      "id": "A5C-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What exponent gives 1 for a nonzero base?",
+      "answer_key": "0",
+      "diagnostic_tag": "a5c_m",
+      "hint_steps": [
+        "The logarithmic form records that exponent.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "0",
+          "explanation": "The logarithmic form records that exponent."
+        }
+      ]
+    },
+    {
+      "id": "A5C-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "How does the negative exponent relate to 0.01?",
+      "answer_key": "10⁻²=1/100",
+      "diagnostic_tag": "a5c_m",
+      "hint_steps": [
+        "A negative exponent represents a reciprocal power.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "10⁻²=1/100",
+          "explanation": "A negative exponent represents a reciprocal power."
+        }
+      ]
+    },
+    {
+      "id": "A5C-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What restriction applies to the argument 20?",
+      "answer_key": "it is positive",
+      "diagnostic_tag": "a5c_m",
+      "hint_steps": [
+        "Logarithm arguments must be positive.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "it is positive",
+          "explanation": "Logarithm arguments must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A5C-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "How do you check it?",
+      "answer_key": "2³=8",
+      "diagnostic_tag": "a5c_m",
+      "hint_steps": [
+        "The reciprocal base raised to −3 equals 8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2³=8",
+          "explanation": "The reciprocal base raised to −3 equals 8."
+        }
+      ]
+    }
+  ]
+}

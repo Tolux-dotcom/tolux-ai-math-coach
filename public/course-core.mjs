@@ -72,7 +72,17 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg2-4a-quadratics-from-three-points": { lesson_path: "/algebra2-4a-quadratics-from-three-points.json", available_modes: ["lesson"] },
   "alg2-4b-parabolas-from-geometric-attributes": { lesson_path: "/algebra2-4b-parabolas-from-geometric-attributes.json", available_modes: ["lesson"] },
   "alg2-4c-square-root-transformations": { lesson_path: "/algebra2-4c-square-root-transformations.json", available_modes: ["lesson"] },
-  "alg2-4d-convert-to-vertex-form": { lesson_path: "/algebra2-4d-convert-to-vertex-form.json", available_modes: ["lesson"] }
+  "alg2-4d-convert-to-vertex-form": { lesson_path: "/algebra2-4d-convert-to-vertex-form.json", available_modes: ["lesson"] },
+  "alg2-4e-fit-quadratic-and-square-root-models": { lesson_path: "/algebra2-4e-fit-quadratic-and-square-root-models.json", available_modes: ["lesson"] },
+  "alg2-4f-solve-quadratic-and-square-root-equations": { lesson_path: "/algebra2-4f-solve-quadratic-and-square-root-equations.json", available_modes: ["lesson"] },
+  "alg2-4g-check-extraneous-radical-solutions": { lesson_path: "/algebra2-4g-check-extraneous-radical-solutions.json", available_modes: ["lesson"] },
+  "alg2-4h-solve-quadratic-inequalities": { lesson_path: "/algebra2-4h-solve-quadratic-inequalities.json", available_modes: ["lesson"] },
+  "alg2-5a-transform-exponential-and-logarithmic-graphs": { lesson_path: "/algebra2-5a-transform-exponential-and-logarithmic-graphs.json", available_modes: ["lesson"] },
+  "alg2-5b-model-exponential-and-logarithmic-relationships": { lesson_path: "/algebra2-5b-model-exponential-and-logarithmic-relationships.json", available_modes: ["lesson"] },
+  "alg2-5c-convert-exponential-and-logarithmic-forms": { lesson_path: "/algebra2-5c-convert-exponential-and-logarithmic-forms.json", available_modes: ["lesson"] },
+  "alg2-5d-solve-exponential-and-logarithmic-equations": { lesson_path: "/algebra2-5d-solve-exponential-and-logarithmic-equations.json", available_modes: ["lesson"] },
+  "alg2-5e-check-logarithmic-solutions": { lesson_path: "/algebra2-5e-check-logarithmic-solutions.json", available_modes: ["lesson"] },
+  "alg2-6a-cubic-and-cube-root-transformations": { lesson_path: "/algebra2-6a-cubic-and-cube-root-transformations.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {
