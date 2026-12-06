@@ -60,7 +60,8 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] },
   "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] },
   "alg2-2b-write-and-graph-inverses": { lesson_path: "/algebra2-2b-write-and-graph-inverses.json", available_modes: ["lesson"] },
-  "alg2-2c-inverse-relationships-and-restricted-domains": { lesson_path: "/algebra2-2c-inverse-relationships-and-restricted-domains.json", available_modes: ["lesson"] }
+  "alg2-2c-inverse-relationships-and-restricted-domains": { lesson_path: "/algebra2-2c-inverse-relationships-and-restricted-domains.json", available_modes: ["lesson"] },
+  "alg2-2d-verify-inverses-by-composition": { lesson_path: "/algebra2-2d-verify-inverses-by-composition.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {

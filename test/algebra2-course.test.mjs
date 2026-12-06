@@ -39,7 +39,8 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   const firstModule = findCourseModule(catalog, "alg2-2a-parent-graphs-and-attributes");
   const secondModule = findCourseModule(catalog, "alg2-2b-write-and-graph-inverses");
   const thirdModule = findCourseModule(catalog, "alg2-2c-inverse-relationships-and-restricted-domains");
-  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id];
+  const fourthModule = findCourseModule(catalog, "alg2-2d-verify-inverses-by-composition");
+  const availableIds = [firstModule.module_id, secondModule.module_id, thirdModule.module_id, fourthModule.module_id];
   const remaining = modules.filter(module => !availableIds.includes(module.module_id));
 
   assert.equal(firstModule.teks[0], "A.2A");
@@ -54,6 +55,10 @@ test("the first Algebra 2 module is available while unfinished modules stay plan
   assert.equal(thirdModule.status, "available");
   assert.equal(thirdModule.lesson_path, "/algebra2-2c-inverse-relationships-and-restricted-domains.json");
   assert.deepEqual(thirdModule.available_modes, ["lesson"]);
+  assert.equal(fourthModule.teks[0], "A.2D");
+  assert.equal(fourthModule.status, "available");
+  assert.equal(fourthModule.lesson_path, "/algebra2-2d-verify-inverses-by-composition.json");
+  assert.deepEqual(fourthModule.available_modes, ["lesson"]);
   assert.ok(remaining.every(module => module.status === "planned"));
   assert.ok(remaining.every(module => module.available_modes.length === 0));
 });
@@ -88,6 +93,20 @@ test("A.2C lesson teaches the two required inverse pairs and domain restrictions
   }
   assert.match(lesson.items.find(item => item.id === "A2C-L01").answer_key, /√x/);
   assert.match(lesson.items.find(item => item.id === "A2C-L03").answer_key, /log₂/);
+});
+
+test("A.2D lesson verifies inverse pairs by composing in both orders", async () => {
+  const lesson = JSON.parse(
+    await readFile(new URL("../public/algebra2-2d-verify-inverses-by-composition.json", import.meta.url), "utf8")
+  );
+
+  assert.deepEqual(validateLessonModule(lesson), []);
+  assert.equal(lesson.items.length, 20);
+  assert.equal(lesson.items.filter(item => item.type === "mastery_check").length, 5);
+  assert.ok(lesson.items.every(item => answersEquivalent(item.answer_key, item)));
+  assert.equal(lesson.lesson_settings.assessed_items_in_core_lesson, 20);
+  assert.ok(lesson.items.some(item => item.solution_steps?.some(step => step.equation.includes("|x|"))));
+  assert.ok(lesson.items.some(item => item.solution_steps?.some(step => step.equation.includes("g(f(x))"))));
 });
 
 test("A.2A lesson validates and includes every required lesson stage", async () => {

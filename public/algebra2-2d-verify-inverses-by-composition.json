@@ -1,0 +1,53 @@
+{
+  "module_id": "alg2-2d-verify-inverses-by-composition",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": ["A.2D"],
+  "title": "Verify Inverses by Composition",
+  "student_objective": "I can compose two functions in both orders and use the results to decide whether they are inverses on the stated domains.",
+  "teacher_objective": "Check substitution order, simplification, identity recognition, and whether students verify both compositions with appropriate domains.",
+  "mastery_policy": {"threshold_percent": 80, "minimum_mastery_items": 5, "critical_misconceptions_allowed": 0, "requires_explanation_item": false, "recheck_after_remediation_items": 2},
+  "lesson_settings": {
+    "diagnostic_item_ids": ["A2D-D01", "A2D-D02", "A2D-D03"],
+    "guided_item_ids": ["A2D-G01", "A2D-G02", "A2D-G03", "A2D-G04"],
+    "independent_item_ids": ["A2D-P01", "A2D-P02", "A2D-P03", "A2D-P04", "A2D-P05"],
+    "mastery_item_ids": ["A2D-M01", "A2D-M02", "A2D-M03", "A2D-M04", "A2D-M05"],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {"step": 1, "type": "prerequisite_diagnostic", "label": "Substitution readiness"},
+    {"step": 2, "type": "concept", "label": "Composition and identity"},
+    {"step": 3, "type": "worked_examples", "label": "Verify both orders"},
+    {"step": 4, "type": "guided_practice", "label": "Compose with Tolux"},
+    {"step": 5, "type": "independent_practice", "label": "Try both compositions"},
+    {"step": 6, "type": "mastery_check", "label": "Check what you know"},
+    {"step": 7, "type": "remediation_or_complete", "label": "Review or move ahead"}
+  ],
+  "concept_cards": [
+    {"id":"A2D-C01","title":"Composition means substitute","content":"In (f∘g)(x)=f(g(x)), evaluate the inside function g first, then use that result as the input to f."},
+    {"id":"A2D-C02","title":"The identity result","content":"Two functions are inverses when composing them gives the original input: f(g(x))=x and g(f(x))=x on the appropriate domains."},
+    {"id":"A2D-C03","title":"Check both orders","content":"One composition alone may not establish an inverse relationship, especially when domains are restricted. Verify both orders and respect the given domains."}
+  ],
+  "items": [
+    {"id":"A2D-D01","type":"diagnostic","difficulty":"Foundational","prompt":"If f(x)=2x+3 and g(x)=x−3, what expression is f(g(x)) before simplifying?","answer_key":"2(x−3)+3","diagnostic_tag":"substitution_order"},
+    {"id":"A2D-D02","type":"diagnostic","difficulty":"Foundational","prompt":"Simplify 5x−5+5.","answer_key":"5x","diagnostic_tag":"simplify_composition"},
+    {"id":"A2D-D03","type":"diagnostic","difficulty":"Grade-level","prompt":"If f(g(x))=x and g(f(x))=x on their domains, what relationship do f and g have?","answer_key":"they are inverses","accepted_answers":["inverses","they are inverse functions"],"diagnostic_tag":"identity_composition"},
+    {"id":"A2D-L01","type":"worked_example","difficulty":"Grade-level","prompt":"Verify that f(x)=2x+3 and g(x)=(x−3)/2 are inverses by composing both ways.","answer_key":"f(g(x))=x and g(f(x))=x","solution_steps":[{"equation":"f(g(x))=2((x−3)/2)+3","explanation":"Substitute g(x) into every x in f."},{"equation":"f(g(x))=x−3+3=x","explanation":"The first composition simplifies to the identity."},{"equation":"g(f(x))=((2x+3)−3)/2=x","explanation":"The reverse composition also simplifies to the identity."}]},
+    {"id":"A2D-L02","type":"worked_example","difficulty":"Grade-level","prompt":"For f(x)=x³ and g(x)=∛x, verify the composition f(g(x)).","answer_key":"x","accepted_answers":["x³ᐟ³=x","(∛x)³=x"],"solution_steps":[{"equation":"f(g(x))=(∛x)³","explanation":"Replace the input of f by g(x)."},{"equation":"f(g(x))=x","explanation":"Cubing and taking a cube root undo one another for every real x."}]},
+    {"id":"A2D-L03","type":"worked_example","difficulty":"Challenging","prompt":"Let f(x)=x² with domain x≥0 and g(x)=√x. Verify both compositions and explain why the domain matters.","answer_key":"f(g(x))=x for x≥0; g(f(x))=x for x≥0","accepted_answers":["both equal x for x>=0","f(g(x))=x and g(f(x))=x on x>=0"],"solution_steps":[{"equation":"f(g(x))=(√x)²=x, x≥0","explanation":"The square root input requires x≥0."},{"equation":"g(f(x))=√(x²)=|x|=x, x≥0","explanation":"Because the domain of f is restricted to nonnegative inputs, |x| equals x."}]},
+    {"id":"A2D-G01","type":"guided_practice","difficulty":"Foundational","prompt":"If f(x)=3x−4 and g(x)=(x+4)/3, simplify f(g(x)).","answer_key":"x","hint_steps":["Substitute (x+4)/3 for x in f.","Compute 3((x+4)/3)−4.","Simplify."],"solution_steps":[{"equation":"3((x+4)/3)−4=x+4−4","explanation":"The 3 cancels with the denominator."},{"equation":"x","explanation":"The composition is the identity."}]},
+    {"id":"A2D-G02","type":"guided_practice","difficulty":"Grade-level","prompt":"For f(x)=3x−4 and g(x)=(x+4)/3, simplify g(f(x)).","answer_key":"x","hint_steps":["Substitute 3x−4 into g.","Add 4 in the numerator.","Divide by 3."],"solution_steps":[{"equation":"((3x−4)+4)/3","explanation":"Use the full expression f(x) as the input."},{"equation":"3x/3=x","explanation":"The reverse composition is also the identity."}]},
+    {"id":"A2D-G03","type":"guided_practice","difficulty":"Grade-level","prompt":"Let f(x)=x+5 and g(x)=x−5. What is g(f(x))?","answer_key":"x","solution_steps":[{"equation":"g(f(x))=(x+5)−5","explanation":"Substitute f(x) into g."},{"equation":"x","explanation":"The constants cancel."}]},
+    {"id":"A2D-G04","type":"guided_practice","difficulty":"Challenging","prompt":"Let f(x)=2x and g(x)=x/2+1. Compute f(g(x)). Do the functions pass the inverse test?","answer_key":"x+2; no","accepted_answers":["x+2 no","x+2; not inverses"],"solution_steps":[{"equation":"2(x/2+1)=x+2","explanation":"The first composition is not x."},{"equation":"not inverses","explanation":"Failing either composition means the pair is not inverse functions."}]},
+    {"id":"A2D-P01","type":"independent_practice","difficulty":"Foundational","prompt":"Let f(x)=4x+1 and g(x)=(x−1)/4. Find f(g(x)).","answer_key":"x","solution_steps":[{"equation":"4((x−1)/4)+1","explanation":"Substitute g(x) into f."},{"equation":"x−1+1=x","explanation":"Simplify."}]},
+    {"id":"A2D-P02","type":"independent_practice","difficulty":"Grade-level","prompt":"For f(x)=4x+1 and g(x)=(x−1)/4, find g(f(x)).","answer_key":"x","solution_steps":[{"equation":"((4x+1)−1)/4","explanation":"Substitute f(x) into g."},{"equation":"4x/4=x","explanation":"The reverse composition is the identity."}]},
+    {"id":"A2D-P03","type":"independent_practice","difficulty":"Grade-level","prompt":"Let f(x)=x−7 and g(x)=x+7. Are they inverses? Verify with both compositions.","answer_key":"yes; both compositions equal x","accepted_answers":["yes both equal x","yes; f(g(x))=x and g(f(x))=x"],"solution_steps":[{"equation":"f(g(x))=(x+7)−7=x","explanation":"The first order returns x."},{"equation":"g(f(x))=(x−7)+7=x","explanation":"The second order also returns x."}]},
+    {"id":"A2D-P04","type":"independent_practice","difficulty":"Challenging","prompt":"Let f(x)=x² and g(x)=√x. Without restricting f's domain, simplify g(f(x)) and explain why the pair is not inverse functions on all real numbers.","answer_key":"|x|; it is not always x","accepted_answers":["absolute value of x; not always x","|x|, not x for negative x"],"solution_steps":[{"equation":"√(x²)=|x|","explanation":"The principal square root is nonnegative."},{"equation":"|x|≠x when x<0","explanation":"The composition fails to return every real input."}]},
+    {"id":"A2D-P05","type":"independent_practice","difficulty":"Challenging","prompt":"For f(x)=x² with domain x≥0 and g(x)=√x, state g(f(x)) and the domain condition that makes it equal x.","answer_key":"x for x≥0","accepted_answers":["x, x>=0","x on the nonnegative domain"],"solution_steps":[{"equation":"√(x²)=|x|","explanation":"This identity holds for all real x."},{"equation":"|x|=x when x≥0","explanation":"The restricted domain guarantees the composition returns x."}]},
+    {"id":"A2D-M01","type":"mastery_check","difficulty":"Foundational","prompt":"If f(x)=5x−2 and g(x)=(x+2)/5, what is f(g(x))?","answer_key":"x","solution_steps":[{"equation":"5((x+2)/5)−2=x+2−2","explanation":"Substitute and simplify."},{"equation":"x","explanation":"The result is the identity."}]},
+    {"id":"A2D-M02","type":"mastery_check","difficulty":"Grade-level","prompt":"If f(x)=5x−2 and g(x)=(x+2)/5, what is g(f(x))?","answer_key":"x","solution_steps":[{"equation":"((5x−2)+2)/5=5x/5","explanation":"Substitute f(x) into g."},{"equation":"x","explanation":"The reverse order also returns x."}]},
+    {"id":"A2D-M03","type":"mastery_check","difficulty":"Grade-level","prompt":"If f(g(x))=x but g(f(x))=x+1, are f and g inverse functions?","answer_key":"no","accepted_answers":["no","no, they are not inverses"],"critical_misconception":true,"solution_steps":[{"equation":"g(f(x))=x+1≠x","explanation":"One composition does not return the input."},{"equation":"not inverses","explanation":"Both orders must satisfy the inverse test."}]},
+    {"id":"A2D-M04","type":"mastery_check","difficulty":"Challenging","prompt":"For f(x)=x² restricted to x≥0 and g(x)=√x, what does g(f(x)) simplify to on f's domain?","answer_key":"x","accepted_answers":["x","x for x>=0"],"solution_steps":[{"equation":"g(f(x))=√(x²)=|x|","explanation":"Compose the functions."},{"equation":"|x|=x for x≥0","explanation":"Apply the stated domain restriction."}]},
+    {"id":"A2D-M05","type":"mastery_check","difficulty":"Challenging","prompt":"State the two composition identities used to verify that f and g are inverse functions.","answer_key":"f(g(x))=x and g(f(x))=x","accepted_answers":["f(g(x))=x; g(f(x))=x","both compositions equal x"],"solution_steps":[{"equation":"f∘g=identity","explanation":"The first order must return the input."},{"equation":"g∘f=identity","explanation":"The reverse order must also return the input."}]}
+  ]
+}
