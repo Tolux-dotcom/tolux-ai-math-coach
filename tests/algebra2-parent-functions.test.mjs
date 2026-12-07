@@ -8,3 +8,5 @@ test('reciprocal graph breaks at pole',()=>{assert.ok(graphSamples('reciprocal',
 test('every Algebra 2 parent family produces graph samples',()=>{for(const family of ['squareRoot','reciprocal','cubic','cubeRoot','exponential','exponential10','exponentialE','absolute','logarithmic','logarithmic10','logarithmicE'])assert.ok(graphSamples(family,-2,2,20).length>=21);});
 
 test('equivalent numeric fractions and invalid responses',()=>{const q={answer:0.5};for(const a of ['1/2','2/4',' 1 / 2 ','5e-1',0.5])assert.ok(grade(q,a),String(a));for(const a of ['1/0','0/0','1/2/3','0x1','Infinity','0.6',null,true])assert.equal(grade(q,a),false,String(a));assert.ok(grade({answer:-0.75},'-3/4'));});
+
+test('practice uses mathematical notation and valid signed inputs',()=>{const qs=Array.from({length:91},(_,i)=>practice(i));assert.ok(qs.some(q=>q.x<0));assert.ok(qs.some(q=>q.x===0));assert.ok(qs.every(q=>Number.isFinite(q.answer)&&q.prompt.includes('f(x) = ')));assert.ok(qs.filter(q=>q.family==='reciprocal').every(q=>q.x!==0));assert.ok(qs.filter(q=>q.family.startsWith('logarithmic')).every(q=>q.x>0));});
