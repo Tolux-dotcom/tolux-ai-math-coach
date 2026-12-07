@@ -6,3 +6,5 @@ test('Algebra 2 exponential and logarithmic bases include 2, 10, and e',()=>{ass
 test('deterministic practice and grading',()=>{for(let i=0;i<45;i++){const q=practice(i);assert.deepEqual(q,practice(i));assert.ok(grade(q,String(q.answer)));assert.ok(!grade(q,''));assert.ok(!grade(q,q.answer+1));}});
 test('reciprocal graph breaks at pole',()=>{assert.ok(graphSamples('reciprocal',-1,1,3).some(p=>p.y===null));});
 test('every Algebra 2 parent family produces graph samples',()=>{for(const family of ['squareRoot','reciprocal','cubic','cubeRoot','exponential','exponential10','exponentialE','absolute','logarithmic','logarithmic10','logarithmicE'])assert.ok(graphSamples(family,-2,2,20).length>=21);});
+
+test('equivalent numeric fractions and invalid responses',()=>{const q={answer:0.5};for(const a of ['1/2','2/4',' 1 / 2 ','5e-1',0.5])assert.ok(grade(q,a),String(a));for(const a of ['1/0','0/0','1/2/3','0x1','Infinity','0.6',null,true])assert.equal(grade(q,a),false,String(a));assert.ok(grade({answer:-0.75},'-3/4'));});
