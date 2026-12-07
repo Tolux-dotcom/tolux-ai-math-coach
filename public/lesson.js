@@ -1419,6 +1419,10 @@ async function loadLesson() {
     }
 
     lessonModule = module;
+    if (requestedCourse === "algebra-2") {
+      // Keep Continue close to the response controls, above long feedback on small screens.
+      lessonFeedback.before(nextLessonStep);
+    }
     document.title = `Tolux AI Math Coach | ${lessonModule.course} Lesson`;
     if (backDashboardLink && requestedCourse === "algebra-2") {
       backDashboardLink.href = "/algebra2.html";
