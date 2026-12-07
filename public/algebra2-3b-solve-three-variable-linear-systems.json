@@ -270,7 +270,8 @@
           "equation": "2+2+2=6; 2−2=0; z=2",
           "explanation": "Substitute x=2,y=2,z=2 into all three original equations."
         }
-      ]
+      ],
+      "reference_problem": "Solve x+y+z=6, x−y=0, z=2."
     },
     {
       "id": "A3B-P02",
@@ -288,7 +289,8 @@
           "equation": "5+3+2=10; 5−3=2; 3−2=1",
           "explanation": "Each stated relationship is satisfied."
         }
-      ]
+      ],
+      "reference_problem": "Solve x+y+z=10, x−y=2, y−z=1."
     },
     {
       "id": "A3B-P03",
@@ -306,7 +308,8 @@
           "equation": "x=3",
           "explanation": "The left sides differ by x, and the right sides differ by 3."
         }
-      ]
+      ],
+      "reference_problem": "Solve 2x+y+z=10, x+y+z=7, y−z=2."
     },
     {
       "id": "A3B-P04",
@@ -324,7 +327,8 @@
           "equation": "z=4",
           "explanation": "Adding the first two equations gives 2x+2y=16; their difference gives 2z=8."
         }
-      ]
+      ],
+      "reference_problem": "Solve x+y+z=12, x+y−z=4, x−y=2."
     },
     {
       "id": "A3B-P05",
@@ -342,7 +346,8 @@
           "equation": "3−5+2=0",
           "explanation": "The proposed values make the second equation true, and also satisfy the other two."
         }
-      ]
+      ],
+      "reference_problem": "Solve 2x+y=11, x−y+z=0, y+z=7."
     },
     {
       "id": "A3B-M01",
@@ -360,7 +365,8 @@
           "equation": "x=6−y; z=5−y",
           "explanation": "Substitution into the total gives (6−y)+y+(5−y)=9, so y=2."
         }
-      ]
+      ],
+      "reference_problem": "Solve x+y+z=9, x+y=6, y+z=5."
     },
     {
       "id": "A3B-M02",
@@ -378,7 +384,8 @@
           "equation": "y=2; z=3",
           "explanation": "Substitution produces the ordered triple (1,2,3)."
         }
-      ]
+      ],
+      "reference_problem": "Solve by substitution: x=1, x+y=3, y+z=5."
     },
     {
       "id": "A3B-M03",
@@ -396,7 +403,8 @@
           "equation": "(1,2,3)",
           "explanation": "Row operations reduce the system to an equivalent triangular system; back-substitution gives x=1,y=2,z=3."
         }
-      ]
+      ],
+      "reference_problem": "Use Gaussian elimination on x+y+z=6, x−y+z=2, 2x+y−z=1."
     },
     {
       "id": "A3B-M04",
@@ -414,7 +422,9 @@
           "equation": "x=1, y=2, z=3",
           "explanation": "An identity matrix on the left with 1,2,3 on the right gives the solution triple."
         }
-      ]
+      ],
+      "reference_problem": "Enter the augmented matrix for x+y+z=6, y+z=5, z=3 into a matrix tool and find RREF. What solution should the tool report?",
+      "accepted_answers": ["(1,2,3)"]
     },
     {
       "id": "A3B-M05",
@@ -432,7 +442,8 @@
           "equation": "4+0+3=7; 4+0=4; 4−3=1",
           "explanation": "The triple satisfies the total, the first-pair sum, and the difference."
         }
-      ]
+      ],
+      "reference_problem": "Solve x+y+z=7, x+y=4, x−z=1."
     }
   ]
 }

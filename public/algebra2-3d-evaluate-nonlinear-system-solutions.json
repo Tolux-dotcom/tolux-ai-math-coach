@@ -270,7 +270,8 @@
           "equation": "4=2+2 and 4=2²",
           "explanation": "The point satisfies both equations."
         }
-      ]
+      ],
+      "reference_problem": "Does (2,4) solve y=x+2 and y=x²?"
     },
     {
       "id": "A3D-P02",
@@ -288,7 +289,8 @@
           "equation": "(−1)²=1, so the parabola gives y=1; the line gives y=1 — yes, it does.",
           "explanation": "Both equations produce y=1, so this point is a solution."
         }
-      ]
+      ],
+      "reference_problem": "Does (−1,1) solve y=x+2 and y=x²?"
     },
     {
       "id": "A3D-P03",
@@ -306,7 +308,8 @@
           "equation": "Each point satisfies both equations.",
           "explanation": "The intersections are the shared ordered pairs."
         }
-      ]
+      ],
+      "reference_problem": "For y=x+2 and y=x², list all intersection points."
     },
     {
       "id": "A3D-P04",
@@ -324,7 +327,8 @@
           "equation": "h=0 feet at 0 seconds",
           "explanation": "At release time, the model gives zero height."
         }
-      ]
+      ],
+      "reference_problem": "A ball's height is h=−16t²+32t. Is (t,h)=(0,0) reasonable?"
     },
     {
       "id": "A3D-P05",
@@ -342,7 +346,8 @@
           "equation": "h=−48 feet",
           "explanation": "A negative height is below the ground, outside this model's physical time interval."
         }
-      ]
+      ],
+      "reference_problem": "A ball's height is h=−16t²+32t. Is t=3 physically valid after launch?"
     },
     {
       "id": "A3D-M01",
@@ -360,7 +365,8 @@
           "equation": "At each x, both equations give the same y.",
           "explanation": "Both points lie on both graphs."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=x and y=x² for intersections, then interpret them as equal heights."
     },
     {
       "id": "A3D-M02",
@@ -378,7 +384,8 @@
           "equation": "negative elapsed time",
           "explanation": "A negative elapsed time is outside the stated real-world domain."
         }
-      ]
+      ],
+      "reference_problem": "A line and parabola intersect at (−2,5). If x represents elapsed time, is it reasonable?"
     },
     {
       "id": "A3D-M03",
@@ -396,7 +403,8 @@
           "equation": "−3+5=2 and 9−7=2",
           "explanation": "Both models give y=2."
         }
-      ]
+      ],
+      "reference_problem": "Check whether (3,2) solves y=−x+5 and y=x²−7."
     },
     {
       "id": "A3D-M04",
@@ -414,7 +422,9 @@
           "equation": "no; both are after opening",
           "explanation": "Both nonnegative times fit the stated context."
         }
-      ]
+      ],
+      "reference_problem": "The system has intersections (1,4) and (5,4); x is a number of hours after opening. Which point is impossible before opening?",
+      "accepted_answers": ["no"]
     },
     {
       "id": "A3D-M05",
@@ -432,7 +442,8 @@
           "equation": "length must be nonnegative",
           "explanation": "The negative algebraic value is excluded by the context."
         }
-      ]
+      ],
+      "reference_problem": "A model gives x=2 and x=−4 as algebraic solutions, but x is a length. Which can be used?"
     }
   ]
 }

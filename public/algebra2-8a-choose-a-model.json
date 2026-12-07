@@ -110,7 +110,8 @@
           "equation": "Linear; first differences are +3.",
           "explanation": "Equal first differences indicate a constant rate of change."
         }
-      ]
+      ],
+      "accepted_answers": ["Linear"]
     },
     {
       "id": "A8A-D02",
@@ -124,7 +125,8 @@
           "equation": "Quadratic; first differences 3,5,7 give constant second differences +2.",
           "explanation": "Constant second differences are characteristic of a quadratic pattern."
         }
-      ]
+      ],
+      "accepted_answers": ["Quadratic"]
     },
     {
       "id": "A8A-D03",
@@ -138,7 +140,8 @@
           "equation": "Exponential; each value is multiplied by 2.",
           "explanation": "A constant multiplicative factor supports exponential change."
         }
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-L01",
@@ -174,7 +177,8 @@
       "hint_steps": [
         "A quadratic model can represent a maximum or minimum.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["Quadratic"]
     },
     {
       "id": "A8A-L03",
@@ -192,7 +196,8 @@
       "hint_steps": [
         "A constant percent change creates approximately constant ratios.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-G01",
@@ -228,7 +233,8 @@
       "hint_steps": [
         "Approximate common ratios suggest exponential change.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-G03",
@@ -282,7 +288,8 @@
           "equation": "Linear; first differences are +5.",
           "explanation": "Equal first differences indicate a constant rate of change."
         }
-      ]
+      ],
+      "accepted_answers": ["Linear"]
     },
     {
       "id": "A8A-P02",
@@ -300,7 +307,8 @@
           "equation": "Quadratic; first differences 3,5,7 have constant second differences +2.",
           "explanation": "Constant second differences are characteristic of a quadratic pattern."
         }
-      ]
+      ],
+      "accepted_answers": ["Quadratic"]
     },
     {
       "id": "A8A-P03",
@@ -318,7 +326,8 @@
           "equation": "Exponential; each value is multiplied by 1/3.",
           "explanation": "A constant multiplicative factor supports exponential change."
         }
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-P04",
@@ -336,7 +345,8 @@
           "equation": "Linear; −6 gallons per minute.",
           "explanation": "The amount changes by the same additive amount each minute."
         }
-      ]
+      ],
+      "accepted_answers": ["Linear"]
     },
     {
       "id": "A8A-P05",
@@ -354,7 +364,8 @@
           "equation": "Quadratic; a parabolic model matches the rise-and-fall pattern.",
           "explanation": "A quadratic model can represent a maximum or minimum."
         }
-      ]
+      ],
+      "accepted_answers": ["Quadratic"]
     },
     {
       "id": "A8A-M01",
@@ -372,7 +383,8 @@
           "equation": "Exponential; each period multiplies by 1.1.",
           "explanation": "A constant percent change creates approximately constant ratios."
         }
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-M02",
@@ -408,7 +420,8 @@
           "equation": "Exponential; values shrink by an approximately constant factor.",
           "explanation": "Approximate common ratios suggest exponential change."
         }
-      ]
+      ],
+      "accepted_answers": ["Exponential"]
     },
     {
       "id": "A8A-M04",

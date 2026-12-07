@@ -162,19 +162,12 @@
       "id": "A8B-L02",
       "type": "worked_example",
       "difficulty": "Grade-level",
-      "prompt": "18",
-      "answer_key": "9",
+      "prompt": "Use the quadratic regression model y=2x²−x+3 to predict y at x=3.",
+      "answer_key": "18",
       "diagnostic_tag": "a_l",
-      "solution_steps": [
-        {
-          "equation": "9",
-          "explanation": "Substitute x=3: 2(9)−3+3=18."
-        }
-      ],
-      "hint_steps": [
-        "Substitute x=3: 2(9)−3+3=18.",
-        "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      "solution_steps": [{"equation": "18", "explanation": "Substitute x=3: 2(3²)−3+3=18."}],
+      "hint_steps": ["Substitute x=3: 2(3²)−3+3=18."],
+      "accepted_answers": ["y=18"]
     },
     {
       "id": "A8B-L03",
@@ -288,19 +281,12 @@
       "id": "A8B-P02",
       "type": "independent_practice",
       "difficulty": "Grade-level",
-      "prompt": "Regression gives y=0.5x²−3x+7. Write the function and opening direction.",
-      "answer_key": "9",
+      "prompt": "A regression gives y=0.5x²−3x+7. Does the parabola open up or down? Enter up or down.",
+      "answer_key": "up",
       "diagnostic_tag": "a_p",
-      "hint_steps": [
-        "The sign of the quadratic coefficient determines the opening direction.",
-        "Show the relationship or calculation that supports your answer."
-      ],
-      "solution_steps": [
-        {
-          "equation": "9",
-          "explanation": "The sign of the quadratic coefficient determines the opening direction."
-        }
-      ]
+      "hint_steps": ["The coefficient of x² is positive (0.5), so the parabola opens upward."],
+      "solution_steps": [{"equation": "up", "explanation": "The coefficient of x² is positive (0.5), so the parabola opens upward."}],
+      "accepted_answers": ["upward", "opens up", "opens upward", "y=0.5x²−3x+7; opens upward"]
     },
     {
       "id": "A8B-P03",
@@ -444,7 +430,8 @@
           "equation": "Quadratic regression; it estimates a, b, c in y=ax²+bx+c.",
           "explanation": "Regression fits the selected function family to the paired data."
         }
-      ]
+      ],
+      "accepted_answers": ["Quadratic regression", "quadratic"]
     }
   ]
 }

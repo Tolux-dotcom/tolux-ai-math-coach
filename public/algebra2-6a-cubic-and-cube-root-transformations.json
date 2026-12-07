@@ -282,7 +282,8 @@
           "equation": "it moves to (8,6)",
           "explanation": "Multiplying outputs by 3 vertically stretches each graph."
         }
-      ]
+      ],
+      "accepted_answers": ["(8,6)"]
     },
     {
       "id": "A6A-P02",
@@ -444,7 +445,8 @@
           "equation": "no; both are all real numbers",
           "explanation": "A reflected and shifted cube-root function still accepts all real inputs and outputs all real values."
         }
-      ]
+      ],
+      "accepted_answers": ["no"]
     }
   ]
 }

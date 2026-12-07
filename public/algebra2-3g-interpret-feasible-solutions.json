@@ -270,7 +270,8 @@
           "equation": "4+5=9≤10",
           "explanation": "Both coordinates are nonnegative and the total stays within capacity."
         }
-      ]
+      ],
+      "reference_problem": "For x≥0, y≥0, x+y≤10, is (4,5) feasible?"
     },
     {
       "id": "A3G-P02",
@@ -288,7 +289,8 @@
           "equation": "6+5=11>10",
           "explanation": "The pair exceeds the maximum total."
         }
-      ]
+      ],
+      "reference_problem": "For x≥0, y≥0, x+y≤10, is (6,5) feasible?"
     },
     {
       "id": "A3G-P03",
@@ -306,7 +308,9 @@
           "equation": "yes; total 7",
           "explanation": "Both are nonnegative whole numbers and sum to less than 8."
         }
-      ]
+      ],
+      "reference_problem": "A store can sell at most 8 items. Is (x,y)=(3,4) a possible pair of two item counts?",
+      "accepted_answers": ["yes"]
     },
     {
       "id": "A3G-P04",
@@ -324,7 +328,8 @@
           "equation": "counts must be whole numbers",
           "explanation": "A fractional product count is not possible."
         }
-      ]
+      ],
+      "reference_problem": "Can (2.5,3) represent counts of two products?"
     },
     {
       "id": "A3G-P05",
@@ -342,7 +347,8 @@
           "equation": "5(4)+4(5)=40",
           "explanation": "It meets the budget exactly and has nonnegative quantities."
         }
-      ]
+      ],
+      "reference_problem": "A budget system includes 5x+4y≤40 and x,y≥0. Is (4,5) feasible?"
     },
     {
       "id": "A3G-M01",
@@ -360,7 +366,8 @@
           "equation": "25+16=41>40",
           "explanation": "The point exceeds the budget."
         }
-      ]
+      ],
+      "reference_problem": "Under 5x+4y≤40, is (5,4) feasible?"
     },
     {
       "id": "A3G-M02",
@@ -378,7 +385,8 @@
           "equation": "7≥6",
           "explanation": "It also has a nonnegative x-coordinate."
         }
-      ]
+      ],
+      "reference_problem": "For y≥2x and x≥0, is (3,7) feasible?"
     },
     {
       "id": "A3G-M03",
@@ -396,7 +404,8 @@
           "equation": "7<8",
           "explanation": "It violates the minimum relationship."
         }
-      ]
+      ],
+      "reference_problem": "For y≥2x and x≥0, is (4,7) feasible?"
     },
     {
       "id": "A3G-M04",
@@ -414,7 +423,8 @@
           "equation": "8 tickets",
           "explanation": "The ordered pair records the two category counts."
         }
-      ]
+      ],
+      "reference_problem": "A feasible point is (2,6) where x is adult tickets and y is student tickets. Interpret the coordinates."
     },
     {
       "id": "A3G-M05",
@@ -432,7 +442,8 @@
           "equation": "the choices that satisfy all conditions",
           "explanation": "The feasible region is the intersection of the half-planes."
         }
-      ]
+      ],
+      "reference_problem": "Why must a candidate point satisfy every inequality in a system?"
     }
   ]
 }

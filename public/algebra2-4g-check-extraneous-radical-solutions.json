@@ -282,7 +282,8 @@
           "equation": "√1=1 but 0−1=−1",
           "explanation": "It satisfies the squared equation but not the original equation."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(x+1)=x−1 and identify any extraneous candidate."
     },
     {
       "id": "A4G-P02",
@@ -300,7 +301,8 @@
           "equation": "x−1 must be nonnegative, so x≥1",
           "explanation": "The radical is nonnegative, so the right side must also be nonnegative."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(x+5)=x−1 and check candidates."
     },
     {
       "id": "A4G-P03",
@@ -318,7 +320,8 @@
           "equation": "√4=2, but the right side is −2",
           "explanation": "The candidate fails the original equation."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(x+6)=x."
     },
     {
       "id": "A4G-P04",
@@ -336,7 +339,8 @@
           "equation": "√1=1≠−1",
           "explanation": "Reject the candidate because the sides are unequal."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(2x+3)=x."
     },
     {
       "id": "A4G-P05",
@@ -354,7 +358,8 @@
           "equation": "the right side x must be nonnegative",
           "explanation": "The principal square root cannot equal a negative value."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(x+4)=x and give the valid solution."
     },
     {
       "id": "A4G-M01",
@@ -372,7 +377,8 @@
           "equation": "√1=1 but 0−1=−1",
           "explanation": "The candidate x=0 fails; x=3 makes both sides equal 2."
         }
-      ]
+      ],
+      "reference_problem": "Solve √(x+1)=x−1, whose squared equation has candidates x=0 and x=3. Which is valid?"
     },
     {
       "id": "A4G-M02",
@@ -390,7 +396,8 @@
           "equation": "√4=2 but −4+2=−2",
           "explanation": "The candidate does not satisfy the original equation."
         }
-      ]
+      ],
+      "reference_problem": "If squaring produces x=−4 for √(x+8)=x+2, is it valid?"
     },
     {
       "id": "A4G-M03",
@@ -408,7 +415,8 @@
           "equation": "the radical is nonnegative, so x−1 must be nonnegative",
           "explanation": "This restriction prevents negative right-hand sides."
         }
-      ]
+      ],
+      "reference_problem": "For √(3x+1)=x−1, state the necessary domain/sign restriction before solving."
     },
     {
       "id": "A4G-M04",
@@ -426,7 +434,8 @@
           "equation": "√9=3 and 4−1=3",
           "explanation": "Only x=4 satisfies the original equation."
         }
-      ]
+      ],
+      "reference_problem": "A squared equation has candidates x=−1 and x=4 for √(x+5)=x−1. Which one works?"
     },
     {
       "id": "A4G-M05",
@@ -444,7 +453,8 @@
           "equation": "squaring can create extraneous candidates",
           "explanation": "The original equation determines which candidates are valid."
         }
-      ]
+      ],
+      "reference_problem": "What final step is required after solving a radical equation by squaring?"
     }
   ]
 }

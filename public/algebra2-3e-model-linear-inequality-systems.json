@@ -103,14 +103,10 @@
       "type": "diagnostic",
       "difficulty": "Foundational",
       "prompt": "A student buys x notebooks at $3 and y pens at $2, spending no more than $18. Write the budget inequality.",
-      "answer_key": "yes",
+      "answer_key": "3x+2y≤18",
       "diagnostic_tag": "a3e_core_skill",
-      "solution_steps": [
-        {
-          "equation": "yes",
-          "explanation": "The phrase no more than translates to ≤."
-        }
-      ]
+      "solution_steps": [{"equation": "3x+2y≤18", "explanation": "Multiply each quantity by its unit price. No more than $18 includes $18."}],
+      "accepted_answers": ["3x+2y<=18", "18≥3x+2y"]
     },
     {
       "id": "A3E-D02",
@@ -270,7 +266,8 @@
           "equation": "No more than includes 18.",
           "explanation": "The phrase no more than translates to ≤."
         }
-      ]
+      ],
+      "reference_problem": "A student buys x notebooks at $3 and y pens at $2, spending no more than $18. Write the budget inequality."
     },
     {
       "id": "A3E-P02",
@@ -288,7 +285,8 @@
           "equation": "≥",
           "explanation": "At least 8 includes 8 and values above it."
         }
-      ]
+      ],
+      "reference_problem": "At least 8 items are selected from x apples and y oranges. Write the total inequality."
     },
     {
       "id": "A3E-P03",
@@ -306,7 +304,8 @@
           "equation": "Exactly 12 rows",
           "explanation": "The feasible totals are no more than 12."
         }
-      ]
+      ],
+      "reference_problem": "A garden has x rows of carrots and y rows of beans, with at most 12 rows total. Write the constraint."
     },
     {
       "id": "A3E-P04",
@@ -324,7 +323,8 @@
           "equation": "The requirement is more than 20.",
           "explanation": "More than excludes exactly 20."
         }
-      ]
+      ],
+      "reference_problem": "A club needs more than 20 volunteer hours from x adults at 3 hours each and y students at 2 hours each. Model it."
     },
     {
       "id": "A3E-P05",
@@ -342,7 +342,8 @@
           "equation": "total labor minutes",
           "explanation": "Each product's time is multiplied by its quantity."
         }
-      ]
+      ],
+      "reference_problem": "A shop makes x small and y large boxes. It has at most 40 labor minutes; small takes 4 and large takes 6. Write the labor inequality."
     },
     {
       "id": "A3E-M01",
@@ -360,7 +361,8 @@
           "equation": "x+y≤100",
           "explanation": "Ticket count is capped; revenue has a minimum."
         }
-      ]
+      ],
+      "reference_problem": "A fundraiser sells x child and y adult tickets. No more than 100 tickets and revenue at least $900; prices are $8 and $12. Write both constraints."
     },
     {
       "id": "A3E-M02",
@@ -378,7 +380,8 @@
           "equation": "multiply each serving count by grams per serving",
           "explanation": "The inequality ensures the total reaches the minimum."
         }
-      ]
+      ],
+      "reference_problem": "A meal must have at least 30 grams protein; x servings give 8 g each, y servings give 5 g each. Model it."
     },
     {
       "id": "A3E-M03",
@@ -396,7 +399,8 @@
           "equation": "total capacity and teen minimum",
           "explanation": "Translate each independent condition separately."
         }
-      ]
+      ],
+      "reference_problem": "A workshop has x adults and y teens. Capacity is 24 and at least 6 are teens. Write the two inequalities."
     },
     {
       "id": "A3E-M04",
@@ -414,7 +418,8 @@
           "equation": "8x+15y≤300",
           "explanation": "The weighted sum cannot exceed capacity."
         }
-      ]
+      ],
+      "reference_problem": "A delivery van carries x small and y large packages. Weight capacity is 300 lb; weights are 8 lb and 15 lb. No more than 25 packages. Model both."
     },
     {
       "id": "A3E-M05",
@@ -432,7 +437,8 @@
           "equation": "use ≥",
           "explanation": "The total output must meet or exceed 50."
         }
-      ]
+      ],
+      "reference_problem": "A plan must produce at least 50 units using x of product A and y of B, where A earns 4 units and B earns 7. Write the output constraint."
     }
   ]
 }

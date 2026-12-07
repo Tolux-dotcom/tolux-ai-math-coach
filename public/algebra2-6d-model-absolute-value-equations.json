@@ -282,7 +282,8 @@
           "equation": "the reference value",
           "explanation": "Absolute value measures distance from 7."
         }
-      ]
+      ],
+      "reference_problem": "A number x is exactly 4 units from 7. Write an equation."
     },
     {
       "id": "A6D-P02",
@@ -300,7 +301,8 @@
           "equation": "n−(−2)=n+2",
           "explanation": "Distance is measured from −2."
         }
-      ]
+      ],
+      "reference_problem": "A number n is 5 units from −2. Model the condition."
     },
     {
       "id": "A6D-P03",
@@ -318,7 +320,9 @@
           "equation": "6 and 14",
           "explanation": "The equation represents both sides of the reference value."
         }
-      ]
+      ],
+      "reference_problem": "A value t is exactly 4 units from 10. Write an equation.",
+      "accepted_answers": ["14 and 6", "6,14", "14,6"]
     },
     {
       "id": "A6D-P04",
@@ -336,7 +340,8 @@
           "equation": "miles",
           "explanation": "Subtract positions and take the absolute value."
         }
-      ]
+      ],
+      "reference_problem": "A location x is exactly 3 miles from mile marker 2. Model it."
     },
     {
       "id": "A6D-P05",
@@ -354,7 +359,8 @@
           "equation": "the reference temperature",
           "explanation": "The magnitude of the difference is 7 degrees."
         }
-      ]
+      ],
+      "reference_problem": "A temperature T differs from 68°F by exactly 7°F. Write an equation."
     },
     {
       "id": "A6D-M01",
@@ -372,7 +378,8 @@
           "equation": "2 seconds",
           "explanation": "The equation represents a time 2 seconds above or below 14."
         }
-      ]
+      ],
+      "reference_problem": "A runner's time t is exactly 2 seconds from 14 seconds. Model it."
     },
     {
       "id": "A6D-M02",
@@ -390,7 +397,8 @@
           "equation": "0 feet",
           "explanation": "Distance from zero is the absolute value."
         }
-      ]
+      ],
+      "reference_problem": "A diver is exactly 12 feet from sea level. Write an equation for elevation h."
     },
     {
       "id": "A6D-M03",
@@ -408,7 +416,8 @@
           "equation": "−5",
           "explanation": "The quantity may lie on either side of −5."
         }
-      ]
+      ],
+      "reference_problem": "A quantity q is 1 unit from −5. Model the relationship."
     },
     {
       "id": "A6D-M04",
@@ -426,25 +435,19 @@
           "equation": "one can be below 20 and one above it",
           "explanation": "Absolute value records magnitude, not direction."
         }
-      ]
+      ],
+      "reference_problem": "A student's score is exactly 3 points from 20. Write an equation for score s."
     },
     {
       "id": "A6D-M05",
       "type": "mastery_check",
       "difficulty": "Challenging",
-      "prompt": "What does the right side measure?",
-      "answer_key": "the distance from 3",
+      "prompt": "In the equation |n−3|=2, how far is n from 3? Enter a number.",
+      "answer_key": "2",
       "diagnostic_tag": "a6d_m",
-      "hint_steps": [
-        "The equation models all numbers two units from 3.",
-        "Check the original equation, denominator restrictions, or graph attributes."
-      ],
-      "solution_steps": [
-        {
-          "equation": "the distance from 3",
-          "explanation": "The equation models all numbers two units from 3."
-        }
-      ]
+      "hint_steps": ["The absolute value of n−3 is its distance from 3; the right side gives that distance."],
+      "solution_steps": [{"equation": "2", "explanation": "The absolute value of n−3 is its distance from 3; the right side gives that distance."}],
+      "accepted_answers": ["2 units"]
     }
   ]
 }

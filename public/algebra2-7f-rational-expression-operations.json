@@ -282,7 +282,8 @@
           "equation": "2x",
           "explanation": "Rewrite each fraction over 2x, then add numerators."
         }
-      ]
+      ],
+      "reference_problem": "Add 1/x+1/2 and state the restriction."
     },
     {
       "id": "A7F-P02",
@@ -300,7 +301,8 @@
           "equation": "(x−1)(x+1)",
           "explanation": "Add the numerators x+1 and x−1."
         }
-      ]
+      ],
+      "reference_problem": "Add 1/(x−1)+1/(x+1)."
     },
     {
       "id": "A7F-P03",
@@ -318,7 +320,8 @@
           "equation": "x/x²",
           "explanation": "Subtract the numerators."
         }
-      ]
+      ],
+      "reference_problem": "Subtract 1/x²−1/x."
     },
     {
       "id": "A7F-P04",
@@ -336,7 +339,8 @@
           "equation": "(x+3)(x−3)",
           "explanation": "The numerator becomes 2(x−3)−(x+3)."
         }
-      ]
+      ],
+      "reference_problem": "Subtract 2/(x+3)−1/(x−3)."
     },
     {
       "id": "A7F-P05",
@@ -354,7 +358,8 @@
           "equation": "x+1 and one factor of x",
           "explanation": "Factor x²−1 before canceling."
         }
-      ]
+      ],
+      "reference_problem": "Multiply x/(x+1) by (x²−1)/x²."
     },
     {
       "id": "A7F-M01",
@@ -372,7 +377,8 @@
           "equation": "the divisor is zero at x=2",
           "explanation": "Keep restrictions from the original expressions and divisor."
         }
-      ]
+      ],
+      "reference_problem": "Divide (x+2)/x by (x²−4)/x."
     },
     {
       "id": "A7F-M02",
@@ -390,7 +396,8 @@
           "equation": "x−3",
           "explanation": "Factor both quadratic polynomials first."
         }
-      ]
+      ],
+      "reference_problem": "Simplify (x²−9)/(x²−x−6)."
     },
     {
       "id": "A7F-M03",
@@ -408,7 +415,8 @@
           "equation": "x²",
           "explanation": "Rewrite 3/x as 3x/x²."
         }
-      ]
+      ],
+      "reference_problem": "Subtract 3/x−2/x²."
     },
     {
       "id": "A7F-M04",
@@ -426,7 +434,8 @@
           "equation": "2x and x+1",
           "explanation": "Preserve restrictions from all original denominators."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (2x)/(x²−1) by (x+1)/(4x)."
     },
     {
       "id": "A7F-M05",
@@ -444,7 +453,8 @@
           "equation": "(2x+1)/[x(x+1)]",
           "explanation": "Multiply by the reciprocal of 1/x and simplify."
         }
-      ]
+      ],
+      "reference_problem": "Divide (1/x+1/(x+1)) by 1/x."
     }
   ]
 }

@@ -282,7 +282,8 @@
           "equation": "3",
           "explanation": "The logarithm asks which power of 2 equals 8."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 2³=8 in logarithmic form."
     },
     {
       "id": "A5C-P02",
@@ -300,7 +301,8 @@
           "equation": "3",
           "explanation": "The logarithm's base becomes the exponential base."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite log₃(81)=4 in exponential form."
     },
     {
       "id": "A5C-P03",
@@ -318,7 +320,8 @@
           "equation": "100",
           "explanation": "The exponential result becomes the log argument."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 10²=100 in logarithmic form."
     },
     {
       "id": "A5C-P04",
@@ -336,7 +339,8 @@
           "equation": "a negative power gives a reciprocal",
           "explanation": "The statement says 2 raised to −3 equals one eighth."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite log₂(1/8)=−3 in exponential form."
     },
     {
       "id": "A5C-P05",
@@ -354,7 +358,8 @@
           "equation": "natural logarithm ln",
           "explanation": "The inverse relation gives ln(7)=x."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite eˣ=7 in logarithmic form."
     },
     {
       "id": "A5C-M01",
@@ -372,7 +377,8 @@
           "equation": "5·5=25",
           "explanation": "The exponential form states the same power relationship."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite log₅(25)=2 in exponential form."
     },
     {
       "id": "A5C-M02",
@@ -390,7 +396,8 @@
           "equation": "0",
           "explanation": "The logarithmic form records that exponent."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 4⁰=1 in logarithmic form."
     },
     {
       "id": "A5C-M03",
@@ -408,7 +415,8 @@
           "equation": "10⁻²=1/100",
           "explanation": "A negative exponent represents a reciprocal power."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite log₁₀(0.01)=−2 in exponential form."
     },
     {
       "id": "A5C-M04",
@@ -426,7 +434,8 @@
           "equation": "it is positive",
           "explanation": "Logarithm arguments must be positive."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 7ˣ=20 in logarithmic form."
     },
     {
       "id": "A5C-M05",
@@ -444,7 +453,8 @@
           "equation": "2³=8",
           "explanation": "The reciprocal base raised to −3 equals 8."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite log₁/₂(8)=−3 in exponential form."
     }
   ]
 }

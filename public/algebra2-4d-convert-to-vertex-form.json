@@ -258,7 +258,7 @@
       "id": "A4D-P01",
       "type": "independent_practice",
       "difficulty": "Foundational",
-      "prompt": "What is the vertex?",
+      "prompt": "What is the vertex of y=x²+6x+5?",
       "answer_key": "(−3,−4)",
       "diagnostic_tag": "a4d_reasoning",
       "hint_steps": [
@@ -270,13 +270,14 @@
           "equation": "(−3,−4)",
           "explanation": "Complete the square: x²+6x+9−9+5."
         }
-      ]
+      ],
+      "accepted_answers": ["vertex = (−3,−4)"]
     },
     {
       "id": "A4D-P02",
       "type": "independent_practice",
       "difficulty": "Foundational",
-      "prompt": "What is the vertex?",
+      "prompt": "What is the vertex of y=2x²+8x+1?",
       "answer_key": "(−2,−7)",
       "diagnostic_tag": "a4d_reasoning",
       "hint_steps": [
@@ -288,7 +289,8 @@
           "equation": "(−2,−7)",
           "explanation": "Factor 2: 2(x²+4x)+1; add and subtract 4 inside."
         }
-      ]
+      ],
+      "accepted_answers": ["vertex = (−2,−7)"]
     },
     {
       "id": "A4D-P03",
@@ -306,7 +308,8 @@
           "equation": "5",
           "explanation": "The negative leading coefficient opens down; the vertex is (2,5)."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite −x²+4x+1 in vertex form."
     },
     {
       "id": "A4D-P04",
@@ -324,7 +327,8 @@
           "equation": "x=2",
           "explanation": "Factor 3 and complete the square: 3[(x−2)²−4]+7."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 3x²−12x+7 in vertex form."
     },
     {
       "id": "A4D-P05",
@@ -342,7 +346,9 @@
           "equation": "(5,−4)",
           "explanation": "Add and subtract 25 to complete the square."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite x²−10x+21 in vertex form.",
+      "accepted_answers": ["vertex = (5,−4)"]
     },
     {
       "id": "A4D-M01",
@@ -360,7 +366,8 @@
           "equation": "5",
           "explanation": "The parabola opens upward and has vertex (1,5)."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 2x²−4x+7 in vertex form."
     },
     {
       "id": "A4D-M02",
@@ -378,7 +385,9 @@
           "equation": "(−2,5)",
           "explanation": "Factor −2 from the quadratic and linear terms, complete the square, then combine constants."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite −2x²−8x−3 in vertex form.",
+      "accepted_answers": ["vertex = (−2,5)"]
     },
     {
       "id": "A4D-M03",
@@ -396,7 +405,9 @@
           "equation": "upward",
           "explanation": "The leading coefficient 4 is positive."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite 4x²+8x+1 in vertex form.",
+      "accepted_answers": ["up"]
     },
     {
       "id": "A4D-M04",
@@ -414,7 +425,8 @@
           "equation": "−9",
           "explanation": "The vertex is (−1,−9), and the parabola opens upward."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite x²+2x−8 in vertex form."
     },
     {
       "id": "A4D-M05",
@@ -432,7 +444,8 @@
           "equation": "1",
           "explanation": "The vertex is (1,1) and the negative coefficient means it opens down."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite −3x²+6x−2 in vertex form."
     }
   ]
 }

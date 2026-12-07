@@ -282,7 +282,8 @@
           "equation": "y=19",
           "explanation": "The model matches the three entries and gives 2(9)+1=19."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=2x²+1."
     },
     {
       "id": "A4E-P02",
@@ -300,7 +301,8 @@
           "equation": "y=3",
           "explanation": "Substitution gives 4−1=3."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=x²−1."
     },
     {
       "id": "A4E-P03",
@@ -318,7 +320,8 @@
           "equation": "y=7",
           "explanation": "The table supports vertical scale 2 and shift 1; 2√9+1=7."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=2√x+1."
     },
     {
       "id": "A4E-P04",
@@ -336,7 +339,8 @@
           "equation": "y=2",
           "explanation": "The endpoint is (1,4); at x=5, −2+4=2."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=−√(x−1)+4."
     },
     {
       "id": "A4E-P05",
@@ -354,7 +358,8 @@
           "equation": "y=12",
           "explanation": "Substitute 3: 9+3=12."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=x²+x."
     },
     {
       "id": "A4E-M01",
@@ -372,7 +377,8 @@
           "equation": "y=8",
           "explanation": "Twice the square root of 16 is 8."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=2√x."
     },
     {
       "id": "A4E-M02",
@@ -390,7 +396,8 @@
           "equation": "y=0",
           "explanation": "Substitution gives 2−5+3=0."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=2x²−5x+3."
     },
     {
       "id": "A4E-M03",
@@ -408,7 +415,8 @@
           "equation": "y=−1",
           "explanation": "The model gives −3+2=−1."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=−√x+2."
     },
     {
       "id": "A4E-M04",
@@ -426,7 +434,8 @@
           "equation": "y=(x−1)²",
           "explanation": "Completing the square shows the vertex at (1,0)."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=x²−2x+1."
     },
     {
       "id": "A4E-M05",
@@ -444,7 +453,8 @@
           "equation": "endpoint (4,5); domain x≥4",
           "explanation": "The radicand x−4 must be nonnegative."
         }
-      ]
+      ],
+      "reference_problem": "Fitted model: y=2√(x−4)+5."
     }
   ]
 }

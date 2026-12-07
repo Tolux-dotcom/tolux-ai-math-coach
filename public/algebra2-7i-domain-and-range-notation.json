@@ -282,7 +282,8 @@
           "equation": "−∞<x<∞",
           "explanation": "A nonconstant linear function accepts and produces every real value."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=2x+1, write the domain and range in interval notation."
     },
     {
       "id": "A7I-P02",
@@ -300,7 +301,8 @@
           "equation": "x≥4",
           "explanation": "The radicand must be nonnegative."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=√(x−4), write domain and range in interval notation."
     },
     {
       "id": "A7I-P03",
@@ -318,7 +320,8 @@
           "equation": "0",
           "explanation": "A square is never negative."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=x², write the range in inequality and set notation."
     },
     {
       "id": "A7I-P04",
@@ -336,7 +339,8 @@
           "equation": "(−∞,2)∪(2,∞)",
           "explanation": "The denominator excludes x=2, and a reciprocal cannot equal zero."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=1/(x−2), write domain and range as sets."
     },
     {
       "id": "A7I-P05",
@@ -354,7 +358,8 @@
           "equation": "y≤3",
           "explanation": "The downward parabola has maximum 3."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=−x²+3, write the range in interval notation."
     },
     {
       "id": "A7I-M01",
@@ -372,7 +377,8 @@
           "equation": "−2",
           "explanation": "The vertex is (−1,−2) and the graph opens upward."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=|x+1|−2, write the range in interval and inequality notation."
     },
     {
       "id": "A7I-M02",
@@ -390,7 +396,8 @@
           "equation": "every power of 2 is positive",
           "explanation": "The exponential has all real inputs but positive outputs."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=2ˣ, write the domain in set notation and range in inequality notation."
     },
     {
       "id": "A7I-M03",
@@ -408,7 +415,8 @@
           "equation": "x>0",
           "explanation": "A logarithm requires a positive argument."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=log₂x, write domain and range in interval notation."
     },
     {
       "id": "A7I-M04",
@@ -426,7 +434,8 @@
           "equation": "no",
           "explanation": "Its inputs and outputs span all real numbers."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=x³, write domain and range in set notation."
     },
     {
       "id": "A7I-M05",
@@ -444,7 +453,8 @@
           "equation": "[0,∞)",
           "explanation": "The square root is defined for x≥0 and has minimum output 1."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=√x+1, write the range as interval and set notation."
     }
   ]
 }

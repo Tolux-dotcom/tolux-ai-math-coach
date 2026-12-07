@@ -270,7 +270,8 @@
           "equation": "x²−x−2=0=(x−2)(x+1)",
           "explanation": "The x-values are 2 and −1; substitution gives the two stated points."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=x+2 and y=x²."
     },
     {
       "id": "A3C-P02",
@@ -288,7 +289,8 @@
           "equation": "x²=2x",
           "explanation": "x(x−2)=0, so x=0 or 2; use y=2x."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=2x and y=x²."
     },
     {
       "id": "A3C-P03",
@@ -306,7 +308,8 @@
           "equation": "y=−2 when x=0; y=−1 when x=1",
           "explanation": "Equating gives x²=x, so x=0 or 1."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=x−2 and y=x²−2."
     },
     {
       "id": "A3C-P04",
@@ -324,7 +327,8 @@
           "equation": "x²+x−6=0",
           "explanation": "Factor as (x+3)(x−2)=0, then substitute each root into y=−x+4."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=−x+4 and y=x²−2."
     },
     {
       "id": "A3C-P05",
@@ -342,7 +346,8 @@
           "equation": "two",
           "explanation": "Equating gives x²−3x=0, so x=0 or x=3."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=x and y=x²−2x."
     },
     {
       "id": "A3C-M01",
@@ -360,7 +365,8 @@
           "equation": "one, at (0,0)",
           "explanation": "The line is tangent to the parabola at its vertex."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=0 and y=x²."
     },
     {
       "id": "A3C-M02",
@@ -378,7 +384,8 @@
           "equation": "x²−x−6=0",
           "explanation": "Factoring gives x=−2 or 3; substitute into the line."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=−2x+6 and y=x²−3x."
     },
     {
       "id": "A3C-M03",
@@ -396,7 +403,8 @@
           "equation": "(0,−1) and (5,4)",
           "explanation": "Setting the expressions equal gives x²−5x=0, so x=0 or 5."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=x−1 and y=x²−4x−1."
     },
     {
       "id": "A3C-M04",
@@ -414,7 +422,8 @@
           "equation": "For x=0, y=1; for x=4, y=9",
           "explanation": "The points lie on both equations."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=2x+1 and y=x²−2x+1."
     },
     {
       "id": "A3C-M05",
@@ -432,7 +441,8 @@
           "equation": "x²+1 is always positive, so it cannot equal 0",
           "explanation": "The graphs never share a point."
         }
-      ]
+      ],
+      "reference_problem": "Solve y=0 and y=x²+1."
     }
   ]
 }

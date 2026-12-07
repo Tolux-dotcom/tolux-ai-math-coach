@@ -282,7 +282,8 @@
           "equation": "2",
           "explanation": "The y-intercept doubles from 1 to 2."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=2ˣ, describe g(x)=2·2ˣ."
     },
     {
       "id": "A5A-P02",
@@ -300,7 +301,8 @@
           "equation": "y<0",
           "explanation": "The exponential outputs become negative."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=10ˣ, describe g(x)=−10ˣ."
     },
     {
       "id": "A5A-P03",
@@ -318,7 +320,8 @@
           "equation": "y=3",
           "explanation": "The parent asymptote y=0 moves up 3."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=eˣ, describe g(x)=eˣ+3."
     },
     {
       "id": "A5A-P04",
@@ -336,7 +339,8 @@
           "equation": "y=0",
           "explanation": "Replacing x with x+4 shifts the graph left and leaves its asymptote unchanged."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=2ˣ, describe g(x)=2^(x+4)."
     },
     {
       "id": "A5A-P05",
@@ -354,7 +358,8 @@
           "equation": "x=0",
           "explanation": "A vertical shift leaves the logarithm's vertical asymptote unchanged."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=log₂x, describe g(x)=log₂x−2."
     },
     {
       "id": "A5A-M01",
@@ -372,13 +377,14 @@
           "equation": "x>0",
           "explanation": "A vertical reflection does not change valid inputs."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=log₁₀x, describe g(x)=−log₁₀x."
     },
     {
       "id": "A5A-M02",
       "type": "mastery_check",
       "difficulty": "Grade-level",
-      "prompt": "Where is the vertical asymptote?",
+      "prompt": "Where is the vertical asymptote of g(x)=ln(x−3)?",
       "answer_key": "x=3",
       "diagnostic_tag": "a5a_m",
       "hint_steps": [
@@ -408,7 +414,8 @@
           "equation": "x=1/2",
           "explanation": "Set 2x=1; the parent point (1,2) moves to (1/2,2)."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=2ˣ, describe g(x)=2^(2x)."
     },
     {
       "id": "A5A-M04",
@@ -426,7 +433,8 @@
           "equation": "x=0",
           "explanation": "The positive input scale changes but the asymptote remains x=0."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=log₂x, describe g(x)=log₂(2x)."
     },
     {
       "id": "A5A-M05",
@@ -444,7 +452,8 @@
           "equation": "y>−1",
           "explanation": "The original positive range shifts down by 1."
         }
-      ]
+      ],
+      "reference_problem": "For f(x)=10ˣ, describe g(x)=10ˣ−1."
     }
   ]
 }

@@ -282,7 +282,8 @@
           "equation": "1, 2, and 3",
           "explanation": "Each zero r gives a factor x−r."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x³−6x²+11x−6 into linear factors."
     },
     {
       "id": "A7D-P02",
@@ -300,7 +301,8 @@
           "equation": "−1",
           "explanation": "Test the rational roots and divide out each factor."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x³−4x²+x+6."
     },
     {
       "id": "A7D-P03",
@@ -318,7 +320,8 @@
           "equation": "x²(x−1)−4(x−1)",
           "explanation": "Continue by factoring x²−4."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x³−x²−4x+4."
     },
     {
       "id": "A7D-P04",
@@ -336,7 +339,8 @@
           "equation": "u=x²",
           "explanation": "Factor u²−5u+4, then difference of squares."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x⁴−5x²+4 into linear factors."
     },
     {
       "id": "A7D-P05",
@@ -354,7 +358,8 @@
           "equation": "their product is −6",
           "explanation": "Test rational roots and continue dividing."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x⁴−5x³+5x²+5x−6."
     },
     {
       "id": "A7D-M01",
@@ -372,7 +377,8 @@
           "equation": "x²(x+2)−1(x+2)",
           "explanation": "Factor by grouping, then use difference of squares."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x³+2x²−x−2."
     },
     {
       "id": "A7D-M02",
@@ -390,7 +396,8 @@
           "equation": "x, x−1, and x+1",
           "explanation": "Factor out x², then factor x²−1."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x⁴−x²."
     },
     {
       "id": "A7D-M03",
@@ -408,7 +415,8 @@
           "equation": "2x(x²−4)",
           "explanation": "Then factor the difference of squares."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=2x³−8x."
     },
     {
       "id": "A7D-M04",
@@ -426,7 +434,8 @@
           "equation": "u²−10u+9",
           "explanation": "Factor as (u−1)(u−9), then factor each difference of squares."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x⁴−10x²+9."
     },
     {
       "id": "A7D-M05",
@@ -444,7 +453,8 @@
           "equation": "x²(x+3)−4(x+3)",
           "explanation": "Factor x+3, then factor x²−4."
         }
-      ]
+      ],
+      "reference_problem": "Factor f(x)=x³+3x²−4x−12."
     }
   ]
 }

@@ -282,7 +282,8 @@
           "equation": "7 and −3",
           "explanation": "Combine real parts and then combine coefficients of i."
         }
-      ]
+      ],
+      "reference_problem": "Add (3+2i)+(4−5i)."
     },
     {
       "id": "A7A-P02",
@@ -300,7 +301,8 @@
           "equation": "2i−(−3i)=5i",
           "explanation": "Distribute the subtraction sign to both terms."
         }
-      ]
+      ],
+      "reference_problem": "Subtract (5+2i)−(1−3i)."
     },
     {
       "id": "A7A-P03",
@@ -318,7 +320,8 @@
           "equation": "2",
           "explanation": "Use i²=−1 after distributing."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (2+i)(3−2i)."
     },
     {
       "id": "A7A-P04",
@@ -336,7 +339,8 @@
           "equation": "−9",
           "explanation": "Expand 1−6i+9i² and replace i² with −1."
         }
-      ]
+      ],
+      "reference_problem": "Square 1−3i."
     },
     {
       "id": "A7A-P05",
@@ -354,7 +358,8 @@
           "equation": "1",
           "explanation": "Add −2+3 and 4i+i."
         }
-      ]
+      ],
+      "reference_problem": "Add (−2+4i)+(3+i)."
     },
     {
       "id": "A7A-M01",
@@ -372,7 +377,8 @@
           "equation": "−2i+2i=0",
           "explanation": "This is a product of conjugates: 4−i²=5."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (2−i)(2+i)."
     },
     {
       "id": "A7A-M02",
@@ -390,7 +396,8 @@
           "equation": "(i²)²",
           "explanation": "Since i²=−1, its square is 1."
         }
-      ]
+      ],
+      "reference_problem": "Evaluate i⁴."
     },
     {
       "id": "A7A-M03",
@@ -408,7 +415,8 @@
           "equation": "−2",
           "explanation": "Distribute, then substitute i²=−1."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (3+i)(−1+2i)."
     },
     {
       "id": "A7A-M04",
@@ -426,7 +434,8 @@
           "equation": "−4i−i=−5i",
           "explanation": "Change both signs in the second complex number."
         }
-      ]
+      ],
+      "reference_problem": "Subtract (6−4i)−(−2+i)."
     },
     {
       "id": "A7A-M05",
@@ -444,7 +453,8 @@
           "equation": "−4",
           "explanation": "Expand 1+4i+4i²."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (1+2i)²."
     }
   ]
 }
