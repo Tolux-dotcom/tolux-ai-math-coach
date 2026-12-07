@@ -31,7 +31,16 @@ export function practice(seed=0) {
 }
 export function grade(question,response) {
  if(typeof response!=='number' && (typeof response!=='string'||!response.trim())) return false;
- const n=Number(response);
+ const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+ let n=response;
+ if(typeof response==='string'){
+  const parts=response.trim().split('/').map(s=>s.trim());
+  if(parts.length>2||!parts.every(s=>decimal.test(s))) return false;
+  const numerator=Number(parts[0]);
+  const denominator=parts.length===2?Number(parts[1]):1;
+  if(!Number.isFinite(numerator)||!Number.isFinite(denominator)||denominator===0) return false;
+  n=numerator/denominator;
+ }
  return Number.isFinite(n)&&Number.isFinite(question.answer)&&Math.abs(n-question.answer)<=1e-9*Math.max(1,Math.abs(question.answer));
 }
 export function graphSamples(family,min=-5,max=5,steps=100) {
