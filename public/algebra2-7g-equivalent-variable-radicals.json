@@ -282,7 +282,8 @@
           "equation": "the principal square root is nonnegative",
           "explanation": "Both positive and negative x produce a nonnegative result."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite √(x²) for real x."
     },
     {
       "id": "A7G-P02",
@@ -300,7 +301,8 @@
           "equation": "no",
           "explanation": "Cube root is defined for every real number and preserves sign."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite ∛(x³)."
     },
     {
       "id": "A7G-P03",
@@ -318,7 +320,8 @@
           "equation": "nonnegative",
           "explanation": "It cannot equal a negative x."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite ⁴√(x⁴) for real x."
     },
     {
       "id": "A7G-P04",
@@ -336,7 +339,8 @@
           "equation": "(x³)²",
           "explanation": "The principal root gives the absolute value of x³."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite √(x⁶)."
     },
     {
       "id": "A7G-P05",
@@ -354,7 +358,8 @@
           "equation": "x is nonnegative",
           "explanation": "For x≥0, |x|=x."
         }
-      ]
+      ],
+      "reference_problem": "If x≥0, simplify √(x²)."
     },
     {
       "id": "A7G-M01",
@@ -372,7 +377,8 @@
           "equation": "x is negative",
           "explanation": "The principal square root equals |x|."
         }
-      ]
+      ],
+      "reference_problem": "If x<0, simplify √(x²)."
     },
     {
       "id": "A7G-M02",
@@ -390,7 +396,8 @@
           "equation": "∛8=2 and ∛(x³)=x",
           "explanation": "Odd roots preserve the sign of x."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite ∛(8x³)."
     },
     {
       "id": "A7G-M03",
@@ -408,7 +415,8 @@
           "equation": "the fourth root is an even root",
           "explanation": "√[4](x⁴)=|x| for any real x."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite ⁴√(16x⁴)."
     },
     {
       "id": "A7G-M04",
@@ -426,7 +434,8 @@
           "equation": "cube root",
           "explanation": "The numerator 2 indicates the square."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite ∛(x²) using a rational exponent."
     },
     {
       "id": "A7G-M05",
@@ -444,7 +453,8 @@
           "equation": "cube roots preserve negative signs",
           "explanation": "∛27=3 and ∛(x³)=x."
         }
-      ]
+      ],
+      "reference_problem": "Rewrite √[3]{27x³} and verify it for negative x."
     }
   ]
 }

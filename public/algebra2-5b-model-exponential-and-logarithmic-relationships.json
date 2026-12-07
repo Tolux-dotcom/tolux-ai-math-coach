@@ -282,7 +282,8 @@
           "equation": "Aₙ=200(1.05)ⁿ",
           "explanation": "Each month multiplies the previous balance by 1.05."
         }
-      ]
+      ],
+      "reference_problem": "A savings balance starts at $200 and grows 5% each month. Write a recursive model."
     },
     {
       "id": "A5B-P02",
@@ -300,7 +301,8 @@
           "equation": "800",
           "explanation": "Repeated doubling gives 50·2⁴=800."
         }
-      ]
+      ],
+      "reference_problem": "A culture starts with 50 cells and doubles each hour. Write the recursive model."
     },
     {
       "id": "A5B-P03",
@@ -318,7 +320,8 @@
           "equation": "0.8",
           "explanation": "Retaining 80% each year means multiply by 0.8."
         }
-      ]
+      ],
+      "reference_problem": "A car worth $24,000 loses 20% of its value each year. Write an explicit model."
     },
     {
       "id": "A5B-P04",
@@ -336,7 +339,8 @@
           "equation": "1200",
           "explanation": "At t=0 the exponent factor is 1."
         }
-      ]
+      ],
+      "reference_problem": "A population starts at 1,200 and increases 3% per year. Write a model."
     },
     {
       "id": "A5B-P05",
@@ -354,7 +358,8 @@
           "equation": "4",
           "explanation": "Divide by the initial amount and use the logarithm to solve for the exponent."
         }
-      ]
+      ],
+      "reference_problem": "A bacteria population follows N(t)=50·2ᵗ. Formulate a logarithmic equation for the time to reach 800."
     },
     {
       "id": "A5B-M01",
@@ -372,7 +377,8 @@
           "equation": "Mₙ=80(0.5)ⁿ",
           "explanation": "Each day the amount is half the previous day's amount."
         }
-      ]
+      ],
+      "reference_problem": "A 80-gram sample halves each day. Write a recursive model."
     },
     {
       "id": "A5B-M02",
@@ -390,7 +396,8 @@
           "equation": "540.80",
           "explanation": "Compute 500(1.04)²."
         }
-      ]
+      ],
+      "reference_problem": "An account begins at $500 and earns 4% interest annually. Write a recursive rule."
     },
     {
       "id": "A5B-M03",
@@ -408,7 +415,8 @@
           "equation": "1.02",
           "explanation": "A 2% increase means multiply by 1.02 each year."
         }
-      ]
+      ],
+      "reference_problem": "A town of 10,000 grows 2% yearly. Write the model and predict after 3 years."
     },
     {
       "id": "A5B-M04",
@@ -426,7 +434,8 @@
           "equation": "3",
           "explanation": "160 to 20 is three halvings."
         }
-      ]
+      ],
+      "reference_problem": "A radioactive sample follows M(t)=160(1/2)ᵗ. Write a logarithmic equation for when 20 grams remain."
     },
     {
       "id": "A5B-M05",
@@ -444,7 +453,8 @@
           "equation": "30",
           "explanation": "log₁₀(1000)=3, so the level is 30."
         }
-      ]
+      ],
+      "reference_problem": "A sound level is modeled by L=10log₁₀(I/I₀). Write the equation for a sound intensity 1000 times the reference intensity."
     }
   ]
 }

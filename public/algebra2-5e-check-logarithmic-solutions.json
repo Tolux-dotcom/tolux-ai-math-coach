@@ -282,7 +282,8 @@
           "equation": "x−1=2>0; log₂2=1",
           "explanation": "The candidate is in the domain and satisfies the equation."
         }
-      ]
+      ],
+      "reference_problem": "Is x=3 a solution of log₂(x−1)=1?"
     },
     {
       "id": "A5E-P02",
@@ -300,7 +301,8 @@
           "equation": "it is undefined",
           "explanation": "The argument must be positive."
         }
-      ]
+      ],
+      "reference_problem": "Is x=0 a solution of log₃(x)=2?"
     },
     {
       "id": "A5E-P03",
@@ -318,7 +320,8 @@
           "equation": "1<x<5",
           "explanation": "Equality of same-base logs gives x−1=5−x; x=3 is in the domain."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₂(x−1)=log₂(5−x) and check the domain."
     },
     {
       "id": "A5E-P04",
@@ -336,7 +339,8 @@
           "equation": "11−2=9; log₃9=2",
           "explanation": "The argument is positive and the equation holds."
         }
-      ]
+      ],
+      "reference_problem": "A student solves log₃(x−2)=2 and gets x=11. Is the answer reasonable?"
     },
     {
       "id": "A5E-P05",
@@ -354,7 +358,8 @@
           "equation": "−2+1=−1≤0",
           "explanation": "The value is outside the logarithm's domain."
         }
-      ]
+      ],
+      "reference_problem": "Is x=−2 valid for ln(x+1)=0?"
     },
     {
       "id": "A5E-M01",
@@ -372,7 +377,8 @@
           "equation": "x=10 or x=−1",
           "explanation": "The domain requires x>9, so only 10 is valid."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₁₀(x)+log₁₀(x−9)=1 and state the valid solution."
     },
     {
       "id": "A5E-M02",
@@ -390,7 +396,8 @@
           "equation": "no",
           "explanation": "The argument must be positive, so no real time is represented."
         }
-      ]
+      ],
+      "reference_problem": "A model gives t=log₂(−4). Is this a real-valued time?"
     },
     {
       "id": "A5E-M03",
@@ -408,7 +415,8 @@
           "equation": "2+1=3",
           "explanation": "Both arguments are positive and the equality holds."
         }
-      ]
+      ],
+      "reference_problem": "Does x=4 satisfy log₂(x)+log₂(x−2)=3?"
     },
     {
       "id": "A5E-M04",
@@ -426,7 +434,8 @@
           "equation": "5⁻¹=1/5",
           "explanation": "The argument is positive and log₅(1/5)=−1."
         }
-      ]
+      ],
+      "reference_problem": "A solution to log₅(x)=−1 is x=1/5. Is it valid?"
     },
     {
       "id": "A5E-M05",
@@ -444,7 +453,8 @@
           "equation": "a nonpositive argument or a false original equality",
           "explanation": "Domain restrictions are part of the equation."
         }
-      ]
+      ],
+      "reference_problem": "Why must you test logarithmic candidates in the original equation?"
     }
   ]
 }

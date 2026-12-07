@@ -110,7 +110,8 @@
           "equation": "no; x=1 is excluded",
           "explanation": "The original expression is undefined, even though cancellation suggests a candidate."
         }
-      ]
+      ],
+      "accepted_answers": ["no"]
     },
     {
       "id": "A6J-D02",
@@ -282,7 +283,8 @@
           "equation": "x−1=0",
           "explanation": "The original expression is undefined, even though cancellation suggests a candidate."
         }
-      ]
+      ],
+      "reference_problem": "Does x=1 solve (x²−1)/(x−1)=2?"
     },
     {
       "id": "A6J-P02",
@@ -300,7 +302,8 @@
           "equation": "t≥0",
           "explanation": "A negative travel time is outside the context."
         }
-      ]
+      ],
+      "reference_problem": "A rate model gives travel time t=−2 hours. Is this reasonable?"
     },
     {
       "id": "A6J-P03",
@@ -318,7 +321,8 @@
           "equation": "zero",
           "explanation": "The expression is undefined at that candidate."
         }
-      ]
+      ],
+      "reference_problem": "Does x=2 solve 1/(x−2)=3?"
     },
     {
       "id": "A6J-P04",
@@ -336,7 +340,8 @@
           "equation": "a job duration cannot be negative",
           "explanation": "The algebraic candidate fails the contextual restriction."
         }
-      ]
+      ],
+      "reference_problem": "A work-rate equation yields x=−4 hours for an individual job. Is it reasonable?"
     },
     {
       "id": "A6J-P05",
@@ -354,7 +359,8 @@
           "equation": "3/2=3/2",
           "explanation": "The denominator is nonzero and the equality holds."
         }
-      ]
+      ],
+      "reference_problem": "Does x=2 satisfy (x+1)/x=3/2?"
     },
     {
       "id": "A6J-M01",
@@ -372,7 +378,8 @@
           "equation": "the original denominator is zero",
           "explanation": "Check domain restrictions before accepting algebraic roots."
         }
-      ]
+      ],
+      "reference_problem": "A rational equation has candidates x=0 and x=5, but x=0 was an original denominator restriction. Which is valid?"
     },
     {
       "id": "A6J-M02",
@@ -390,7 +397,8 @@
           "equation": "x≥0",
           "explanation": "The context requires a nonnegative amount."
         }
-      ]
+      ],
+      "reference_problem": "For a mixture model, x is liters of water added. Is x=−3 physically reasonable?"
     },
     {
       "id": "A6J-M03",
@@ -408,7 +416,8 @@
           "equation": "the denominator is zero",
           "explanation": "The proposed value is not in the domain."
         }
-      ]
+      ],
+      "reference_problem": "Does x=−1 solve 1/(x+1)=2?"
     },
     {
       "id": "A6J-M04",
@@ -426,7 +435,8 @@
           "equation": "it is undefined",
           "explanation": "Zero speed cannot be substituted into the rational model."
         }
-      ]
+      ],
+      "reference_problem": "A speed model gives r=0 mph in a denominator 60/r. Is the value allowed?"
     },
     {
       "id": "A6J-M05",
@@ -444,7 +454,8 @@
           "equation": "the value must satisfy the context's restrictions",
           "explanation": "Both algebraic validity and contextual reasonableness matter."
         }
-      ]
+      ],
+      "reference_problem": "What must be checked before reporting a rational-equation solution?"
     }
   ]
 }

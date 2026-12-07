@@ -156,7 +156,8 @@
       "hint_steps": [
         "Predictions within the observed input range are interpolations.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["Interpolation"]
     },
     {
       "id": "A8C-L02",
@@ -174,7 +175,8 @@
       "hint_steps": [
         "Extrapolation extends the model beyond collected inputs and carries greater uncertainty.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["Extrapolation"]
     },
     {
       "id": "A8C-L03",
@@ -210,7 +212,8 @@
       "hint_steps": [
         "Compare the model prediction directly with the stated threshold.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["No"]
     },
     {
       "id": "A8C-G02",
@@ -228,7 +231,8 @@
       "hint_steps": [
         "Context can make a numerical model output invalid.",
         "Substitute carefully, keep units, and check that the conclusion fits the context."
-      ]
+      ],
+      "accepted_answers": ["No"]
     },
     {
       "id": "A8C-G03",
@@ -336,7 +340,8 @@
           "equation": "Interpolation; 8 lies within the data range.",
           "explanation": "Predictions within the observed input range are interpolations."
         }
-      ]
+      ],
+      "accepted_answers": ["Interpolation"]
     },
     {
       "id": "A8C-P05",
@@ -354,7 +359,8 @@
           "equation": "Extrapolation; 2028 is beyond the observed years.",
           "explanation": "Extrapolation extends the model beyond collected inputs and carries greater uncertainty."
         }
-      ]
+      ],
+      "accepted_answers": ["Extrapolation"]
     },
     {
       "id": "A8C-M01",
@@ -390,7 +396,8 @@
           "equation": "No; it is 2 sign-ups short.",
           "explanation": "Compare the model prediction directly with the stated threshold."
         }
-      ]
+      ],
+      "accepted_answers": ["No"]
     },
     {
       "id": "A8C-M03",
@@ -408,7 +415,8 @@
           "equation": "No; sales cannot be negative, so the prediction or model must be reconsidered.",
           "explanation": "Context can make a numerical model output invalid."
         }
-      ]
+      ],
+      "accepted_answers": ["No"]
     },
     {
       "id": "A8C-M04",

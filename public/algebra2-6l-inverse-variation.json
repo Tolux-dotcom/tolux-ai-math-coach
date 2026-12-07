@@ -246,7 +246,8 @@
           "equation": "yes; xy=36 for every pair",
           "explanation": "Each product equals 36."
         }
-      ]
+      ],
+      "accepted_answers": ["yes"]
     },
     {
       "id": "A6L-G04",
@@ -282,7 +283,8 @@
           "equation": "36",
           "explanation": "For inverse variation, k=xy=12·3."
         }
-      ]
+      ],
+      "reference_problem": "y varies inversely with x, and y=12 when x=3. Find the model."
     },
     {
       "id": "A6L-P02",
@@ -300,7 +302,8 @@
           "equation": "xy=40",
           "explanation": "The constant of variation is 5·8=40."
         }
-      ]
+      ],
+      "reference_problem": "x and y vary inversely. If x=5 and y=8, write the equation."
     },
     {
       "id": "A6L-P03",
@@ -318,7 +321,8 @@
           "equation": "24",
           "explanation": "Use y=24/x; at x=8, y=3."
         }
-      ]
+      ],
+      "reference_problem": "y varies inversely with x. When x=4, y=6. Find y when x=8."
     },
     {
       "id": "A6L-P04",
@@ -336,7 +340,8 @@
           "equation": "3 hours",
           "explanation": "Time equals distance divided by speed."
         }
-      ]
+      ],
+      "reference_problem": "Travel time t varies inversely with speed v for a 180-mile trip. Write the model."
     },
     {
       "id": "A6L-P05",
@@ -354,7 +359,8 @@
           "equation": "24",
           "explanation": "The constant PV is 120."
         }
-      ]
+      ],
+      "reference_problem": "Pressure P varies inversely with volume V. If P=60 when V=2, write the model."
     },
     {
       "id": "A6L-M01",
@@ -372,7 +378,8 @@
           "equation": "3 hours",
           "explanation": "The product nt=24 worker-hours."
         }
-      ]
+      ],
+      "reference_problem": "A fixed job takes t hours with n workers, and time varies inversely with n. If 4 workers take 6 hours, find the model."
     },
     {
       "id": "A6L-M02",
@@ -390,7 +397,8 @@
           "equation": "xy=72",
           "explanation": "Solve 9=72/x."
         }
-      ]
+      ],
+      "reference_problem": "The equation y=72/x models inverse variation. Find x when y=9."
     },
     {
       "id": "A6L-M03",
@@ -408,7 +416,8 @@
           "equation": "y=20/x",
           "explanation": "Divide the constant product by x."
         }
-      ]
+      ],
+      "reference_problem": "x and y vary inversely with constant 20. Write the relationship in product form."
     },
     {
       "id": "A6L-M04",
@@ -426,7 +435,8 @@
           "equation": "36",
           "explanation": "Each product equals 36."
         }
-      ]
+      ],
+      "reference_problem": "The table has (x,y)=(2,18),(3,12),(6,6). Does it show inverse variation?"
     },
     {
       "id": "A6L-M05",
@@ -444,7 +454,8 @@
           "equation": "xy=48",
           "explanation": "Doubling x halves y."
         }
-      ]
+      ],
+      "reference_problem": "For y=48/x, what happens to y when x doubles from 4 to 8?"
     }
   ]
 }

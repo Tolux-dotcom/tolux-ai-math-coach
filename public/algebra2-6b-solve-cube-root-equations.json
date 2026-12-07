@@ -282,7 +282,8 @@
           "equation": "x−1=8",
           "explanation": "Add 1 to get x=9."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(x−1)=2."
     },
     {
       "id": "A6B-P02",
@@ -300,7 +301,8 @@
           "equation": "3",
           "explanation": "Cube 3 to get x=27."
         }
-      ]
+      ],
+      "reference_problem": "Solve 2∛x=6."
     },
     {
       "id": "A6B-P03",
@@ -318,7 +320,8 @@
           "equation": "2x+1=27",
           "explanation": "Subtract 1 and divide by 2."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(2x+1)=3."
     },
     {
       "id": "A6B-P04",
@@ -336,7 +339,8 @@
           "equation": "∛(x+5)=3",
           "explanation": "Cube to obtain x+5=27."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(x+5)+1=4."
     },
     {
       "id": "A6B-P05",
@@ -354,7 +358,8 @@
           "equation": "3(22)−2=64",
           "explanation": "The cube root of 64 is 4."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(3x−2)=4."
     },
     {
       "id": "A6B-M01",
@@ -372,13 +377,14 @@
           "equation": "−8",
           "explanation": "Set x−4=−8 and solve."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(x−4)=−2."
     },
     {
       "id": "A6B-M02",
       "type": "mastery_check",
       "difficulty": "Grade-level",
-      "prompt": "What value must ∛(x+1) equal?",
+      "prompt": "For ∛(x+1)+1=0, what value must ∛(x+1) equal?",
       "answer_key": "−1",
       "diagnostic_tag": "a6b_m",
       "hint_steps": [
@@ -390,7 +396,8 @@
           "equation": "−1",
           "explanation": "Subtract 3, divide by 2, then cube."
         }
-      ]
+      ],
+      "accepted_answers": ["∛(x+1)=-1"]
     },
     {
       "id": "A6B-M03",
@@ -408,7 +415,8 @@
           "equation": "5x+3=−8",
           "explanation": "Solve the resulting linear equation."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(5x+3)+2=0."
     },
     {
       "id": "A6B-M04",
@@ -426,7 +434,8 @@
           "equation": "cube root and cubing are inverse for all real numbers",
           "explanation": "The cube-root function is defined for every real input."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛x+1=0."
     },
     {
       "id": "A6B-M05",
@@ -444,7 +453,8 @@
           "equation": "4x−7=x+2",
           "explanation": "Equate radicands and solve."
         }
-      ]
+      ],
+      "reference_problem": "Solve ∛(4x−7)=∛(x+2)."
     }
   ]
 }

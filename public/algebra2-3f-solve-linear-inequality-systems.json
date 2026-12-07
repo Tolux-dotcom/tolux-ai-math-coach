@@ -270,7 +270,8 @@
           "equation": "1≥1 and 1≤3",
           "explanation": "The point lies in both half-planes."
         }
-      ]
+      ],
+      "reference_problem": "Is (1,1) a solution of y≥x and y≤3?"
     },
     {
       "id": "A3F-P02",
@@ -288,7 +289,8 @@
           "equation": "1>2 is false",
           "explanation": "Failing either inequality excludes the point."
         }
-      ]
+      ],
+      "reference_problem": "Is (2,1) a solution of y>x and y≤3?"
     },
     {
       "id": "A3F-P03",
@@ -306,7 +308,8 @@
           "equation": "yes",
           "explanation": "The boundary line is part of the solution."
         }
-      ]
+      ],
+      "reference_problem": "For y≤2x+1, is the boundary solid or dashed?"
     },
     {
       "id": "A3F-P04",
@@ -324,7 +327,8 @@
           "equation": "no",
           "explanation": "Strict inequalities exclude their boundary."
         }
-      ]
+      ],
+      "reference_problem": "For y>−x+3, is the boundary solid or dashed?"
     },
     {
       "id": "A3F-P05",
@@ -342,7 +346,8 @@
           "equation": "only the first quadrant is included",
           "explanation": "The three boundary intersections form the triangular region."
         }
-      ]
+      ],
+      "reference_problem": "Find the vertices of the feasible region for x≥0, y≥0, x+y≤4."
     },
     {
       "id": "A3F-M01",
@@ -360,7 +365,8 @@
           "equation": "2+2=4≤5 and 2≥1",
           "explanation": "It satisfies both constraints."
         }
-      ]
+      ],
+      "reference_problem": "Is (2,2) in the solution set x+y≤5 and y≥1?"
     },
     {
       "id": "A3F-M02",
@@ -378,7 +384,8 @@
           "equation": "3+3=6>5",
           "explanation": "A point must satisfy every inequality."
         }
-      ]
+      ],
+      "reference_problem": "Is (3,3) in the solution set x+y≤5 and y≥1?"
     },
     {
       "id": "A3F-M03",
@@ -396,7 +403,8 @@
           "equation": "on or above y=x; on or below y=4",
           "explanation": "The solution consists of points in both regions."
         }
-      ]
+      ],
+      "reference_problem": "Describe the overlap of y≥x and y≤4."
     },
     {
       "id": "A3F-M04",
@@ -414,7 +422,8 @@
           "equation": "2+5=7>6",
           "explanation": "The point is outside the capacity boundary."
         }
-      ]
+      ],
+      "reference_problem": "For x≥0, y≥0, x+y≤6, is (2,5) feasible?"
     },
     {
       "id": "A3F-M05",
@@ -432,7 +441,8 @@
           "equation": "0<1 and 0≥0",
           "explanation": "The point satisfies both inequalities."
         }
-      ]
+      ],
+      "reference_problem": "For y<2x+1 and y≥−x, is (0,0) feasible?"
     }
   ]
 }

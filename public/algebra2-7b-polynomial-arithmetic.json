@@ -282,7 +282,8 @@
           "equation": "3x²+x²; 2x−5x; −1+4",
           "explanation": "Combine coefficients for each matching power."
         }
-      ]
+      ],
+      "reference_problem": "Add (3x²+2x−1)+(x²−5x+4)."
     },
     {
       "id": "A7B-P02",
@@ -300,7 +301,8 @@
           "equation": "4x²−x+3−x²−2x+5",
           "explanation": "Then combine like terms."
         }
-      ]
+      ],
+      "reference_problem": "Subtract (4x²−x+3)−(x²+2x−5)."
     },
     {
       "id": "A7B-P03",
@@ -318,7 +320,8 @@
           "equation": "−3x²",
           "explanation": "Distribute 3x to each term."
         }
-      ]
+      ],
+      "reference_problem": "Multiply 3x(2x²−x+4)."
     },
     {
       "id": "A7B-P04",
@@ -336,7 +339,8 @@
           "equation": "2x and 3x",
           "explanation": "Multiply each term and combine 2x+3x."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (x+3)(x+2)."
     },
     {
       "id": "A7B-P05",
@@ -354,7 +358,8 @@
           "equation": "8x and −x",
           "explanation": "Combine the four products."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (2x−1)(x+4)."
     },
     {
       "id": "A7B-M01",
@@ -372,7 +377,8 @@
           "equation": "its coefficient is 0",
           "explanation": "Combine coefficients by degree."
         }
-      ]
+      ],
+      "reference_problem": "Add (x³−2x+5)+(2x³+x²+3x−1)."
     },
     {
       "id": "A7B-M02",
@@ -390,7 +396,8 @@
           "equation": "−5",
           "explanation": "Subtract each term of the second polynomial."
         }
-      ]
+      ],
+      "reference_problem": "Subtract (2x³+x²−4)−(x³−3x²+2x+1)."
     },
     {
       "id": "A7B-M03",
@@ -408,7 +415,8 @@
           "equation": "−2x²−6x−2",
           "explanation": "Add this to x³+3x²+x."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (x−2)(x²+3x+1)."
     },
     {
       "id": "A7B-M04",
@@ -426,7 +434,8 @@
           "equation": "difference of squares",
           "explanation": "The middle terms cancel."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (x²+2)(x²−2)."
     },
     {
       "id": "A7B-M05",
@@ -444,7 +453,8 @@
           "equation": "(x²+2x+1)(x+1)",
           "explanation": "Distribute and combine like terms."
         }
-      ]
+      ],
+      "reference_problem": "Multiply (x+1)³."
     }
   ]
 }

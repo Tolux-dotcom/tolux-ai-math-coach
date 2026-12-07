@@ -282,7 +282,8 @@
           "equation": "2 and 3",
           "explanation": "The upward parabola is nonnegative outside its roots, including the roots."
         }
-      ]
+      ],
+      "reference_problem": "Solve x²−5x+6≥0."
     },
     {
       "id": "A4H-P02",
@@ -300,7 +301,8 @@
           "equation": "between −2 and 2",
           "explanation": "The roots are −2 and 2; strict inequality excludes them."
         }
-      ]
+      ],
+      "reference_problem": "Solve x²−4<0."
     },
     {
       "id": "A4H-P03",
@@ -318,7 +320,8 @@
           "equation": "between −3 and 1, including endpoints",
           "explanation": "The factors change sign at −3 and 1."
         }
-      ]
+      ],
+      "reference_problem": "Solve (x−1)(x+3)≤0."
     },
     {
       "id": "A4H-P04",
@@ -336,7 +339,8 @@
           "equation": "−1 and 5",
           "explanation": "The downward parabola is positive between its roots."
         }
-      ]
+      ],
+      "reference_problem": "Solve −x²+4x+5>0."
     },
     {
       "id": "A4H-P05",
@@ -354,7 +358,8 @@
           "equation": "(x+4)(x−2)",
           "explanation": "The upward parabola is nonnegative outside the two zeros."
         }
-      ]
+      ],
+      "reference_problem": "Solve x²+2x−8≥0."
     },
     {
       "id": "A4H-M01",
@@ -372,7 +377,8 @@
           "equation": "the inequality includes equality",
           "explanation": "The expression equals zero at both boundary values."
         }
-      ]
+      ],
+      "reference_problem": "Solve x²−9≤0."
     },
     {
       "id": "A4H-M02",
@@ -390,7 +396,8 @@
           "equation": "only at x=−2",
           "explanation": "A square is positive everywhere else."
         }
-      ]
+      ],
+      "reference_problem": "Solve (x+2)²>0."
     },
     {
       "id": "A4H-M03",
@@ -408,7 +415,8 @@
           "equation": "(x+2)²",
           "explanation": "A square is never negative and is zero only at −2."
         }
-      ]
+      ],
+      "reference_problem": "Solve x²+4x+4≤0."
     },
     {
       "id": "A4H-M04",
@@ -426,7 +434,8 @@
           "equation": "0 and 4",
           "explanation": "Factor 2x(x−4); the upward parabola is nonnegative outside."
         }
-      ]
+      ],
+      "reference_problem": "Solve 2x²−8x≥0."
     },
     {
       "id": "A4H-M05",
@@ -444,7 +453,8 @@
           "equation": "nonpositive",
           "explanation": "Multiplying the inequality by −1 reverses its direction."
         }
-      ]
+      ],
+      "reference_problem": "Solve −(x−2)(x+1)≥0."
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { gradeAlgebra2Answer } from "./algebra2-grader.mjs";
 import {
   answersEquivalent,
   buildRecheckItems,
@@ -508,6 +509,7 @@ function renderCurrentQuestion() {
       <span>${escapeHtml(item.id || "")}</span>
     </div>
     <h2>${escapeHtml(heading)}</h2>
+    ${item.reference_problem ? `<p class="math-reference"><strong>Reference problem:</strong> ${displayText(item.reference_problem)} Answer only the question below.</p>` : ""}
     <div class="math-prompt">${displayText(item.prompt)}</div>
     ${item.explanation_prompt ? `
       <div class="explanation-field">
@@ -997,7 +999,8 @@ async function checkCurrentAnswer() {
   const allowed = await ensureLessonAccess(item, currentUsageKey(item));
   if (!allowed) return;
 
-  const answerCorrect = answersEquivalent(studentAnswer, item);
+  const gradeAnswer = lessonModule?.course === "Algebra 2" ? gradeAlgebra2Answer : answersEquivalent;
+  const answerCorrect = gradeAnswer(studentAnswer, item);
   const explanationCorrect = explanationSatisfies(explanation, item);
   const correct = answerCorrect && explanationCorrect;
   recordAttempt(item, correct);
@@ -1416,6 +1419,10 @@ async function loadLesson() {
     }
 
     lessonModule = module;
+    if (requestedCourse === "algebra-2") {
+      // Keep Continue close to the response controls, above long feedback on small screens.
+      lessonFeedback.before(nextLessonStep);
+    }
     document.title = `Tolux AI Math Coach | ${lessonModule.course} Lesson`;
     if (backDashboardLink && requestedCourse === "algebra-2") {
       backDashboardLink.href = "/algebra2.html";

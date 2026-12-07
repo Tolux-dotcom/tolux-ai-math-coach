@@ -282,7 +282,8 @@
           "equation": "(x+2)(x+3)=x²+5x+6",
           "explanation": "Multiply divisor by quotient."
         }
-      ]
+      ],
+      "reference_problem": "Divide x²+5x+6 by x+2."
     },
     {
       "id": "A7C-P02",
@@ -300,7 +301,8 @@
           "equation": "x³−1=(x−1)(x²+x+1)",
           "explanation": "The quotient is the other factor."
         }
-      ]
+      ],
+      "reference_problem": "Divide x³−1 by x−1."
     },
     {
       "id": "A7C-P03",
@@ -318,7 +320,8 @@
           "equation": "(x+2)(x²−1)",
           "explanation": "Multiplying the divisor by x+2 reproduces the dividend."
         }
-      ]
+      ],
+      "reference_problem": "Divide x³+2x²−x−2 by x²−1."
     },
     {
       "id": "A7C-P04",
@@ -336,7 +339,8 @@
           "equation": "2x²",
           "explanation": "Divide the leading term 2x³ by x."
         }
-      ]
+      ],
+      "reference_problem": "Divide 2x³+3x²−8x−12 by x+2."
     },
     {
       "id": "A7C-P05",
@@ -354,7 +358,8 @@
           "equation": "(x−1)(x³+x²+x+1)",
           "explanation": "Multiplication verifies the quotient."
         }
-      ]
+      ],
+      "reference_problem": "Divide x⁴−1 by x−1."
     },
     {
       "id": "A7C-M01",
@@ -372,7 +377,8 @@
           "equation": "(x²−3x+2)(x²+1)",
           "explanation": "Distribute the quadratic factors."
         }
-      ]
+      ],
+      "reference_problem": "Divide x⁴−3x³+3x²−3x+2 by x²−3x+2."
     },
     {
       "id": "A7C-M02",
@@ -390,7 +396,8 @@
           "equation": "−x+1",
           "explanation": "The remainder has degree less than 2."
         }
-      ]
+      ],
+      "reference_problem": "Divide x³+1 by x²+1."
     },
     {
       "id": "A7C-M03",
@@ -408,7 +415,8 @@
           "equation": "(x²+1)²=x⁴+2x²+1",
           "explanation": "The divisor is also the quotient."
         }
-      ]
+      ],
+      "reference_problem": "Divide x⁴+2x²+1 by x²+1."
     },
     {
       "id": "A7C-M04",
@@ -426,7 +434,8 @@
           "equation": "45",
           "explanation": "Synthetic division gives the quotient and remainder."
         }
-      ]
+      ],
+      "reference_problem": "Divide 2x⁴−x³+3x²+5x−1 by x−2 and state the remainder."
     },
     {
       "id": "A7C-M05",
@@ -444,7 +453,8 @@
           "equation": "(x²−1)(x²−4)=x⁴−5x²+4",
           "explanation": "Multiply the two quadratic factors."
         }
-      ]
+      ],
+      "reference_problem": "Divide x⁴−5x²+4 by x²−1."
     }
   ]
 }

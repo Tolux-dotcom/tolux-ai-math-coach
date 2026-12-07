@@ -504,11 +504,7 @@
       "difficulty": "Foundational",
       "prompt": "What is the domain of f(x)=1/x? Answer in words or set notation.",
       "answer_key": "all real x except 0",
-      "accepted_answers": [
-        "all real x except 0",
-        "x∈r, x≠0",
-        "real numbers except 0"
-      ],
+      "accepted_answers": ["all real x except 0", "x∈r, x≠0", "real numbers except 0", "(-∞,0)∪(0,∞)", "{x∈ℝ | x≠0}", "x≠0", "all real numbers except 0"],
       "diagnostic_tag": "reciprocal_domain",
       "critical_misconception": true,
       "solution_steps": [

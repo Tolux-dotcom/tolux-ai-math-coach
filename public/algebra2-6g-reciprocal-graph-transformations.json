@@ -282,7 +282,8 @@
           "equation": "y≠0",
           "explanation": "The horizontal and vertical asymptotes remain the axes."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=3/x relative to 1/x."
     },
     {
       "id": "A6G-P02",
@@ -300,7 +301,8 @@
           "equation": "x=0 and y=0",
           "explanation": "The sign change reflects outputs but keeps both asymptotes."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=−1/x."
     },
     {
       "id": "A6G-P03",
@@ -318,7 +320,8 @@
           "equation": "x=0",
           "explanation": "The denominator is zero at x=0."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/(2x) relative to 1/x."
     },
     {
       "id": "A6G-P04",
@@ -336,7 +339,8 @@
           "equation": "y≠0",
           "explanation": "The reciprocal output can never be zero."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/(−2x)."
     },
     {
       "id": "A6G-P05",
@@ -354,7 +358,8 @@
           "equation": "x=3",
           "explanation": "The denominator is zero at x=3."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/(x−3)."
     },
     {
       "id": "A6G-M01",
@@ -372,7 +377,8 @@
           "equation": "x=−2",
           "explanation": "Rewrite x+2 as x−(−2)."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/(x+2)."
     },
     {
       "id": "A6G-M02",
@@ -390,7 +396,8 @@
           "equation": "y=4",
           "explanation": "The parent horizontal asymptote moves up 4."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/x+4."
     },
     {
       "id": "A6G-M03",
@@ -408,7 +415,8 @@
           "equation": "y=−3",
           "explanation": "The graph approaches −3 for large positive or negative x."
         }
-      ]
+      ],
+      "reference_problem": "Describe g(x)=1/x−3."
     },
     {
       "id": "A6G-M04",
@@ -426,7 +434,8 @@
           "equation": "x=1; y=5",
           "explanation": "The shifted reciprocal has a vertical and a horizontal asymptote."
         }
-      ]
+      ],
+      "reference_problem": "For g(x)=2/(x−1)+5, state both asymptotes."
     },
     {
       "id": "A6G-M05",
@@ -444,7 +453,8 @@
           "equation": "down 2",
           "explanation": "The denominator zero gives x=−4; the vertical shift gives y=−2."
         }
-      ]
+      ],
+      "reference_problem": "For g(x)=−1/(2(x+4))−2, state the asymptotes."
     }
   ]
 }

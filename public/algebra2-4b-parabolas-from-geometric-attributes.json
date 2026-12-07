@@ -270,7 +270,8 @@
           "equation": "10=4a+2, so a=2",
           "explanation": "Use y=a(x−1)²+2 and solve."
         }
-      ]
+      ],
+      "reference_problem": "A parabola has vertex (1,2) and passes through (3,10). Find its equation."
     },
     {
       "id": "A4B-P02",
@@ -288,7 +289,8 @@
           "equation": "a=−1, h=−2, k=1",
           "explanation": "Place the vertex and coefficient into y=a(x−h)²+k."
         }
-      ]
+      ],
+      "reference_problem": "A parabola has vertex (−2,1) and opens downward with a=−1. Write its equation."
     },
     {
       "id": "A4B-P03",
@@ -306,7 +308,8 @@
           "equation": "p=2, so 4p=8",
           "explanation": "Use x²=4py."
         }
-      ]
+      ],
+      "reference_problem": "A vertical parabola has vertex (0,0) and focus (0,2). Write its equation."
     },
     {
       "id": "A4B-P04",
@@ -324,7 +327,8 @@
           "equation": "p=2; the focus is 2 units above the vertex",
           "explanation": "The directrix is k−p, so p=2."
         }
-      ]
+      ],
+      "reference_problem": "A vertical parabola has vertex (1,−1) and directrix y=−3. Write its equation."
     },
     {
       "id": "A4B-P05",
@@ -342,7 +346,8 @@
           "equation": "p=2",
           "explanation": "Use (y−k)²=4p(x−h)."
         }
-      ]
+      ],
+      "reference_problem": "A horizontal parabola has vertex (2,3) and focus (4,3). Write its equation."
     },
     {
       "id": "A4B-M01",
@@ -360,7 +365,8 @@
           "equation": "negative",
           "explanation": "Use a=−1/4 with the stated vertex."
         }
-      ]
+      ],
+      "reference_problem": "A parabola has vertex (−1,2), vertical axis, and opens downward with |a|=1/4. Write its equation."
     },
     {
       "id": "A4B-M02",
@@ -378,7 +384,8 @@
           "equation": "p=−3",
           "explanation": "For a horizontal parabola the directrix is x=h−p, so p=−3."
         }
-      ]
+      ],
+      "reference_problem": "A horizontal parabola has vertex (1,0) and directrix x=4. Write its equation."
     },
     {
       "id": "A4B-M03",
@@ -396,7 +403,8 @@
           "equation": "down",
           "explanation": "The focus is one unit below the vertex, so p=−1."
         }
-      ]
+      ],
+      "reference_problem": "A parabola has vertex (0,0), axis x=0, and focus (0,−1). Write its equation."
     },
     {
       "id": "A4B-M04",
@@ -414,7 +422,8 @@
           "equation": "12",
           "explanation": "Use (y−k)²=4p(x−h)."
         }
-      ]
+      ],
+      "reference_problem": "A horizontal parabola has vertex (−2,1) and opens right with p=3. Write its equation."
     },
     {
       "id": "A4B-M05",
@@ -432,7 +441,8 @@
           "equation": "the vertex x-coordinate x=3",
           "explanation": "Use the vertex form with positive a."
         }
-      ]
+      ],
+      "reference_problem": "A parabola has vertex (3,−2), axis x=3, and opens upward with a=2. Write its equation."
     }
   ]
 }

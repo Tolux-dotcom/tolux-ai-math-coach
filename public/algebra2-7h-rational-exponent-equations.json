@@ -282,7 +282,8 @@
           "equation": "square both sides",
           "explanation": "The domain x≥0 is satisfied by 25."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(1/2)=5."
     },
     {
       "id": "A7H-P02",
@@ -300,7 +301,8 @@
           "equation": "cube both sides",
           "explanation": "Odd roots allow negative real values."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(1/3)=−2."
     },
     {
       "id": "A7H-P03",
@@ -318,7 +320,8 @@
           "equation": "u=∛x",
           "explanation": "Then u²=4, so u=±2 and x=u³."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(2/3)=4."
     },
     {
       "id": "A7H-P04",
@@ -336,7 +339,8 @@
           "equation": "x≥0",
           "explanation": "Let u=√x; then u³=8, so u=2 and x=4."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(3/2)=8 over the reals."
     },
     {
       "id": "A7H-P05",
@@ -354,7 +358,8 @@
           "equation": "2",
           "explanation": "The fourth-root domain requires x≥0; 2³=8, so x=2⁴."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(3/4)=8 over the reals."
     },
     {
       "id": "A7H-M01",
@@ -372,7 +377,8 @@
           "equation": "x≥1",
           "explanation": "Square both sides and solve x−1=16."
         }
-      ]
+      ],
+      "reference_problem": "Solve (x−1)^(1/2)=4."
     },
     {
       "id": "A7H-M02",
@@ -390,7 +396,8 @@
           "equation": "2x+1=27",
           "explanation": "Solve the resulting linear equation."
         }
-      ]
+      ],
+      "reference_problem": "Solve (2x+1)^(1/3)=3."
     },
     {
       "id": "A7H-M03",
@@ -408,7 +415,8 @@
           "equation": "1/√x",
           "explanation": "The domain requires x>0; then √x=3."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(−1/2)=1/3."
     },
     {
       "id": "A7H-M04",
@@ -426,7 +434,8 @@
           "equation": "u=∛x",
           "explanation": "Then u⁴=16, so u=±2 and x=±8."
         }
-      ]
+      ],
+      "reference_problem": "Solve x^(4/3)=16."
     },
     {
       "id": "A7H-M05",
@@ -444,7 +453,8 @@
           "equation": "−3 or 3",
           "explanation": "Cube each value to obtain x+2=−27 or 27."
         }
-      ]
+      ],
+      "reference_problem": "Solve (x+2)^(2/3)=9."
     }
   ]
 }

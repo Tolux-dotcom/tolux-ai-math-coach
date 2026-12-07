@@ -282,7 +282,8 @@
           "equation": "sum of cubes",
           "explanation": "Use a= x and b=2."
         }
-      ]
+      ],
+      "reference_problem": "Factor x³+8."
     },
     {
       "id": "A7E-P02",
@@ -300,7 +301,8 @@
           "equation": "x²+3x+9",
           "explanation": "Use the difference-of-cubes identity."
         }
-      ]
+      ],
+      "reference_problem": "Factor x³−27."
     },
     {
       "id": "A7E-P03",
@@ -318,7 +320,8 @@
           "equation": "(2x)³ and 3³",
           "explanation": "Apply the sum-of-cubes pattern."
         }
-      ]
+      ],
+      "reference_problem": "Factor 8x³+27."
     },
     {
       "id": "A7E-P04",
@@ -336,7 +339,8 @@
           "equation": "2x−1",
           "explanation": "Use a³−b³ with a=2x and b=1."
         }
-      ]
+      ],
+      "reference_problem": "Factor 8x³−1."
     },
     {
       "id": "A7E-P05",
@@ -354,7 +358,8 @@
           "equation": "x+3",
           "explanation": "Group x²(x+3)+2(x+3)."
         }
-      ]
+      ],
+      "reference_problem": "Factor x³+3x²+2x+6 by grouping."
     },
     {
       "id": "A7E-M01",
@@ -372,7 +377,8 @@
           "equation": "x²(x−1)−4(x−1)",
           "explanation": "Factor x−1, then factor x²−4."
         }
-      ]
+      ],
+      "reference_problem": "Factor x³−x²−4x+4 completely."
     },
     {
       "id": "A7E-M02",
@@ -390,7 +396,8 @@
           "equation": "difference of squares",
           "explanation": "Factor x²−4 and retain x²+4 as an irreducible real quadratic."
         }
-      ]
+      ],
+      "reference_problem": "Factor x⁴−16 over the real numbers."
     },
     {
       "id": "A7E-M03",
@@ -408,7 +415,8 @@
           "equation": "x+2",
           "explanation": "Group x³(x+2)−x(x+2), then factor x³−x."
         }
-      ]
+      ],
+      "reference_problem": "Factor x⁴+2x³−x²−2x completely."
     },
     {
       "id": "A7E-M04",
@@ -426,7 +434,8 @@
           "equation": "u=x²",
           "explanation": "Factor u²−5u+4, then factor both differences of squares."
         }
-      ]
+      ],
+      "reference_problem": "Factor x⁴−5x²+4 completely."
     },
     {
       "id": "A7E-M05",
@@ -444,7 +453,8 @@
           "equation": "x²+1",
           "explanation": "Use difference of squares twice, noting x²+1 has no real linear factors."
         }
-      ]
+      ],
+      "reference_problem": "Factor x⁴−1 completely over the real numbers."
     }
   ]
 }

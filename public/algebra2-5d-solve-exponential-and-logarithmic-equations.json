@@ -282,7 +282,8 @@
           "equation": "2ˣ=8",
           "explanation": "Since 8=2³, x=3."
         }
-      ]
+      ],
+      "reference_problem": "Solve 3·2ˣ=24."
     },
     {
       "id": "A5D-P02",
@@ -300,7 +301,8 @@
           "equation": "3ˣ=7",
           "explanation": "The exact solution is log₃(7), approximately 1.77."
         }
-      ]
+      ],
+      "reference_problem": "Solve 5·3ˣ=35."
     },
     {
       "id": "A5D-P03",
@@ -318,7 +320,8 @@
           "equation": "100",
           "explanation": "10²=100."
         }
-      ]
+      ],
+      "reference_problem": "Solve 2·10ˣ=200."
     },
     {
       "id": "A5D-P04",
@@ -336,7 +339,8 @@
           "equation": "eˣ=3",
           "explanation": "Taking natural logs gives x=ln 3."
         }
-      ]
+      ],
+      "reference_problem": "Solve 4·eˣ=12."
     },
     {
       "id": "A5D-P05",
@@ -354,7 +358,8 @@
           "equation": "2⁴=x",
           "explanation": "Evaluate 2⁴."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₂(x)=4."
     },
     {
       "id": "A5D-M01",
@@ -372,7 +377,8 @@
           "equation": "x−1=3²",
           "explanation": "Add 1 after evaluating 9."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₃(x−1)=2."
     },
     {
       "id": "A5D-M02",
@@ -390,7 +396,8 @@
           "equation": "10",
           "explanation": "Set 2x=10 and divide by 2."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₁₀(2x)=1."
     },
     {
       "id": "A5D-M03",
@@ -408,7 +415,8 @@
           "equation": "1",
           "explanation": "Set x+2=1."
         }
-      ]
+      ],
+      "reference_problem": "Solve ln(x+2)=0."
     },
     {
       "id": "A5D-M04",
@@ -426,7 +434,8 @@
           "equation": "8",
           "explanation": "2³=8."
         }
-      ]
+      ],
+      "reference_problem": "Solve 7·2ˣ=56."
     },
     {
       "id": "A5D-M05",
@@ -444,7 +453,8 @@
           "equation": "3x+1=25",
           "explanation": "Subtract 1 and divide by 3."
         }
-      ]
+      ],
+      "reference_problem": "Solve log₅(3x+1)=2."
     }
   ]
 }
