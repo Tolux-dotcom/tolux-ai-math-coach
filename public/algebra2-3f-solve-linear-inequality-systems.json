@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-3f-solve-linear-inequality-systems",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.3F"
+  ],
+  "title": "Solve Systems of Linear Inequalities",
+  "student_objective": "I can graph two or more linear inequalities and identify their shared solution region.",
+  "teacher_objective": "Assess learners' ability to graph two or more linear inequalities and identify their shared solution region.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A3F-D01",
+      "A3F-D02",
+      "A3F-D03"
+    ],
+    "guided_item_ids": [
+      "A3F-G01",
+      "A3F-G02",
+      "A3F-G03",
+      "A3F-G04"
+    ],
+    "independent_item_ids": [
+      "A3F-P01",
+      "A3F-P02",
+      "A3F-P03",
+      "A3F-P04",
+      "A3F-P05"
+    ],
+    "mastery_item_ids": [
+      "A3F-M01",
+      "A3F-M02",
+      "A3F-M03",
+      "A3F-M04",
+      "A3F-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A3F-C01",
+      "title": "Graph each boundary",
+      "content": "Use a solid line for ≤ or ≥ and a dashed line for < or >."
+    },
+    {
+      "id": "A3F-C02",
+      "title": "Shade the correct side",
+      "content": "Use a test point or the inequality direction to select each half-plane."
+    },
+    {
+      "id": "A3F-C03",
+      "title": "Find the overlap",
+      "content": "The solution set is the region satisfying every inequality, including or excluding boundaries as indicated."
+    }
+  ],
+  "items": [
+    {
+      "id": "A3F-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Is (1,1) a solution of y≥x and y≤3?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3f_core_skill",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The point lies in both half-planes."
+        }
+      ]
+    },
+    {
+      "id": "A3F-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Is (2,1) a solution of y>x and y≤3?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3f_core_skill",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "Failing either inequality excludes the point."
+        }
+      ]
+    },
+    {
+      "id": "A3F-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "For y≤2x+1, is the boundary solid or dashed?",
+      "answer_key": "solid",
+      "diagnostic_tag": "a3f_core_skill",
+      "solution_steps": [
+        {
+          "equation": "solid",
+          "explanation": "The boundary line is part of the solution."
+        }
+      ]
+    },
+    {
+      "id": "A3F-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "For y>−x+3, is the boundary solid or dashed?",
+      "answer_key": "dashed",
+      "diagnostic_tag": "a3f_worked",
+      "solution_steps": [
+        {
+          "equation": "dashed",
+          "explanation": "Strict inequalities exclude their boundary."
+        }
+      ]
+    },
+    {
+      "id": "A3F-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Find the vertices of the feasible region for x≥0, y≥0, x+y≤4.",
+      "answer_key": "(0,0), (4,0), (0,4)",
+      "diagnostic_tag": "a3f_worked",
+      "solution_steps": [
+        {
+          "equation": "(0,0), (4,0), (0,4)",
+          "explanation": "The three boundary intersections form the triangular region."
+        }
+      ]
+    },
+    {
+      "id": "A3F-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Is (2,2) in the solution set x+y≤5 and y≥1?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3f_worked",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "It satisfies both constraints."
+        }
+      ]
+    },
+    {
+      "id": "A3F-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Is (3,3) in the solution set x+y≤5 and y≥1?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3f_guided",
+      "hint_steps": [
+        "A point must satisfy every inequality.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "A point must satisfy every inequality."
+        }
+      ]
+    },
+    {
+      "id": "A3F-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Describe the overlap of y≥x and y≤4.",
+      "answer_key": "the region above y=x and below y=4",
+      "diagnostic_tag": "a3f_guided",
+      "hint_steps": [
+        "The solution consists of points in both regions.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the region above y=x and below y=4",
+          "explanation": "The solution consists of points in both regions."
+        }
+      ]
+    },
+    {
+      "id": "A3F-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For x≥0, y≥0, x+y≤6, is (2,5) feasible?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3f_guided",
+      "hint_steps": [
+        "The point is outside the capacity boundary.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The point is outside the capacity boundary."
+        }
+      ]
+    },
+    {
+      "id": "A3F-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For y<2x+1 and y≥−x, is (0,0) feasible?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3f_guided",
+      "hint_steps": [
+        "The point satisfies both inequalities.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The point satisfies both inequalities."
+        }
+      ]
+    },
+    {
+      "id": "A3F-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check both inequalities.",
+      "answer_key": "1≥1 and 1≤3",
+      "diagnostic_tag": "a3f_reasoning",
+      "hint_steps": [
+        "The point lies in both half-planes.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1≥1 and 1≤3",
+          "explanation": "The point lies in both half-planes."
+        }
+      ]
+    },
+    {
+      "id": "A3F-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check y>x.",
+      "answer_key": "1>2 is false",
+      "diagnostic_tag": "a3f_reasoning",
+      "hint_steps": [
+        "Failing either inequality excludes the point.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1>2 is false",
+          "explanation": "Failing either inequality excludes the point."
+        }
+      ]
+    },
+    {
+      "id": "A3F-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Does ≤ include equality?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3f_reasoning",
+      "hint_steps": [
+        "The boundary line is part of the solution.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The boundary line is part of the solution."
+        }
+      ]
+    },
+    {
+      "id": "A3F-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Does > include points on the line?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3f_reasoning",
+      "hint_steps": [
+        "Strict inequalities exclude their boundary.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "Strict inequalities exclude their boundary."
+        }
+      ]
+    },
+    {
+      "id": "A3F-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "How do the axes affect the region?",
+      "answer_key": "only the first quadrant is included",
+      "diagnostic_tag": "a3f_reasoning",
+      "hint_steps": [
+        "The three boundary intersections form the triangular region.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "only the first quadrant is included",
+          "explanation": "The three boundary intersections form the triangular region."
+        }
+      ]
+    },
+    {
+      "id": "A3F-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Evaluate both left sides.",
+      "answer_key": "2+2=4≤5 and 2≥1",
+      "diagnostic_tag": "a3f_mastery",
+      "hint_steps": [
+        "It satisfies both constraints.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2+2=4≤5 and 2≥1",
+          "explanation": "It satisfies both constraints."
+        }
+      ]
+    },
+    {
+      "id": "A3F-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which inequality fails?",
+      "answer_key": "3+3=6>5",
+      "diagnostic_tag": "a3f_mastery",
+      "hint_steps": [
+        "A point must satisfy every inequality.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3+3=6>5",
+          "explanation": "A point must satisfy every inequality."
+        }
+      ]
+    },
+    {
+      "id": "A3F-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What two half-planes must overlap?",
+      "answer_key": "on or above y=x; on or below y=4",
+      "diagnostic_tag": "a3f_mastery",
+      "hint_steps": [
+        "The solution consists of points in both regions.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "on or above y=x; on or below y=4",
+          "explanation": "The solution consists of points in both regions."
+        }
+      ]
+    },
+    {
+      "id": "A3F-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Check the total constraint.",
+      "answer_key": "2+5=7>6",
+      "diagnostic_tag": "a3f_mastery",
+      "hint_steps": [
+        "The point is outside the capacity boundary.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2+5=7>6",
+          "explanation": "The point is outside the capacity boundary."
+        }
+      ]
+    },
+    {
+      "id": "A3F-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Evaluate at x=0.",
+      "answer_key": "0<1 and 0≥0",
+      "diagnostic_tag": "a3f_mastery",
+      "hint_steps": [
+        "The point satisfies both inequalities.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "0<1 and 0≥0",
+          "explanation": "The point satisfies both inequalities."
+        }
+      ]
+    }
+  ]
+}

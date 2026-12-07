@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-5d-solve-exponential-and-logarithmic-equations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.5D"
+  ],
+  "title": "Solve Exponential and Logarithmic Equations",
+  "student_objective": "I can solve exponential equations of the form y=abˣ and single logarithmic equations with real solutions.",
+  "teacher_objective": "Assess learners' ability to solve exponential equations of the form y=abˣ and single logarithmic equations with real solutions.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A5D-D01",
+      "A5D-D02",
+      "A5D-D03"
+    ],
+    "guided_item_ids": [
+      "A5D-G01",
+      "A5D-G02",
+      "A5D-G03",
+      "A5D-G04"
+    ],
+    "independent_item_ids": [
+      "A5D-P01",
+      "A5D-P02",
+      "A5D-P03",
+      "A5D-P04",
+      "A5D-P05"
+    ],
+    "mastery_item_ids": [
+      "A5D-M01",
+      "A5D-M02",
+      "A5D-M03",
+      "A5D-M04",
+      "A5D-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A5D-C01",
+      "title": "Isolate the exponential",
+      "content": "For y=abˣ, divide by a, then use equal bases or logarithms to solve for x."
+    },
+    {
+      "id": "A5D-C02",
+      "title": "Use inverse operations",
+      "content": "Convert a single logarithmic equation to exponential form or use the definition of the logarithm."
+    },
+    {
+      "id": "A5D-C03",
+      "title": "Check real-number conditions",
+      "content": "The exponential base must be positive and not 1; logarithm arguments must be positive."
+    }
+  ],
+  "items": [
+    {
+      "id": "A5D-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve 3·2ˣ=24.",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a5d_d",
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "Since 8=2³, x=3."
+        }
+      ]
+    },
+    {
+      "id": "A5D-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve 5·3ˣ=35.",
+      "answer_key": "x=log₃(7)",
+      "diagnostic_tag": "a5d_d",
+      "solution_steps": [
+        {
+          "equation": "x=log₃(7)",
+          "explanation": "The exact solution is log₃(7), approximately 1.77."
+        }
+      ]
+    },
+    {
+      "id": "A5D-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve 2·10ˣ=200.",
+      "answer_key": "x=2",
+      "diagnostic_tag": "a5d_d",
+      "solution_steps": [
+        {
+          "equation": "x=2",
+          "explanation": "10²=100."
+        }
+      ]
+    },
+    {
+      "id": "A5D-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Solve 4·eˣ=12.",
+      "answer_key": "x=ln(3)",
+      "diagnostic_tag": "a5d_l",
+      "hint_steps": [
+        "Taking natural logs gives x=ln 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=ln(3)",
+          "explanation": "Taking natural logs gives x=ln 3."
+        }
+      ]
+    },
+    {
+      "id": "A5D-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve log₂(x)=4.",
+      "answer_key": "x=16",
+      "diagnostic_tag": "a5d_l",
+      "hint_steps": [
+        "Evaluate 2⁴.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=16",
+          "explanation": "Evaluate 2⁴."
+        }
+      ]
+    },
+    {
+      "id": "A5D-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve log₃(x−1)=2.",
+      "answer_key": "x=10",
+      "diagnostic_tag": "a5d_l",
+      "hint_steps": [
+        "Add 1 after evaluating 9.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=10",
+          "explanation": "Add 1 after evaluating 9."
+        }
+      ]
+    },
+    {
+      "id": "A5D-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve log₁₀(2x)=1.",
+      "answer_key": "x=5",
+      "diagnostic_tag": "a5d_g",
+      "hint_steps": [
+        "Set 2x=10 and divide by 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=5",
+          "explanation": "Set 2x=10 and divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "A5D-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve ln(x+2)=0.",
+      "answer_key": "x=−1",
+      "diagnostic_tag": "a5d_g",
+      "hint_steps": [
+        "Set x+2=1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−1",
+          "explanation": "Set x+2=1."
+        }
+      ]
+    },
+    {
+      "id": "A5D-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve 7·2ˣ=56.",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a5d_g",
+      "hint_steps": [
+        "2³=8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "2³=8."
+        }
+      ]
+    },
+    {
+      "id": "A5D-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve log₅(3x+1)=2.",
+      "answer_key": "x=8",
+      "diagnostic_tag": "a5d_g",
+      "hint_steps": [
+        "Subtract 1 and divide by 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=8",
+          "explanation": "Subtract 1 and divide by 3."
+        }
+      ]
+    },
+    {
+      "id": "A5D-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What equation remains after dividing by 3?",
+      "answer_key": "2ˣ=8",
+      "diagnostic_tag": "a5d_p",
+      "hint_steps": [
+        "Since 8=2³, x=3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2ˣ=8",
+          "explanation": "Since 8=2³, x=3."
+        }
+      ]
+    },
+    {
+      "id": "A5D-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "How do you isolate 3ˣ?",
+      "answer_key": "3ˣ=7",
+      "diagnostic_tag": "a5d_p",
+      "hint_steps": [
+        "The exact solution is log₃(7), approximately 1.77.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3ˣ=7",
+          "explanation": "The exact solution is log₃(7), approximately 1.77."
+        }
+      ]
+    },
+    {
+      "id": "A5D-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is 10ˣ after dividing by 2?",
+      "answer_key": "100",
+      "diagnostic_tag": "a5d_p",
+      "hint_steps": [
+        "10²=100.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "100",
+          "explanation": "10²=100."
+        }
+      ]
+    },
+    {
+      "id": "A5D-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What equation results after dividing by 4?",
+      "answer_key": "eˣ=3",
+      "diagnostic_tag": "a5d_p",
+      "hint_steps": [
+        "Taking natural logs gives x=ln 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "eˣ=3",
+          "explanation": "Taking natural logs gives x=ln 3."
+        }
+      ]
+    },
+    {
+      "id": "A5D-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What exponential equation is equivalent?",
+      "answer_key": "2⁴=x",
+      "diagnostic_tag": "a5d_p",
+      "hint_steps": [
+        "Evaluate 2⁴.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2⁴=x",
+          "explanation": "Evaluate 2⁴."
+        }
+      ]
+    },
+    {
+      "id": "A5D-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What equation follows from exponential form?",
+      "answer_key": "x−1=3²",
+      "diagnostic_tag": "a5d_m",
+      "hint_steps": [
+        "Add 1 after evaluating 9.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x−1=3²",
+          "explanation": "Add 1 after evaluating 9."
+        }
+      ]
+    },
+    {
+      "id": "A5D-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What does 10¹ equal?",
+      "answer_key": "10",
+      "diagnostic_tag": "a5d_m",
+      "hint_steps": [
+        "Set 2x=10 and divide by 2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "10",
+          "explanation": "Set 2x=10 and divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "A5D-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What value equals e⁰?",
+      "answer_key": "1",
+      "diagnostic_tag": "a5d_m",
+      "hint_steps": [
+        "Set x+2=1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1",
+          "explanation": "Set x+2=1."
+        }
+      ]
+    },
+    {
+      "id": "A5D-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is 56 divided by 7?",
+      "answer_key": "8",
+      "diagnostic_tag": "a5d_m",
+      "hint_steps": [
+        "2³=8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8",
+          "explanation": "2³=8."
+        }
+      ]
+    },
+    {
+      "id": "A5D-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What equation follows after converting to exponential form?",
+      "answer_key": "3x+1=25",
+      "diagnostic_tag": "a5d_m",
+      "hint_steps": [
+        "Subtract 1 and divide by 3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3x+1=25",
+          "explanation": "Subtract 1 and divide by 3."
+        }
+      ]
+    }
+  ]
+}

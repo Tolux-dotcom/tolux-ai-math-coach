@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-5e-check-logarithmic-solutions",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.5E"
+  ],
+  "title": "Check Logarithmic Solutions",
+  "student_objective": "I can determine whether a proposed solution to a logarithmic equation is reasonable by checking its domain and the original equation.",
+  "teacher_objective": "Assess learners' ability to determine whether a proposed solution to a logarithmic equation is reasonable by checking its domain and the original equation.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A5E-D01",
+      "A5E-D02",
+      "A5E-D03"
+    ],
+    "guided_item_ids": [
+      "A5E-G01",
+      "A5E-G02",
+      "A5E-G03",
+      "A5E-G04"
+    ],
+    "independent_item_ids": [
+      "A5E-P01",
+      "A5E-P02",
+      "A5E-P03",
+      "A5E-P04",
+      "A5E-P05"
+    ],
+    "mastery_item_ids": [
+      "A5E-M01",
+      "A5E-M02",
+      "A5E-M03",
+      "A5E-M04",
+      "A5E-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A5E-C01",
+      "title": "Check the logarithm domain",
+      "content": "Every log argument must be positive, and the base must be positive and different from 1."
+    },
+    {
+      "id": "A5E-C02",
+      "title": "Substitute into the original",
+      "content": "A candidate must make the original equation true, not just a transformed equation."
+    },
+    {
+      "id": "A5E-C03",
+      "title": "Interpret the result",
+      "content": "Reject values outside the domain or the situation; retain only real values that satisfy the original equation."
+    }
+  ],
+  "items": [
+    {
+      "id": "A5E-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Is x=3 a solution of log₂(x−1)=1?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a5e_d",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The candidate is in the domain and satisfies the equation."
+        }
+      ]
+    },
+    {
+      "id": "A5E-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Is x=0 a solution of log₃(x)=2?",
+      "answer_key": "no",
+      "diagnostic_tag": "a5e_d",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The argument must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A5E-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve log₂(x−1)=log₂(5−x) and check the domain.",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a5e_d",
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "Equality of same-base logs gives x−1=5−x; x=3 is in the domain."
+        }
+      ]
+    },
+    {
+      "id": "A5E-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A student solves log₃(x−2)=2 and gets x=11. Is the answer reasonable?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a5e_l",
+      "hint_steps": [
+        "The argument is positive and the equation holds.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The argument is positive and the equation holds."
+        }
+      ]
+    },
+    {
+      "id": "A5E-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Is x=−2 valid for ln(x+1)=0?",
+      "answer_key": "no",
+      "diagnostic_tag": "a5e_l",
+      "hint_steps": [
+        "The value is outside the logarithm's domain.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The value is outside the logarithm's domain."
+        }
+      ]
+    },
+    {
+      "id": "A5E-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve log₁₀(x)+log₁₀(x−9)=1 and state the valid solution.",
+      "answer_key": "x=10",
+      "diagnostic_tag": "a5e_l",
+      "hint_steps": [
+        "The domain requires x>9, so only 10 is valid.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=10",
+          "explanation": "The domain requires x>9, so only 10 is valid."
+        }
+      ]
+    },
+    {
+      "id": "A5E-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A model gives t=log₂(−4). Is this a real-valued time?",
+      "answer_key": "no",
+      "diagnostic_tag": "a5e_g",
+      "hint_steps": [
+        "The argument must be positive, so no real time is represented.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The argument must be positive, so no real time is represented."
+        }
+      ]
+    },
+    {
+      "id": "A5E-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Does x=4 satisfy log₂(x)+log₂(x−2)=3?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a5e_g",
+      "hint_steps": [
+        "Both arguments are positive and the equality holds.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "Both arguments are positive and the equality holds."
+        }
+      ]
+    },
+    {
+      "id": "A5E-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A solution to log₅(x)=−1 is x=1/5. Is it valid?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a5e_g",
+      "hint_steps": [
+        "The argument is positive and log₅(1/5)=−1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The argument is positive and log₅(1/5)=−1."
+        }
+      ]
+    },
+    {
+      "id": "A5E-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Why must you test logarithmic candidates in the original equation?",
+      "answer_key": "to confirm the argument is positive and the equation is true",
+      "diagnostic_tag": "a5e_g",
+      "hint_steps": [
+        "Domain restrictions are part of the equation.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "to confirm the argument is positive and the equation is true",
+          "explanation": "Domain restrictions are part of the equation."
+        }
+      ]
+    },
+    {
+      "id": "A5E-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check the argument and both sides.",
+      "answer_key": "x−1=2>0; log₂2=1",
+      "diagnostic_tag": "a5e_p",
+      "hint_steps": [
+        "The candidate is in the domain and satisfies the equation.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x−1=2>0; log₂2=1",
+          "explanation": "The candidate is in the domain and satisfies the equation."
+        }
+      ]
+    },
+    {
+      "id": "A5E-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is log₃(0) defined as?",
+      "answer_key": "it is undefined",
+      "diagnostic_tag": "a5e_p",
+      "hint_steps": [
+        "The argument must be positive.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "it is undefined",
+          "explanation": "The argument must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A5E-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What domain must x satisfy?",
+      "answer_key": "1<x<5",
+      "diagnostic_tag": "a5e_p",
+      "hint_steps": [
+        "Equality of same-base logs gives x−1=5−x; x=3 is in the domain.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1<x<5",
+          "explanation": "Equality of same-base logs gives x−1=5−x; x=3 is in the domain."
+        }
+      ]
+    },
+    {
+      "id": "A5E-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Substitute into the argument and logarithm.",
+      "answer_key": "11−2=9; log₃9=2",
+      "diagnostic_tag": "a5e_p",
+      "hint_steps": [
+        "The argument is positive and the equation holds.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "11−2=9; log₃9=2",
+          "explanation": "The argument is positive and the equation holds."
+        }
+      ]
+    },
+    {
+      "id": "A5E-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Check the logarithm argument.",
+      "answer_key": "−2+1=−1≤0",
+      "diagnostic_tag": "a5e_p",
+      "hint_steps": [
+        "The value is outside the logarithm's domain.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−2+1=−1≤0",
+          "explanation": "The value is outside the logarithm's domain."
+        }
+      ]
+    },
+    {
+      "id": "A5E-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What candidates arise after combining logs?",
+      "answer_key": "x=10 or x=−1",
+      "diagnostic_tag": "a5e_m",
+      "hint_steps": [
+        "The domain requires x>9, so only 10 is valid.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=10 or x=−1",
+          "explanation": "The domain requires x>9, so only 10 is valid."
+        }
+      ]
+    },
+    {
+      "id": "A5E-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Can a real logarithm have a negative argument?",
+      "answer_key": "no",
+      "diagnostic_tag": "a5e_m",
+      "hint_steps": [
+        "The argument must be positive, so no real time is represented.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The argument must be positive, so no real time is represented."
+        }
+      ]
+    },
+    {
+      "id": "A5E-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Evaluate each logarithm.",
+      "answer_key": "2+1=3",
+      "diagnostic_tag": "a5e_m",
+      "hint_steps": [
+        "Both arguments are positive and the equality holds.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2+1=3",
+          "explanation": "Both arguments are positive and the equality holds."
+        }
+      ]
+    },
+    {
+      "id": "A5E-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Check by converting to exponential form.",
+      "answer_key": "5⁻¹=1/5",
+      "diagnostic_tag": "a5e_m",
+      "hint_steps": [
+        "The argument is positive and log₅(1/5)=−1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5⁻¹=1/5",
+          "explanation": "The argument is positive and log₅(1/5)=−1."
+        }
+      ]
+    },
+    {
+      "id": "A5E-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What can make an algebraic candidate invalid?",
+      "answer_key": "a nonpositive argument or a false original equality",
+      "diagnostic_tag": "a5e_m",
+      "hint_steps": [
+        "Domain restrictions are part of the equation.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "a nonpositive argument or a false original equality",
+          "explanation": "Domain restrictions are part of the equation."
+        }
+      ]
+    }
+  ]
+}

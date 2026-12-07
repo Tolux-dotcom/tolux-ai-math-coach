@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-3e-model-linear-inequality-systems",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.3E"
+  ],
+  "title": "Model Systems of Linear Inequalities",
+  "student_objective": "I can formulate a system of at least two linear inequalities in two variables from verbal constraints.",
+  "teacher_objective": "Assess learners' ability to formulate a system of at least two linear inequalities in two variables from verbal constraints.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A3E-D01",
+      "A3E-D02",
+      "A3E-D03"
+    ],
+    "guided_item_ids": [
+      "A3E-G01",
+      "A3E-G02",
+      "A3E-G03",
+      "A3E-G04"
+    ],
+    "independent_item_ids": [
+      "A3E-P01",
+      "A3E-P02",
+      "A3E-P03",
+      "A3E-P04",
+      "A3E-P05"
+    ],
+    "mastery_item_ids": [
+      "A3E-M01",
+      "A3E-M02",
+      "A3E-M03",
+      "A3E-M04",
+      "A3E-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A3E-C01",
+      "title": "Define variables and units",
+      "content": "State what x and y represent before translating conditions."
+    },
+    {
+      "id": "A3E-C02",
+      "title": "Translate limits",
+      "content": "At most means ≤, at least means ≥, and a strict limit uses < or >."
+    },
+    {
+      "id": "A3E-C03",
+      "title": "Combine constraints",
+      "content": "Each condition becomes an inequality; feasible choices must satisfy them all."
+    }
+  ],
+  "items": [
+    {
+      "id": "A3E-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A student buys x notebooks at $3 and y pens at $2, spending no more than $18. Write the budget inequality.",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3e_core_skill",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The phrase no more than translates to ≤."
+        }
+      ]
+    },
+    {
+      "id": "A3E-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "At least 8 items are selected from x apples and y oranges. Write the total inequality.",
+      "answer_key": "x+y≥8",
+      "diagnostic_tag": "a3e_core_skill",
+      "solution_steps": [
+        {
+          "equation": "x+y≥8",
+          "explanation": "At least 8 includes 8 and values above it."
+        }
+      ]
+    },
+    {
+      "id": "A3E-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "A garden has x rows of carrots and y rows of beans, with at most 12 rows total. Write the constraint.",
+      "answer_key": "x+y≤12",
+      "diagnostic_tag": "a3e_core_skill",
+      "solution_steps": [
+        {
+          "equation": "x+y≤12",
+          "explanation": "The feasible totals are no more than 12."
+        }
+      ]
+    },
+    {
+      "id": "A3E-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A club needs more than 20 volunteer hours from x adults at 3 hours each and y students at 2 hours each. Model it.",
+      "answer_key": "3x+2y>20",
+      "diagnostic_tag": "a3e_worked",
+      "solution_steps": [
+        {
+          "equation": "3x+2y>20",
+          "explanation": "More than excludes exactly 20."
+        }
+      ]
+    },
+    {
+      "id": "A3E-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A shop makes x small and y large boxes. It has at most 40 labor minutes; small takes 4 and large takes 6. Write the labor inequality.",
+      "answer_key": "4x+6y≤40",
+      "diagnostic_tag": "a3e_worked",
+      "solution_steps": [
+        {
+          "equation": "4x+6y≤40",
+          "explanation": "Each product's time is multiplied by its quantity."
+        }
+      ]
+    },
+    {
+      "id": "A3E-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A fundraiser sells x child and y adult tickets. No more than 100 tickets and revenue at least $900; prices are $8 and $12. Write both constraints.",
+      "answer_key": "x+y≤100; 8x+12y≥900",
+      "diagnostic_tag": "a3e_worked",
+      "solution_steps": [
+        {
+          "equation": "x+y≤100; 8x+12y≥900",
+          "explanation": "Ticket count is capped; revenue has a minimum."
+        }
+      ]
+    },
+    {
+      "id": "A3E-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A meal must have at least 30 grams protein; x servings give 8 g each, y servings give 5 g each. Model it.",
+      "answer_key": "8x+5y≥30",
+      "diagnostic_tag": "a3e_guided",
+      "hint_steps": [
+        "The inequality ensures the total reaches the minimum.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8x+5y≥30",
+          "explanation": "The inequality ensures the total reaches the minimum."
+        }
+      ]
+    },
+    {
+      "id": "A3E-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "A workshop has x adults and y teens. Capacity is 24 and at least 6 are teens. Write the two inequalities.",
+      "answer_key": "x+y≤24; y≥6",
+      "diagnostic_tag": "a3e_guided",
+      "hint_steps": [
+        "Translate each independent condition separately.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x+y≤24; y≥6",
+          "explanation": "Translate each independent condition separately."
+        }
+      ]
+    },
+    {
+      "id": "A3E-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A delivery van carries x small and y large packages. Weight capacity is 300 lb; weights are 8 lb and 15 lb. No more than 25 packages. Model both.",
+      "answer_key": "8x+15y≤300; x+y≤25",
+      "diagnostic_tag": "a3e_guided",
+      "hint_steps": [
+        "The weighted sum cannot exceed capacity.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8x+15y≤300; x+y≤25",
+          "explanation": "The weighted sum cannot exceed capacity."
+        }
+      ]
+    },
+    {
+      "id": "A3E-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A plan must produce at least 50 units using x of product A and y of B, where A earns 4 units and B earns 7. Write the output constraint.",
+      "answer_key": "4x+7y≥50",
+      "diagnostic_tag": "a3e_guided",
+      "hint_steps": [
+        "The total output must meet or exceed 50.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4x+7y≥50",
+          "explanation": "The total output must meet or exceed 50."
+        }
+      ]
+    },
+    {
+      "id": "A3E-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Why is the boundary included?",
+      "answer_key": "No more than includes 18.",
+      "diagnostic_tag": "a3e_reasoning",
+      "hint_steps": [
+        "The phrase no more than translates to ≤.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "No more than includes 18.",
+          "explanation": "The phrase no more than translates to ≤."
+        }
+      ]
+    },
+    {
+      "id": "A3E-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Which symbol matches at least?",
+      "answer_key": "≥",
+      "diagnostic_tag": "a3e_reasoning",
+      "hint_steps": [
+        "At least 8 includes 8 and values above it.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "≥",
+          "explanation": "At least 8 includes 8 and values above it."
+        }
+      ]
+    },
+    {
+      "id": "A3E-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What does the boundary represent?",
+      "answer_key": "Exactly 12 rows",
+      "diagnostic_tag": "a3e_reasoning",
+      "hint_steps": [
+        "The feasible totals are no more than 12.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "Exactly 12 rows",
+          "explanation": "The feasible totals are no more than 12."
+        }
+      ]
+    },
+    {
+      "id": "A3E-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Why is the inequality strict?",
+      "answer_key": "The requirement is more than 20.",
+      "diagnostic_tag": "a3e_reasoning",
+      "hint_steps": [
+        "More than excludes exactly 20.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "The requirement is more than 20.",
+          "explanation": "More than excludes exactly 20."
+        }
+      ]
+    },
+    {
+      "id": "A3E-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What does the left side measure?",
+      "answer_key": "total labor minutes",
+      "diagnostic_tag": "a3e_reasoning",
+      "hint_steps": [
+        "Each product's time is multiplied by its quantity.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "total labor minutes",
+          "explanation": "Each product's time is multiplied by its quantity."
+        }
+      ]
+    },
+    {
+      "id": "A3E-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which condition sets a maximum count?",
+      "answer_key": "x+y≤100",
+      "diagnostic_tag": "a3e_mastery",
+      "hint_steps": [
+        "Ticket count is capped; revenue has a minimum.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x+y≤100",
+          "explanation": "Ticket count is capped; revenue has a minimum."
+        }
+      ]
+    },
+    {
+      "id": "A3E-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "How do servings contribute to total protein?",
+      "answer_key": "multiply each serving count by grams per serving",
+      "diagnostic_tag": "a3e_mastery",
+      "hint_steps": [
+        "The inequality ensures the total reaches the minimum.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "multiply each serving count by grams per serving",
+          "explanation": "The inequality ensures the total reaches the minimum."
+        }
+      ]
+    },
+    {
+      "id": "A3E-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does each inequality limit?",
+      "answer_key": "total capacity and teen minimum",
+      "diagnostic_tag": "a3e_mastery",
+      "hint_steps": [
+        "Translate each independent condition separately.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "total capacity and teen minimum",
+          "explanation": "Translate each independent condition separately."
+        }
+      ]
+    },
+    {
+      "id": "A3E-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Which inequality limits weight?",
+      "answer_key": "8x+15y≤300",
+      "diagnostic_tag": "a3e_mastery",
+      "hint_steps": [
+        "The weighted sum cannot exceed capacity.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8x+15y≤300",
+          "explanation": "The weighted sum cannot exceed capacity."
+        }
+      ]
+    },
+    {
+      "id": "A3E-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does at least tell you?",
+      "answer_key": "use ≥",
+      "diagnostic_tag": "a3e_mastery",
+      "hint_steps": [
+        "The total output must meet or exceed 50.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "use ≥",
+          "explanation": "The total output must meet or exceed 50."
+        }
+      ]
+    }
+  ]
+}

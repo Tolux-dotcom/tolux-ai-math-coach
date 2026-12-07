@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6h-model-rational-equations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6H"
+  ],
+  "title": "Model Rational Equations",
+  "student_objective": "I can formulate rational equations to represent real-world situations involving rates, time, and proportional relationships.",
+  "teacher_objective": "Assess learners' ability to formulate rational equations to represent real-world situations involving rates, time, and proportional relationships.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6H-D01",
+      "A6H-D02",
+      "A6H-D03"
+    ],
+    "guided_item_ids": [
+      "A6H-G01",
+      "A6H-G02",
+      "A6H-G03",
+      "A6H-G04"
+    ],
+    "independent_item_ids": [
+      "A6H-P01",
+      "A6H-P02",
+      "A6H-P03",
+      "A6H-P04",
+      "A6H-P05"
+    ],
+    "mastery_item_ids": [
+      "A6H-M01",
+      "A6H-M02",
+      "A6H-M03",
+      "A6H-M04",
+      "A6H-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6H-C01",
+      "title": "Translate a rate",
+      "content": "Rate equals work or distance divided by time; combined work rates add."
+    },
+    {
+      "id": "A6H-C02",
+      "title": "Use reciprocal quantities",
+      "content": "When a variable is in a denominator, define its allowed values before forming the equation."
+    },
+    {
+      "id": "A6H-C03",
+      "title": "Keep the situation's units",
+      "content": "Check that both sides represent the same quantity, such as jobs, hours, miles, or concentration."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6H-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Worker A completes a job in 6 hours and B in 3 hours. If together they take t hours, write a rate equation.",
+      "answer_key": "1/6+1/3=1/t",
+      "diagnostic_tag": "a6h_d",
+      "solution_steps": [
+        {
+          "equation": "1/6+1/3=1/t",
+          "explanation": "The combined rates equal one job divided by the joint time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A car travels 120 miles at speed r miles per hour. Write an equation for travel time t.",
+      "answer_key": "t=120/r",
+      "diagnostic_tag": "a6h_d",
+      "solution_steps": [
+        {
+          "equation": "t=120/r",
+          "explanation": "Distance divided by positive speed gives time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "A tank is filled by a pipe in 4 hours and drained by another in 12 hours. If both operate, model the net fill rate as 1/t.",
+      "answer_key": "1/4−1/12=1/t",
+      "diagnostic_tag": "a6h_d",
+      "solution_steps": [
+        {
+          "equation": "1/4−1/12=1/t",
+          "explanation": "The net fill rate is fill rate minus drain rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Two printers together produce a job in t hours. One takes 5 hours and the other 7 hours. Write the model.",
+      "answer_key": "1/5+1/7=1/t",
+      "diagnostic_tag": "a6h_l",
+      "hint_steps": [
+        "Add production rates to equal the joint rate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1/5+1/7=1/t",
+          "explanation": "Add production rates to equal the joint rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A boat travels 30 miles with a current at x+3 mph and returns against it at x−3 mph. Write the total-time equation for 5 hours.",
+      "answer_key": "30/(x+3)+30/(x−3)=5",
+      "diagnostic_tag": "a6h_l",
+      "hint_steps": [
+        "Both speeds must be positive.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "30/(x+3)+30/(x−3)=5",
+          "explanation": "Both speeds must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A6H-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A 12-liter solution contains 2 liters of concentrate. After adding x liters of water, the concentration fraction is 1/10. Model it.",
+      "answer_key": "2/(12+x)=1/10",
+      "diagnostic_tag": "a6h_l",
+      "hint_steps": [
+        "Total volume grows while concentrate stays at 2 liters.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2/(12+x)=1/10",
+          "explanation": "Total volume grows while concentrate stays at 2 liters."
+        }
+      ]
+    },
+    {
+      "id": "A6H-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A cyclist travels 45 miles at an average speed v. Model the travel time t.",
+      "answer_key": "t=45/v",
+      "diagnostic_tag": "a6h_g",
+      "hint_steps": [
+        "A positive speed gives a positive time.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "t=45/v",
+          "explanation": "A positive speed gives a positive time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A team completes 1/3 of a job per hour together. One member works at 1/8 job per hour; the other rate is 1/x. Model the relationship.",
+      "answer_key": "1/8+1/x=1/3",
+      "diagnostic_tag": "a6h_g",
+      "hint_steps": [
+        "Add individual rates to get the team's rate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1/8+1/x=1/3",
+          "explanation": "Add individual rates to get the team's rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A rectangle has fixed area 48 square units, width w, and length l. Write a rational equation for length.",
+      "answer_key": "l=48/w",
+      "diagnostic_tag": "a6h_g",
+      "hint_steps": [
+        "The dimensions are positive and area equals length times width.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "l=48/w",
+          "explanation": "The dimensions are positive and area equals length times width."
+        }
+      ]
+    },
+    {
+      "id": "A6H-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A vehicle travels 100 miles at r mph and another 100 miles at r+10 mph. The total time is 3 hours. Model it.",
+      "answer_key": "100/r+100/(r+10)=3",
+      "diagnostic_tag": "a6h_g",
+      "hint_steps": [
+        "Both speeds are positive, and the model adds the two travel times.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "100/r+100/(r+10)=3",
+          "explanation": "Both speeds are positive, and the model adds the two travel times."
+        }
+      ]
+    },
+    {
+      "id": "A6H-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What does each term measure?",
+      "answer_key": "jobs completed per hour",
+      "diagnostic_tag": "a6h_p",
+      "hint_steps": [
+        "The combined rates equal one job divided by the joint time.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "jobs completed per hour",
+          "explanation": "The combined rates equal one job divided by the joint time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What values are excluded for r?",
+      "answer_key": "r>0",
+      "diagnostic_tag": "a6h_p",
+      "hint_steps": [
+        "Distance divided by positive speed gives time.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "r>0",
+          "explanation": "Distance divided by positive speed gives time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Why is one rate subtracted?",
+      "answer_key": "the drain removes water",
+      "diagnostic_tag": "a6h_p",
+      "hint_steps": [
+        "The net fill rate is fill rate minus drain rate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the drain removes water",
+          "explanation": "The net fill rate is fill rate minus drain rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What units are the rates measured in?",
+      "answer_key": "jobs per hour",
+      "diagnostic_tag": "a6h_p",
+      "hint_steps": [
+        "Add production rates to equal the joint rate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "jobs per hour",
+          "explanation": "Add production rates to equal the joint rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What restriction applies to x?",
+      "answer_key": "x>3",
+      "diagnostic_tag": "a6h_p",
+      "hint_steps": [
+        "Both speeds must be positive.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x>3",
+          "explanation": "Both speeds must be positive."
+        }
+      ]
+    },
+    {
+      "id": "A6H-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What does the numerator represent?",
+      "answer_key": "liters of concentrate",
+      "diagnostic_tag": "a6h_m",
+      "hint_steps": [
+        "Total volume grows while concentrate stays at 2 liters.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "liters of concentrate",
+          "explanation": "Total volume grows while concentrate stays at 2 liters."
+        }
+      ]
+    },
+    {
+      "id": "A6H-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the domain restriction?",
+      "answer_key": "v>0",
+      "diagnostic_tag": "a6h_m",
+      "hint_steps": [
+        "A positive speed gives a positive time.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "v>0",
+          "explanation": "A positive speed gives a positive time."
+        }
+      ]
+    },
+    {
+      "id": "A6H-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does 1/x represent?",
+      "answer_key": "the second member's hourly work rate",
+      "diagnostic_tag": "a6h_m",
+      "hint_steps": [
+        "Add individual rates to get the team's rate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the second member's hourly work rate",
+          "explanation": "Add individual rates to get the team's rate."
+        }
+      ]
+    },
+    {
+      "id": "A6H-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What restriction applies to width?",
+      "answer_key": "w>0",
+      "diagnostic_tag": "a6h_m",
+      "hint_steps": [
+        "The dimensions are positive and area equals length times width.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "w>0",
+          "explanation": "The dimensions are positive and area equals length times width."
+        }
+      ]
+    },
+    {
+      "id": "A6H-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What restrictions apply to r?",
+      "answer_key": "r>0",
+      "diagnostic_tag": "a6h_m",
+      "hint_steps": [
+        "Both speeds are positive, and the model adds the two travel times.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "r>0",
+          "explanation": "Both speeds are positive, and the model adds the two travel times."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7i-domain-and-range-notation",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7I"
+  ],
+  "title": "Write Domain and Range in Multiple Notations",
+  "student_objective": "I can express the domain and range of functions using interval notation, inequalities, and set notation.",
+  "teacher_objective": "Assess learners' ability to express the domain and range of functions using interval notation, inequalities, and set notation.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7I-D01",
+      "A7I-D02",
+      "A7I-D03"
+    ],
+    "guided_item_ids": [
+      "A7I-G01",
+      "A7I-G02",
+      "A7I-G03",
+      "A7I-G04"
+    ],
+    "independent_item_ids": [
+      "A7I-P01",
+      "A7I-P02",
+      "A7I-P03",
+      "A7I-P04",
+      "A7I-P05"
+    ],
+    "mastery_item_ids": [
+      "A7I-M01",
+      "A7I-M02",
+      "A7I-M03",
+      "A7I-M04",
+      "A7I-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7I-C01",
+      "title": "Domain describes inputs",
+      "content": "Use the function's rule to identify inputs that are allowed."
+    },
+    {
+      "id": "A7I-C02",
+      "title": "Range describes outputs",
+      "content": "Determine which y-values the function can produce, including restrictions from shape or asymptotes."
+    },
+    {
+      "id": "A7I-C03",
+      "title": "Translate notation carefully",
+      "content": "Intervals, inequalities, and set-builder notation can describe the same set in different forms."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7I-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=2x+1, write the domain and range in interval notation.",
+      "answer_key": "domain (−∞,∞); range (−∞,∞)",
+      "diagnostic_tag": "a7i_d",
+      "solution_steps": [
+        {
+          "equation": "domain (−∞,∞); range (−∞,∞)",
+          "explanation": "A nonconstant linear function accepts and produces every real value."
+        }
+      ]
+    },
+    {
+      "id": "A7I-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For f(x)=√(x−4), write domain and range in interval notation.",
+      "answer_key": "domain [4,∞); range [0,∞)",
+      "diagnostic_tag": "a7i_d",
+      "solution_steps": [
+        {
+          "equation": "domain [4,∞); range [0,∞)",
+          "explanation": "The radicand must be nonnegative."
+        }
+      ]
+    },
+    {
+      "id": "A7I-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=x², write the range in inequality and set notation.",
+      "answer_key": "y≥0; {y∈R | y≥0}",
+      "diagnostic_tag": "a7i_d",
+      "solution_steps": [
+        {
+          "equation": "y≥0; {y∈R | y≥0}",
+          "explanation": "A square is never negative."
+        }
+      ]
+    },
+    {
+      "id": "A7I-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "For f(x)=1/(x−2), write domain and range as sets.",
+      "answer_key": "domain {x∈R | x≠2}; range {y∈R | y≠0}",
+      "diagnostic_tag": "a7i_l",
+      "hint_steps": [
+        "The denominator excludes x=2, and a reciprocal cannot equal zero.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "domain {x∈R | x≠2}; range {y∈R | y≠0}",
+          "explanation": "The denominator excludes x=2, and a reciprocal cannot equal zero."
+        }
+      ]
+    },
+    {
+      "id": "A7I-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=−x²+3, write the range in interval notation.",
+      "answer_key": "(−∞,3]",
+      "diagnostic_tag": "a7i_l",
+      "hint_steps": [
+        "The downward parabola has maximum 3.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−∞,3]",
+          "explanation": "The downward parabola has maximum 3."
+        }
+      ]
+    },
+    {
+      "id": "A7I-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=|x+1|−2, write the range in interval and inequality notation.",
+      "answer_key": "[−2,∞); y≥−2",
+      "diagnostic_tag": "a7i_l",
+      "hint_steps": [
+        "The vertex is (−1,−2) and the graph opens upward.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "[−2,∞); y≥−2",
+          "explanation": "The vertex is (−1,−2) and the graph opens upward."
+        }
+      ]
+    },
+    {
+      "id": "A7I-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=2ˣ, write the domain in set notation and range in inequality notation.",
+      "answer_key": "domain {x∈R}; range y>0",
+      "diagnostic_tag": "a7i_g",
+      "hint_steps": [
+        "The exponential has all real inputs but positive outputs.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "domain {x∈R}; range y>0",
+          "explanation": "The exponential has all real inputs but positive outputs."
+        }
+      ]
+    },
+    {
+      "id": "A7I-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=log₂x, write domain and range in interval notation.",
+      "answer_key": "domain (0,∞); range (−∞,∞)",
+      "diagnostic_tag": "a7i_g",
+      "hint_steps": [
+        "A logarithm requires a positive argument.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "domain (0,∞); range (−∞,∞)",
+          "explanation": "A logarithm requires a positive argument."
+        }
+      ]
+    },
+    {
+      "id": "A7I-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=x³, write domain and range in set notation.",
+      "answer_key": "domain {x∈R}; range {y∈R}",
+      "diagnostic_tag": "a7i_g",
+      "hint_steps": [
+        "Its inputs and outputs span all real numbers.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "domain {x∈R}; range {y∈R}",
+          "explanation": "Its inputs and outputs span all real numbers."
+        }
+      ]
+    },
+    {
+      "id": "A7I-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For f(x)=√x+1, write the range as interval and set notation.",
+      "answer_key": "[1,∞); {y∈R | y≥1}",
+      "diagnostic_tag": "a7i_g",
+      "hint_steps": [
+        "The square root is defined for x≥0 and has minimum output 1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "[1,∞); {y∈R | y≥1}",
+          "explanation": "The square root is defined for x≥0 and has minimum output 1."
+        }
+      ]
+    },
+    {
+      "id": "A7I-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "How can the domain be written as an inequality?",
+      "answer_key": "−∞<x<∞",
+      "diagnostic_tag": "a7i_p",
+      "hint_steps": [
+        "A nonconstant linear function accepts and produces every real value.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−∞<x<∞",
+          "explanation": "A nonconstant linear function accepts and produces every real value."
+        }
+      ]
+    },
+    {
+      "id": "A7I-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Write the domain as an inequality.",
+      "answer_key": "x≥4",
+      "diagnostic_tag": "a7i_p",
+      "hint_steps": [
+        "The radicand must be nonnegative.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x≥4",
+          "explanation": "The radicand must be nonnegative."
+        }
+      ]
+    },
+    {
+      "id": "A7I-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the minimum output?",
+      "answer_key": "0",
+      "diagnostic_tag": "a7i_p",
+      "hint_steps": [
+        "A square is never negative.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "0",
+          "explanation": "A square is never negative."
+        }
+      ]
+    },
+    {
+      "id": "A7I-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Write the domain in interval notation.",
+      "answer_key": "(−∞,2)∪(2,∞)",
+      "diagnostic_tag": "a7i_p",
+      "hint_steps": [
+        "The denominator excludes x=2, and a reciprocal cannot equal zero.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(−∞,2)∪(2,∞)",
+          "explanation": "The denominator excludes x=2, and a reciprocal cannot equal zero."
+        }
+      ]
+    },
+    {
+      "id": "A7I-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Write the range as an inequality.",
+      "answer_key": "y≤3",
+      "diagnostic_tag": "a7i_p",
+      "hint_steps": [
+        "The downward parabola has maximum 3.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y≤3",
+          "explanation": "The downward parabola has maximum 3."
+        }
+      ]
+    },
+    {
+      "id": "A7I-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the minimum output?",
+      "answer_key": "−2",
+      "diagnostic_tag": "a7i_m",
+      "hint_steps": [
+        "The vertex is (−1,−2) and the graph opens upward.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−2",
+          "explanation": "The vertex is (−1,−2) and the graph opens upward."
+        }
+      ]
+    },
+    {
+      "id": "A7I-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Why is the range positive?",
+      "answer_key": "every power of 2 is positive",
+      "diagnostic_tag": "a7i_m",
+      "hint_steps": [
+        "The exponential has all real inputs but positive outputs.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "every power of 2 is positive",
+          "explanation": "The exponential has all real inputs but positive outputs."
+        }
+      ]
+    },
+    {
+      "id": "A7I-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Write its domain as an inequality.",
+      "answer_key": "x>0",
+      "diagnostic_tag": "a7i_m",
+      "hint_steps": [
+        "A logarithm requires a positive argument.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x>0",
+          "explanation": "A logarithm requires a positive argument."
+        }
+      ]
+    },
+    {
+      "id": "A7I-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Does the cube function have a minimum or maximum over all reals?",
+      "answer_key": "no",
+      "diagnostic_tag": "a7i_m",
+      "hint_steps": [
+        "Its inputs and outputs span all real numbers.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "Its inputs and outputs span all real numbers."
+        }
+      ]
+    },
+    {
+      "id": "A7I-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the domain in interval notation?",
+      "answer_key": "[0,∞)",
+      "diagnostic_tag": "a7i_m",
+      "hint_steps": [
+        "The square root is defined for x≥0 and has minimum output 1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "[0,∞)",
+          "explanation": "The square root is defined for x≥0 and has minimum output 1."
+        }
+      ]
+    }
+  ]
+}

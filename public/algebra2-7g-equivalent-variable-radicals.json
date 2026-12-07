@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7g-equivalent-variable-radicals",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7G"
+  ],
+  "title": "Rewrite Variable Radicals Equivalently",
+  "student_objective": "I can rewrite radical expressions containing variables in equivalent forms while respecting principal roots and domain conditions.",
+  "teacher_objective": "Assess learners' ability to rewrite radical expressions containing variables in equivalent forms while respecting principal roots and domain conditions.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7G-D01",
+      "A7G-D02",
+      "A7G-D03"
+    ],
+    "guided_item_ids": [
+      "A7G-G01",
+      "A7G-G02",
+      "A7G-G03",
+      "A7G-G04"
+    ],
+    "independent_item_ids": [
+      "A7G-P01",
+      "A7G-P02",
+      "A7G-P03",
+      "A7G-P04",
+      "A7G-P05"
+    ],
+    "mastery_item_ids": [
+      "A7G-M01",
+      "A7G-M02",
+      "A7G-M03",
+      "A7G-M04",
+      "A7G-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7G-C01",
+      "title": "Even roots are nonnegative",
+      "content": "For real x, √(x²)=|x| and ⁴√(x⁴)=|x|."
+    },
+    {
+      "id": "A7G-C02",
+      "title": "Odd roots preserve signs",
+      "content": "∛(x³)=x for every real x."
+    },
+    {
+      "id": "A7G-C03",
+      "title": "Use assumptions explicitly",
+      "content": "An even-root expression may simplify further when the variable is stated to be nonnegative."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7G-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite √(x²) for real x.",
+      "answer_key": "|x|",
+      "diagnostic_tag": "a7g_d",
+      "solution_steps": [
+        {
+          "equation": "|x|",
+          "explanation": "Both positive and negative x produce a nonnegative result."
+        }
+      ]
+    },
+    {
+      "id": "A7G-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Rewrite ∛(x³).",
+      "answer_key": "x",
+      "diagnostic_tag": "a7g_d",
+      "solution_steps": [
+        {
+          "equation": "x",
+          "explanation": "Cube root is defined for every real number and preserves sign."
+        }
+      ]
+    },
+    {
+      "id": "A7G-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite ⁴√(x⁴) for real x.",
+      "answer_key": "|x|",
+      "diagnostic_tag": "a7g_d",
+      "solution_steps": [
+        {
+          "equation": "|x|",
+          "explanation": "It cannot equal a negative x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Rewrite √(x⁶).",
+      "answer_key": "|x³|",
+      "diagnostic_tag": "a7g_l",
+      "hint_steps": [
+        "The principal root gives the absolute value of x³.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "|x³|",
+          "explanation": "The principal root gives the absolute value of x³."
+        }
+      ]
+    },
+    {
+      "id": "A7G-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "If x≥0, simplify √(x²).",
+      "answer_key": "x",
+      "diagnostic_tag": "a7g_l",
+      "hint_steps": [
+        "For x≥0, |x|=x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x",
+          "explanation": "For x≥0, |x|=x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "If x<0, simplify √(x²).",
+      "answer_key": "−x",
+      "diagnostic_tag": "a7g_l",
+      "hint_steps": [
+        "The principal square root equals |x|.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−x",
+          "explanation": "The principal square root equals |x|."
+        }
+      ]
+    },
+    {
+      "id": "A7G-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite ∛(8x³).",
+      "answer_key": "2x",
+      "diagnostic_tag": "a7g_g",
+      "hint_steps": [
+        "Odd roots preserve the sign of x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x",
+          "explanation": "Odd roots preserve the sign of x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite ⁴√(16x⁴).",
+      "answer_key": "2|x|",
+      "diagnostic_tag": "a7g_g",
+      "hint_steps": [
+        "√[4](x⁴)=|x| for any real x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2|x|",
+          "explanation": "√[4](x⁴)=|x| for any real x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite ∛(x²) using a rational exponent.",
+      "answer_key": "x^(2/3)",
+      "diagnostic_tag": "a7g_g",
+      "hint_steps": [
+        "The numerator 2 indicates the square.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x^(2/3)",
+          "explanation": "The numerator 2 indicates the square."
+        }
+      ]
+    },
+    {
+      "id": "A7G-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Rewrite √[3]{27x³} and verify it for negative x.",
+      "answer_key": "3x",
+      "diagnostic_tag": "a7g_g",
+      "hint_steps": [
+        "∛27=3 and ∛(x³)=x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3x",
+          "explanation": "∛27=3 and ∛(x³)=x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Why is the absolute value needed?",
+      "answer_key": "the principal square root is nonnegative",
+      "diagnostic_tag": "a7g_p",
+      "hint_steps": [
+        "Both positive and negative x produce a nonnegative result.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the principal square root is nonnegative",
+          "explanation": "Both positive and negative x produce a nonnegative result."
+        }
+      ]
+    },
+    {
+      "id": "A7G-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Does x need to be nonnegative?",
+      "answer_key": "no",
+      "diagnostic_tag": "a7g_p",
+      "hint_steps": [
+        "Cube root is defined for every real number and preserves sign.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "Cube root is defined for every real number and preserves sign."
+        }
+      ]
+    },
+    {
+      "id": "A7G-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the output sign of a principal fourth root?",
+      "answer_key": "nonnegative",
+      "diagnostic_tag": "a7g_p",
+      "hint_steps": [
+        "It cannot equal a negative x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "nonnegative",
+          "explanation": "It cannot equal a negative x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What expression is squared under the radical?",
+      "answer_key": "(x³)²",
+      "diagnostic_tag": "a7g_p",
+      "hint_steps": [
+        "The principal root gives the absolute value of x³.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x³)²",
+          "explanation": "The principal root gives the absolute value of x³."
+        }
+      ]
+    },
+    {
+      "id": "A7G-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What assumption allows removing the absolute value?",
+      "answer_key": "x is nonnegative",
+      "diagnostic_tag": "a7g_p",
+      "hint_steps": [
+        "For x≥0, |x|=x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x is nonnegative",
+          "explanation": "For x≥0, |x|=x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Why is −x positive?",
+      "answer_key": "x is negative",
+      "diagnostic_tag": "a7g_m",
+      "hint_steps": [
+        "The principal square root equals |x|.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x is negative",
+          "explanation": "The principal square root equals |x|."
+        }
+      ]
+    },
+    {
+      "id": "A7G-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What factors can be taken outside the cube root?",
+      "answer_key": "∛8=2 and ∛(x³)=x",
+      "diagnostic_tag": "a7g_m",
+      "hint_steps": [
+        "Odd roots preserve the sign of x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "∛8=2 and ∛(x³)=x",
+          "explanation": "Odd roots preserve the sign of x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Why does |x| remain?",
+      "answer_key": "the fourth root is an even root",
+      "diagnostic_tag": "a7g_m",
+      "hint_steps": [
+        "√[4](x⁴)=|x| for any real x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the fourth root is an even root",
+          "explanation": "√[4](x⁴)=|x| for any real x."
+        }
+      ]
+    },
+    {
+      "id": "A7G-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does the denominator 3 indicate?",
+      "answer_key": "cube root",
+      "diagnostic_tag": "a7g_m",
+      "hint_steps": [
+        "The numerator 2 indicates the square.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "cube root",
+          "explanation": "The numerator 2 indicates the square."
+        }
+      ]
+    },
+    {
+      "id": "A7G-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Why is the result still valid when x<0?",
+      "answer_key": "cube roots preserve negative signs",
+      "diagnostic_tag": "a7g_m",
+      "hint_steps": [
+        "∛27=3 and ∛(x³)=x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "cube roots preserve negative signs",
+          "explanation": "∛27=3 and ∛(x³)=x."
+        }
+      ]
+    }
+  ]
+}

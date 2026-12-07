@@ -1,0 +1,53 @@
+{
+  "module_id": "alg2-3a-model-three-variable-and-nonlinear-systems",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": ["A.3A"],
+  "title": "Model Three-Variable and Linear–Quadratic Systems",
+  "student_objective": "I can translate conditions in a situation into a system of three linear equations in three variables or a system with one linear and one quadratic equation.",
+  "teacher_objective": "Check variable definitions, units, equation translation, and whether each equation represents a distinct stated condition.",
+  "mastery_policy": {"threshold_percent": 80, "minimum_mastery_items": 5, "critical_misconceptions_allowed": 0, "requires_explanation_item": false, "recheck_after_remediation_items": 2},
+  "lesson_settings": {
+    "diagnostic_item_ids": ["A3A-D01", "A3A-D02", "A3A-D03"],
+    "guided_item_ids": ["A3A-G01", "A3A-G02", "A3A-G03", "A3A-G04"],
+    "independent_item_ids": ["A3A-P01", "A3A-P02", "A3A-P03", "A3A-P04", "A3A-P05"],
+    "mastery_item_ids": ["A3A-M01", "A3A-M02", "A3A-M03", "A3A-M04", "A3A-M05"],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {"step": 1, "type": "prerequisite_diagnostic", "label": "Equation modeling readiness"},
+    {"step": 2, "type": "concept", "label": "Represent each condition"},
+    {"step": 3, "type": "worked_examples", "label": "Build systems from a situation"},
+    {"step": 4, "type": "guided_practice", "label": "Translate conditions with Tolux"},
+    {"step": 5, "type": "independent_practice", "label": "Write the system"},
+    {"step": 6, "type": "mastery_check", "label": "Check what you know"},
+    {"step": 7, "type": "remediation_or_complete", "label": "Review or move ahead"}
+  ],
+  "concept_cards": [
+    {"id":"A3A-C01","title":"Name the unknowns","content":"Define a variable for each unknown quantity and state what it measures. Keep units consistent throughout the system."},
+    {"id":"A3A-C02","title":"One equation per condition","content":"Translate each independent relationship into an equation. A system models the situation only when the equations preserve all the stated conditions."},
+    {"id":"A3A-C03","title":"Choose the equation type","content":"Three quantities linked by three linear relationships use three variables and three linear equations. A linear–quadratic situation has one linear relationship and one quadratic relationship in two variables."}
+  ],
+  "items": [
+    {"id":"A3A-D01","type":"diagnostic","difficulty":"Foundational","prompt":"A total of 18 tickets were sold. If adult tickets are a and student tickets are s, write an equation for the total.","answer_key":"a+s=18","accepted_answers":["s+a=18"],"diagnostic_tag":"translate_total"},
+    {"id":"A3A-D02","type":"diagnostic","difficulty":"Foundational","prompt":"If x is the number of adult tickets and each costs $12, what expression gives the adult-ticket revenue?","answer_key":"12x","diagnostic_tag":"variable_times_rate"},
+    {"id":"A3A-D03","type":"diagnostic","difficulty":"Grade-level","prompt":"Which equation is quadratic: x+y=8 or y=x²−4?","answer_key":"y=x²−4","diagnostic_tag":"recognize_quadratic"},
+    {"id":"A3A-L01","type":"worked_example","difficulty":"Grade-level","prompt":"Three numbers x, y, and z have sum 12. The first is 2 more than the second. The third is 3 times the second. Write a system that models the conditions.","answer_key":"x+y+z=12; x−y=2; z=3y","accepted_answers":["x+y+z=12, x-y=2, z=3y"],"solution_steps":[{"equation":"x+y+z=12","explanation":"Translate the total of all three numbers."},{"equation":"x=y+2, or x−y=2","explanation":"The first number is 2 more than the second."},{"equation":"z=3y","explanation":"The third number is three times the second."}]},
+    {"id":"A3A-L02","type":"worked_example","difficulty":"Grade-level","prompt":"A rectangle has width x and length y. Its perimeter is 26, and its area is 40. Write the system; do not solve it.","answer_key":"2x+2y=26; xy=40","accepted_answers":["2x+2y=26 and xy=40","2(x+y)=26; xy=40"],"solution_steps":[{"equation":"2x+2y=26","explanation":"Perimeter uses two widths and two lengths, so this relationship is linear."},{"equation":"xy=40","explanation":"Area is width times length, a quadratic relationship in the variables."}]},
+    {"id":"A3A-L03","type":"worked_example","difficulty":"Challenging","prompt":"A ball's height h feet after t seconds is h=−16t²+48t+5. It is also at a height of 21 feet. Write a system that represents the height model and the stated height.","answer_key":"h=−16t²+48t+5; h=21","accepted_answers":["-16t²+48t+5=21","h=-16t^2+48t+5, h=21"],"solution_steps":[{"equation":"h=−16t²+48t+5","explanation":"Use the quadratic height model."},{"equation":"h=21","explanation":"Represent the specified height as a horizontal line."}]},
+    {"id":"A3A-G01","type":"guided_practice","difficulty":"Foundational","prompt":"Tickets cost $8 for students and $14 for adults. If s and a are the numbers sold and total revenue is $180, write the revenue equation.","answer_key":"8s+14a=180","solution_steps":[{"equation":"8s","explanation":"Student revenue is price times quantity."},{"equation":"14a","explanation":"Adult revenue is price times quantity."},{"equation":"8s+14a=180","explanation":"Add the two revenue amounts to get the total."}]},
+    {"id":"A3A-G02","type":"guided_practice","difficulty":"Grade-level","prompt":"For the ticket situation, 20 tickets were sold in total. Write the second equation.","answer_key":"s+a=20","accepted_answers":["a+s=20"],"solution_steps":[{"equation":"s+a=20","explanation":"Add the student and adult ticket counts."}]},
+    {"id":"A3A-G03","type":"guided_practice","difficulty":"Grade-level","prompt":"Three numbers x, y, z have sum 20. Write an equation for their sum.","answer_key":"x+y+z=20","solution_steps":[{"equation":"x+y+z=20","explanation":"Add the three quantities and set the sum equal to 20."}]},
+    {"id":"A3A-G04","type":"guided_practice","difficulty":"Challenging","prompt":"A ball's height is h=−16t²+32t+4. Write an equation for the time when it reaches 20 feet.","answer_key":"−16t²+32t+4=20","accepted_answers":["-16t^2+32t+4=20","h=20"],"solution_steps":[{"equation":"h=20","explanation":"Set the height to the target value."},{"equation":"−16t²+32t+4=20","explanation":"Substitute the height model for h."}]},
+    {"id":"A3A-P01","type":"independent_practice","difficulty":"Foundational","prompt":"Three quantities x, y, z have sum 30. Write an equation for their total.","answer_key":"x+y+z=30","solution_steps":[{"equation":"x+y+z=30","explanation":"Represent the sum of all three quantities."}]},
+    {"id":"A3A-P02","type":"independent_practice","difficulty":"Grade-level","prompt":"In a fundraiser, child tickets cost $5, adult tickets cost $12, 24 tickets were sold, and revenue was $198. Let c and a be the ticket counts. Write a system for the two conditions.","answer_key":"c+a=24; 5c+12a=198","accepted_answers":["c+a=24 and 5c+12a=198","a+c=24; 12a+5c=198"],"solution_steps":[{"equation":"c+a=24","explanation":"This is the total number of tickets."},{"equation":"5c+12a=198","explanation":"This is the total revenue."}]},
+    {"id":"A3A-P03","type":"independent_practice","difficulty":"Grade-level","prompt":"Three numbers x,y,z have sum 17; x is 1 less than z; y is twice x. Write all three equations.","answer_key":"x+y+z=17; x=z−1; y=2x","accepted_answers":["x+y+z=17, x=z-1, y=2x"],"solution_steps":[{"equation":"x+y+z=17","explanation":"Translate the sum."},{"equation":"x=z−1","explanation":"Translate 1 less than z."},{"equation":"y=2x","explanation":"Translate twice x."}]},
+    {"id":"A3A-P04","type":"independent_practice","difficulty":"Challenging","prompt":"A rectangle has perimeter 34 and area 60. Let x be width and y be length. Write a linear–quadratic system.","answer_key":"2x+2y=34; xy=60","accepted_answers":["2(x+y)=34 and xy=60"],"solution_steps":[{"equation":"2x+2y=34","explanation":"The perimeter relationship is linear."},{"equation":"xy=60","explanation":"The area relationship is quadratic."}]},
+    {"id":"A3A-P05","type":"independent_practice","difficulty":"Challenging","prompt":"A projectile is modeled by h=−16t²+64t+6. Write a system to model when it is 54 feet high.","answer_key":"h=−16t²+64t+6; h=54","accepted_answers":["-16t²+64t+6=54","−16t^2+64t+6=54"],"solution_steps":[{"equation":"h=−16t²+64t+6","explanation":"Use the quadratic model."},{"equation":"h=54","explanation":"The target height is the second relationship."}]},
+    {"id":"A3A-M01","type":"mastery_check","difficulty":"Foundational","prompt":"Three values p, q, r have a total of 25. Write the total equation.","answer_key":"p+q+r=25","solution_steps":[{"equation":"p+q+r=25","explanation":"Add the three values."}]},
+    {"id":"A3A-M02","type":"mastery_check","difficulty":"Grade-level","prompt":"A theater sells x balcony seats at $9 and y floor seats at $15. It sells 40 seats for $480 total. Write a system.","answer_key":"x+y=40; 9x+15y=480","accepted_answers":["x+y=40 and 9x+15y=480","y+x=40; 15y+9x=480"],"solution_steps":[{"equation":"x+y=40","explanation":"Represent the number of seats sold."},{"equation":"9x+15y=480","explanation":"Represent the total ticket revenue."}]},
+    {"id":"A3A-M03","type":"mastery_check","difficulty":"Grade-level","prompt":"Three numbers x,y,z have sum 9; y is 3 more than x; z is twice y. Write a three-equation system.","answer_key":"x+y+z=9; y=x+3; z=2y","accepted_answers":["x+y+z=9, y=x+3, z=2y"],"solution_steps":[{"equation":"x+y+z=9","explanation":"Translate the sum condition."},{"equation":"y=x+3","explanation":"Translate 3 more than x."},{"equation":"z=2y","explanation":"Translate twice y."}]},
+    {"id":"A3A-M04","type":"mastery_check","difficulty":"Challenging","prompt":"A rectangle has length y, width x, perimeter 38, and area 84. Write a system that models its dimensions.","answer_key":"2x+2y=38; xy=84","accepted_answers":["2(x+y)=38 and xy=84"],"solution_steps":[{"equation":"2x+2y=38","explanation":"The perimeter equation is linear."},{"equation":"xy=84","explanation":"The area equation is quadratic."}]},
+    {"id":"A3A-M05","type":"mastery_check","difficulty":"Challenging","prompt":"A ball has height h=−16t²+40t+3. Write an equation to find when it reaches 19 feet.","answer_key":"−16t²+40t+3=19","accepted_answers":["-16t^2+40t+3=19","h=19 with h=-16t²+40t+3"],"solution_steps":[{"equation":"h=19","explanation":"Set height equal to 19 feet."},{"equation":"−16t²+40t+3=19","explanation":"Replace h with the height model."}]}
+  ]
+}

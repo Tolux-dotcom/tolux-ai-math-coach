@@ -16,12 +16,13 @@ test('browser and server validate sessions against the same Supabase project', (
   assert.doesNotMatch(server, /supabaseAdmin\.auth\.getUser\(token\)/);
 });
 
-test('static launch page identifies the product as Algebra 1A and Algebra 1B before JavaScript runs', () => {
+test('static launch page keeps Algebra 1A and 1B and links the Algebra 2 course before JavaScript runs', () => {
   assert.match(index, /Algebra 1A/);
   assert.match(index, /Modules 1–27/);
   assert.match(index, /Algebra 1B/);
   assert.match(index, /Modules 28–49/);
-  assert.doesNotMatch(index, /Algebra 2/);
+  assert.match(index, /Algebra 2 is ready/);
+  assert.match(index, /href="\/algebra2\.html">Open Algebra 2/);
 });
 
 test('public site has an explicit crawler policy', () => {

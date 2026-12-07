@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6j-check-rational-solutions",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6J"
+  ],
+  "title": "Check Rational Solutions",
+  "student_objective": "I can judge whether a solution to a rational equation is reasonable by checking the original equation, excluded values, and context.",
+  "teacher_objective": "Assess learners' ability to judge whether a solution to a rational equation is reasonable by checking the original equation, excluded values, and context.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6J-D01",
+      "A6J-D02",
+      "A6J-D03"
+    ],
+    "guided_item_ids": [
+      "A6J-G01",
+      "A6J-G02",
+      "A6J-G03",
+      "A6J-G04"
+    ],
+    "independent_item_ids": [
+      "A6J-P01",
+      "A6J-P02",
+      "A6J-P03",
+      "A6J-P04",
+      "A6J-P05"
+    ],
+    "mastery_item_ids": [
+      "A6J-M01",
+      "A6J-M02",
+      "A6J-M03",
+      "A6J-M04",
+      "A6J-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6J-C01",
+      "title": "Denominators cannot be zero",
+      "content": "A candidate that makes an original denominator zero is never a solution."
+    },
+    {
+      "id": "A6J-C02",
+      "title": "Check the original equation",
+      "content": "Clearing denominators may produce a candidate that does not satisfy the starting equation."
+    },
+    {
+      "id": "A6J-C03",
+      "title": "Apply real-world limits",
+      "content": "Time, speed, length, and counts must make sense in the stated situation."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6J-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Does x=1 solve (x²−1)/(x−1)=2?",
+      "answer_key": "no; x=1 is excluded",
+      "diagnostic_tag": "a6j_d",
+      "solution_steps": [
+        {
+          "equation": "no; x=1 is excluded",
+          "explanation": "The original expression is undefined, even though cancellation suggests a candidate."
+        }
+      ]
+    },
+    {
+      "id": "A6J-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A rate model gives travel time t=−2 hours. Is this reasonable?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_d",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "A negative travel time is outside the context."
+        }
+      ]
+    },
+    {
+      "id": "A6J-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Does x=2 solve 1/(x−2)=3?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_d",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The expression is undefined at that candidate."
+        }
+      ]
+    },
+    {
+      "id": "A6J-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A work-rate equation yields x=−4 hours for an individual job. Is it reasonable?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_l",
+      "hint_steps": [
+        "The algebraic candidate fails the contextual restriction.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The algebraic candidate fails the contextual restriction."
+        }
+      ]
+    },
+    {
+      "id": "A6J-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Does x=2 satisfy (x+1)/x=3/2?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a6j_l",
+      "hint_steps": [
+        "The denominator is nonzero and the equality holds.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "The denominator is nonzero and the equality holds."
+        }
+      ]
+    },
+    {
+      "id": "A6J-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A rational equation has candidates x=0 and x=5, but x=0 was an original denominator restriction. Which is valid?",
+      "answer_key": "x=5 only",
+      "diagnostic_tag": "a6j_l",
+      "hint_steps": [
+        "Check domain restrictions before accepting algebraic roots.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=5 only",
+          "explanation": "Check domain restrictions before accepting algebraic roots."
+        }
+      ]
+    },
+    {
+      "id": "A6J-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For a mixture model, x is liters of water added. Is x=−3 physically reasonable?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_g",
+      "hint_steps": [
+        "The context requires a nonnegative amount.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The context requires a nonnegative amount."
+        }
+      ]
+    },
+    {
+      "id": "A6J-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Does x=−1 solve 1/(x+1)=2?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_g",
+      "hint_steps": [
+        "The proposed value is not in the domain.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The proposed value is not in the domain."
+        }
+      ]
+    },
+    {
+      "id": "A6J-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A speed model gives r=0 mph in a denominator 60/r. Is the value allowed?",
+      "answer_key": "no",
+      "diagnostic_tag": "a6j_g",
+      "hint_steps": [
+        "Zero speed cannot be substituted into the rational model.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "Zero speed cannot be substituted into the rational model."
+        }
+      ]
+    },
+    {
+      "id": "A6J-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "What must be checked before reporting a rational-equation solution?",
+      "answer_key": "substitute it into the original equation and confirm it is not excluded",
+      "diagnostic_tag": "a6j_g",
+      "hint_steps": [
+        "Both algebraic validity and contextual reasonableness matter.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "substitute it into the original equation and confirm it is not excluded",
+          "explanation": "Both algebraic validity and contextual reasonableness matter."
+        }
+      ]
+    },
+    {
+      "id": "A6J-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What happens to the denominator at x=1?",
+      "answer_key": "x−1=0",
+      "diagnostic_tag": "a6j_p",
+      "hint_steps": [
+        "The original expression is undefined, even though cancellation suggests a candidate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x−1=0",
+          "explanation": "The original expression is undefined, even though cancellation suggests a candidate."
+        }
+      ]
+    },
+    {
+      "id": "A6J-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What restriction applies to elapsed time?",
+      "answer_key": "t≥0",
+      "diagnostic_tag": "a6j_p",
+      "hint_steps": [
+        "A negative travel time is outside the context.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "t≥0",
+          "explanation": "A negative travel time is outside the context."
+        }
+      ]
+    },
+    {
+      "id": "A6J-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the denominator at x=2?",
+      "answer_key": "zero",
+      "diagnostic_tag": "a6j_p",
+      "hint_steps": [
+        "The expression is undefined at that candidate.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "zero",
+          "explanation": "The expression is undefined at that candidate."
+        }
+      ]
+    },
+    {
+      "id": "A6J-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Why must the time be positive?",
+      "answer_key": "a job duration cannot be negative",
+      "diagnostic_tag": "a6j_p",
+      "hint_steps": [
+        "The algebraic candidate fails the contextual restriction.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "a job duration cannot be negative",
+          "explanation": "The algebraic candidate fails the contextual restriction."
+        }
+      ]
+    },
+    {
+      "id": "A6J-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Evaluate both sides.",
+      "answer_key": "3/2=3/2",
+      "diagnostic_tag": "a6j_p",
+      "hint_steps": [
+        "The denominator is nonzero and the equality holds.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3/2=3/2",
+          "explanation": "The denominator is nonzero and the equality holds."
+        }
+      ]
+    },
+    {
+      "id": "A6J-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Why is x=0 rejected?",
+      "answer_key": "the original denominator is zero",
+      "diagnostic_tag": "a6j_m",
+      "hint_steps": [
+        "Check domain restrictions before accepting algebraic roots.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the original denominator is zero",
+          "explanation": "Check domain restrictions before accepting algebraic roots."
+        }
+      ]
+    },
+    {
+      "id": "A6J-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What values can added volume take?",
+      "answer_key": "x≥0",
+      "diagnostic_tag": "a6j_m",
+      "hint_steps": [
+        "The context requires a nonnegative amount.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x≥0",
+          "explanation": "The context requires a nonnegative amount."
+        }
+      ]
+    },
+    {
+      "id": "A6J-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What happens at x=−1?",
+      "answer_key": "the denominator is zero",
+      "diagnostic_tag": "a6j_m",
+      "hint_steps": [
+        "The proposed value is not in the domain.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the denominator is zero",
+          "explanation": "The proposed value is not in the domain."
+        }
+      ]
+    },
+    {
+      "id": "A6J-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What happens to 60/r at r=0?",
+      "answer_key": "it is undefined",
+      "diagnostic_tag": "a6j_m",
+      "hint_steps": [
+        "Zero speed cannot be substituted into the rational model.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "it is undefined",
+          "explanation": "Zero speed cannot be substituted into the rational model."
+        }
+      ]
+    },
+    {
+      "id": "A6J-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What else matters in a real situation?",
+      "answer_key": "the value must satisfy the context's restrictions",
+      "diagnostic_tag": "a6j_m",
+      "hint_steps": [
+        "Both algebraic validity and contextual reasonableness matter.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the value must satisfy the context's restrictions",
+          "explanation": "Both algebraic validity and contextual reasonableness matter."
+        }
+      ]
+    }
+  ]
+}

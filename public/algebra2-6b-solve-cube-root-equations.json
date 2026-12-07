@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6b-solve-cube-root-equations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6B"
+  ],
+  "title": "Solve Cube Root Equations",
+  "student_objective": "I can solve cube-root equations with real roots by isolating the radical, cubing both sides, and checking the result.",
+  "teacher_objective": "Assess learners' ability to solve cube-root equations with real roots by isolating the radical, cubing both sides, and checking the result.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6B-D01",
+      "A6B-D02",
+      "A6B-D03"
+    ],
+    "guided_item_ids": [
+      "A6B-G01",
+      "A6B-G02",
+      "A6B-G03",
+      "A6B-G04"
+    ],
+    "independent_item_ids": [
+      "A6B-P01",
+      "A6B-P02",
+      "A6B-P03",
+      "A6B-P04",
+      "A6B-P05"
+    ],
+    "mastery_item_ids": [
+      "A6B-M01",
+      "A6B-M02",
+      "A6B-M03",
+      "A6B-M04",
+      "A6B-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6B-C01",
+      "title": "Isolate the cube root",
+      "content": "Undo additions, multiplications, and other operations until the cube root is alone."
+    },
+    {
+      "id": "A6B-C02",
+      "title": "Cube both sides",
+      "content": "Cubing is reversible over the real numbers, so cube-root equations do not create extraneous roots by squaring."
+    },
+    {
+      "id": "A6B-C03",
+      "title": "Verify the result",
+      "content": "Substitute the value into the original equation and check both sides."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6B-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve ∛(x−1)=2.",
+      "answer_key": "x=9",
+      "diagnostic_tag": "a6b_d",
+      "solution_steps": [
+        {
+          "equation": "x=9",
+          "explanation": "Add 1 to get x=9."
+        }
+      ]
+    },
+    {
+      "id": "A6B-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Solve 2∛x=6.",
+      "answer_key": "x=27",
+      "diagnostic_tag": "a6b_d",
+      "solution_steps": [
+        {
+          "equation": "x=27",
+          "explanation": "Cube 3 to get x=27."
+        }
+      ]
+    },
+    {
+      "id": "A6B-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Solve ∛(2x+1)=3.",
+      "answer_key": "x=13",
+      "diagnostic_tag": "a6b_d",
+      "solution_steps": [
+        {
+          "equation": "x=13",
+          "explanation": "Subtract 1 and divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "A6B-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Solve ∛(x+5)+1=4.",
+      "answer_key": "x=22",
+      "diagnostic_tag": "a6b_l",
+      "hint_steps": [
+        "Cube to obtain x+5=27.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=22",
+          "explanation": "Cube to obtain x+5=27."
+        }
+      ]
+    },
+    {
+      "id": "A6B-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve ∛(3x−2)=4.",
+      "answer_key": "x=22",
+      "diagnostic_tag": "a6b_l",
+      "hint_steps": [
+        "The cube root of 64 is 4.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=22",
+          "explanation": "The cube root of 64 is 4."
+        }
+      ]
+    },
+    {
+      "id": "A6B-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Solve ∛(x−4)=−2.",
+      "answer_key": "x=−4",
+      "diagnostic_tag": "a6b_l",
+      "hint_steps": [
+        "Set x−4=−8 and solve.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−4",
+          "explanation": "Set x−4=−8 and solve."
+        }
+      ]
+    },
+    {
+      "id": "A6B-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve 2∛(x+1)+3=1.",
+      "answer_key": "x=−2",
+      "diagnostic_tag": "a6b_g",
+      "hint_steps": [
+        "Subtract 3, divide by 2, then cube.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−2",
+          "explanation": "Subtract 3, divide by 2, then cube."
+        }
+      ]
+    },
+    {
+      "id": "A6B-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve ∛(5x+3)+2=0.",
+      "answer_key": "x=−11/5",
+      "diagnostic_tag": "a6b_g",
+      "hint_steps": [
+        "Solve the resulting linear equation.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−11/5",
+          "explanation": "Solve the resulting linear equation."
+        }
+      ]
+    },
+    {
+      "id": "A6B-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve ∛x+1=0.",
+      "answer_key": "x=−1",
+      "diagnostic_tag": "a6b_g",
+      "hint_steps": [
+        "The cube-root function is defined for every real input.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−1",
+          "explanation": "The cube-root function is defined for every real input."
+        }
+      ]
+    },
+    {
+      "id": "A6B-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Solve ∛(4x−7)=∛(x+2).",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a6b_g",
+      "hint_steps": [
+        "Equate radicands and solve.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "Equate radicands and solve."
+        }
+      ]
+    },
+    {
+      "id": "A6B-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What equation follows after cubing both sides?",
+      "answer_key": "x−1=8",
+      "diagnostic_tag": "a6b_p",
+      "hint_steps": [
+        "Add 1 to get x=9.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x−1=8",
+          "explanation": "Add 1 to get x=9."
+        }
+      ]
+    },
+    {
+      "id": "A6B-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is ∛x after dividing by 2?",
+      "answer_key": "3",
+      "diagnostic_tag": "a6b_p",
+      "hint_steps": [
+        "Cube 3 to get x=27.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3",
+          "explanation": "Cube 3 to get x=27."
+        }
+      ]
+    },
+    {
+      "id": "A6B-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What equation results after cubing?",
+      "answer_key": "2x+1=27",
+      "diagnostic_tag": "a6b_p",
+      "hint_steps": [
+        "Subtract 1 and divide by 2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x+1=27",
+          "explanation": "Subtract 1 and divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "A6B-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is the isolated cube root?",
+      "answer_key": "∛(x+5)=3",
+      "diagnostic_tag": "a6b_p",
+      "hint_steps": [
+        "Cube to obtain x+5=27.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "∛(x+5)=3",
+          "explanation": "Cube to obtain x+5=27."
+        }
+      ]
+    },
+    {
+      "id": "A6B-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Check the solution in the radicand.",
+      "answer_key": "3(22)−2=64",
+      "diagnostic_tag": "a6b_p",
+      "hint_steps": [
+        "The cube root of 64 is 4.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "3(22)−2=64",
+          "explanation": "The cube root of 64 is 4."
+        }
+      ]
+    },
+    {
+      "id": "A6B-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is (−2)³?",
+      "answer_key": "−8",
+      "diagnostic_tag": "a6b_m",
+      "hint_steps": [
+        "Set x−4=−8 and solve.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−8",
+          "explanation": "Set x−4=−8 and solve."
+        }
+      ]
+    },
+    {
+      "id": "A6B-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What value must ∛(x+1) equal?",
+      "answer_key": "−1",
+      "diagnostic_tag": "a6b_m",
+      "hint_steps": [
+        "Subtract 3, divide by 2, then cube.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−1",
+          "explanation": "Subtract 3, divide by 2, then cube."
+        }
+      ]
+    },
+    {
+      "id": "A6B-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What equation follows after isolating and cubing?",
+      "answer_key": "5x+3=−8",
+      "diagnostic_tag": "a6b_m",
+      "hint_steps": [
+        "Solve the resulting linear equation.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5x+3=−8",
+          "explanation": "Solve the resulting linear equation."
+        }
+      ]
+    },
+    {
+      "id": "A6B-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Why is cubing both sides valid here?",
+      "answer_key": "cube root and cubing are inverse for all real numbers",
+      "diagnostic_tag": "a6b_m",
+      "hint_steps": [
+        "The cube-root function is defined for every real input.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "cube root and cubing are inverse for all real numbers",
+          "explanation": "The cube-root function is defined for every real input."
+        }
+      ]
+    },
+    {
+      "id": "A6B-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What equation follows because cube root is one-to-one?",
+      "answer_key": "4x−7=x+2",
+      "diagnostic_tag": "a6b_m",
+      "hint_steps": [
+        "Equate radicands and solve.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4x−7=x+2",
+          "explanation": "Equate radicands and solve."
+        }
+      ]
+    }
+  ]
+}

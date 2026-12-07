@@ -9,9 +9,101 @@ import {
   validateLessonModule
 } from "./lesson-core.mjs";
 import {
+  courseCatalogPath,
   findCourseModule,
   validateCourseCatalog
 } from "./course-core.mjs";
+import { graphSamples } from "./algebra2-parent-functions.mjs";
+
+const ALGEBRA2_GRAPH_CONFIGS = {
+  squareRoot: { label: "Square root · √x", min: 0, max: 9, yMin: -1, yMax: 3 },
+  reciprocal: { label: "Reciprocal · 1/x", min: -4, max: 4, yMin: -4, yMax: 4 },
+  cubic: { label: "Cubic · x³", min: -2, max: 2, yMin: -4, yMax: 4 },
+  cubeRoot: { label: "Cube root · ∛x", min: -8, max: 8, yMin: -2, yMax: 2 },
+  exponential: { label: "Exponential · 2ˣ", min: -4, max: 4, yMin: -1, yMax: 8 },
+  exponential10: { label: "Exponential · 10ˣ", min: -2, max: 1, yMin: -1, yMax: 10 },
+  exponentialE: { label: "Exponential · eˣ", min: -3, max: 3, yMin: -1, yMax: 8 },
+  absolute: { label: "Absolute value · |x|", min: -4, max: 4, yMin: -1, yMax: 5 },
+  logarithmic: { label: "Logarithm · log₂(x)", min: 0, max: 8, yMin: -3, yMax: 3 },
+  logarithmic10: { label: "Logarithm · log₁₀(x)", min: 0, max: 10, yMin: -2, yMax: 2 },
+  logarithmicE: { label: "Natural logarithm · ln(x)", min: 0, max: 8, yMin: -3, yMax: 3 }
+};
+
+function renderAlgebra2Graphs(familyIds = []) {
+  const width = 240;
+  const height = 170;
+  const pad = 22;
+  const graphs = familyIds.flatMap(family => {
+    const config = ALGEBRA2_GRAPH_CONFIGS[family];
+    if (!config) return [];
+
+    const toX = x => pad + ((x - config.min) / (config.max - config.min)) * (width - 2 * pad);
+    const toY = y => height - pad - ((y - config.yMin) / (config.yMax - config.yMin)) * (height - 2 * pad);
+    const segments = [];
+    let segment = [];
+    const flush = () => {
+      if (segment.length > 1) segments.push(segment.join(" "));
+      segment = [];
+    };
+
+    for (const point of graphSamples(family, config.min, config.max, 100)) {
+      if (point.y === null || point.y < config.yMin || point.y > config.yMax) {
+        flush();
+        continue;
+      }
+      segment.push(`${segment.length ? "L" : "M"}${toX(point.x).toFixed(1)},${toY(point.y).toFixed(1)}`);
+    }
+    flush();
+
+    const xAxis = config.yMin <= 0 && config.yMax >= 0
+      ? `<line class="algebra2-graph-axis" x1="${pad}" y1="${toY(0)}" x2="${width - pad}" y2="${toY(0)}" />`
+      : "";
+    const yAxis = config.min <= 0 && config.max >= 0
+      ? `<line class="algebra2-graph-axis" x1="${toX(0)}" y1="${pad}" x2="${toX(0)}" y2="${height - pad}" />`
+      : "";
+    const verticalAsymptote = family === "reciprocal" || family.startsWith("logarithmic")
+      ? `<line class="algebra2-graph-asymptote" x1="${toX(0)}" y1="${pad}" x2="${toX(0)}" y2="${height - pad}" />`
+      : "";
+    const horizontalAsymptote = family === "reciprocal" || family.startsWith("exponential")
+      ? `<line class="algebra2-graph-asymptote" x1="${pad}" y1="${toY(0)}" x2="${width - pad}" y2="${toY(0)}" />`
+      : "";
+    const paths = segments.map(d => `<path class="algebra2-graph-curve" d="${d}" />`).join("");
+
+    return [`<figure class="algebra2-graph-card"><figcaption>${escapeHtml(config.label)}</figcaption><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Sketch of ${escapeHtml(config.label)} with coordinate axes"><rect class="algebra2-graph-frame" x="${pad}" y="${pad}" width="${width - 2 * pad}" height="${height - 2 * pad}" />${xAxis}${yAxis}${verticalAsymptote}${horizontalAsymptote}${paths}<text x="${width - pad + 4}" y="${toY(0) + 4}">x</text><text x="${toX(0) + 4}" y="${pad - 5}">y</text></svg></figure>`];
+  });
+
+  if (!graphs.length) return "";
+  return `<section class="algebra2-graph-section" aria-labelledby="parentGraphTitle"><h3 id="parentGraphTitle">Parent function graph sketches</h3><p>Use each sketch to connect the equation with its domain, range, intercepts, symmetry, and asymptotes. The reciprocal and logarithm sketches show their breaks or boundaries.</p><div class="algebra2-graph-grid">${graphs.join("")}</div></section>`;
+}
+
+function renderInverseGraphs(graphs = []) {
+  const rendered = graphs.flatMap(graph => {
+    const bounds = [graph.x_min, graph.x_max, graph.y_min, graph.y_max];
+    if (!bounds.every(Number.isFinite) || graph.x_min >= graph.x_max || graph.y_min >= graph.y_max) return [];
+    const width = 360;
+    const height = 320;
+    const pad = 36;
+    const toX = x => pad + ((x - graph.x_min) / (graph.x_max - graph.x_min)) * (width - 2 * pad);
+    const toY = y => height - pad - ((y - graph.y_min) / (graph.y_max - graph.y_min)) * (height - 2 * pad);
+    const makePath = points => {
+      if (!Array.isArray(points) || points.length < 2 || !points.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) return "";
+      return points.map((point, index) => `${index ? "L" : "M"}${toX(point.x).toFixed(1)},${toY(point.y).toFixed(1)}`).join(" ");
+    };
+    const first = Math.max(graph.x_min, graph.y_min);
+    const last = Math.min(graph.x_max, graph.y_max);
+    const mirror = last > first
+      ? `<path class="inverse-graph-mirror" d="M${toX(first).toFixed(1)},${toY(first).toFixed(1)} L${toX(last).toFixed(1)},${toY(last).toFixed(1)}" />`
+      : "";
+    const axes = `${graph.y_min <= 0 && graph.y_max >= 0 ? `<line class="algebra2-graph-axis" x1="${pad}" y1="${toY(0)}" x2="${width - pad}" y2="${toY(0)}" />` : ""}${graph.x_min <= 0 && graph.x_max >= 0 ? `<line class="algebra2-graph-axis" x1="${toX(0)}" y1="${pad}" x2="${toX(0)}" y2="${height - pad}" />` : ""}`;
+    const functionPath = makePath(graph.function_points);
+    const inversePath = makePath(graph.inverse_points);
+    if (!functionPath || !inversePath) return [];
+    return [`<figure class="inverse-graph-card"><figcaption>${escapeHtml(graph.title || "Function and inverse graph")}</figcaption><p><span class="inverse-graph-key inverse-graph-key-function">${escapeHtml(graph.function_label || "f(x)")}</span><span class="inverse-graph-key inverse-graph-key-inverse">${escapeHtml(graph.inverse_label || "f⁻¹(x)")}</span><span class="inverse-graph-key inverse-graph-key-mirror">mirror y=x</span></p><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(graph.function_label || "Function")} and ${escapeHtml(graph.inverse_label || "its inverse")} reflect across y equals x"><rect class="algebra2-graph-frame" x="${pad}" y="${pad}" width="${width - 2 * pad}" height="${height - 2 * pad}" />${axes}${mirror}<path class="inverse-graph-function" d="${functionPath}" /><path class="inverse-graph-inverse" d="${inversePath}" /><text x="${width - pad + 5}" y="${toY(0) + 4}">x</text><text x="${toX(0) + 4}" y="${pad - 6}">y</text></svg></figure>`];
+  });
+  return rendered.length
+    ? `<section class="inverse-graph-section" aria-labelledby="inverseGraphTitle"><h3 id="inverseGraphTitle">Function and inverse: a reflection across y=x</h3><div class="inverse-graph-grid">${rendered.join("")}</div></section>`
+    : "";
+}
 
 function displayText(value) {
   return escapeHtml(formatMathNotation(value));
@@ -29,6 +121,7 @@ const supabaseClient = window.supabase?.createClient
 
 const lessonTitle = document.querySelector("#lessonTitle");
 const lessonTeks = document.querySelector("#lessonTeks");
+const backDashboardLink = document.querySelector(".back-dashboard");
 const lessonStage = document.querySelector("#lessonStage");
 const lessonContent = document.querySelector("#lessonContent");
 const lessonAnswerArea = document.querySelector("#lessonAnswerArea");
@@ -493,6 +586,8 @@ function renderConceptStage() {
       connect every explanation to the mathematics.
     </p>
     <div class="concept-grid">${cards}</div>
+    ${renderAlgebra2Graphs(lessonModule.graph_families)}
+    ${renderInverseGraphs(lessonModule.inverse_graphs)}
     <button id="continueLessonBtn" class="lesson-primary-button" type="button">
       Continue to Worked Examples →
     </button>
@@ -1287,7 +1382,12 @@ async function loadLesson() {
       lessonParams.get("module") ||
       "alg1-a5a-linear-equations";
     const requestedStart = lessonParams.get("start") || "lesson";
-    const catalogResponse = await fetch("/algebra1-course.json");
+    const requestedCourse = lessonParams.get("course") || "algebra-1";
+    const requestedCatalogPath = courseCatalogPath(requestedCourse);
+    if (!requestedCatalogPath) {
+      throw new Error("That course is not available yet.");
+    }
+    const catalogResponse = await fetch(requestedCatalogPath);
     if (!catalogResponse.ok) {
       throw new Error(
         `Course catalog could not be loaded (${catalogResponse.status}).`
@@ -1316,6 +1416,11 @@ async function loadLesson() {
     }
 
     lessonModule = module;
+    document.title = `Tolux AI Math Coach | ${lessonModule.course} Lesson`;
+    if (backDashboardLink && requestedCourse === "algebra-2") {
+      backDashboardLink.href = "/algebra2.html";
+      backDashboardLink.textContent = "← Back to Algebra 2 course";
+    }
     lessonTitle.textContent = lessonModule.title;
     lessonTeks.textContent =
       `${lessonModule.course} • TEKS ${lessonModule.teks.join(", ")}`;

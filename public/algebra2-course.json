@@ -1,0 +1,647 @@
+{
+  "catalog_version": "2026.12",
+  "course_id": "algebra-2",
+  "course": "Algebra 2",
+  "jurisdiction": "Texas",
+  "standards_framework": "TEKS §111.40",
+  "standards_source": "https://tea.texas.gov/laws-and-rules/texas-administrative-code/19-tac-chapter-111",
+  "content_standard_count": 48,
+  "embedded_process_standards": [
+    {
+      "teks": "A.1A",
+      "title": "Real-world applications"
+    },
+    {
+      "teks": "A.1B",
+      "title": "Problem-solving and verification"
+    },
+    {
+      "teks": "A.1C",
+      "title": "Tool selection"
+    },
+    {
+      "teks": "A.1D",
+      "title": "Multiple representations"
+    },
+    {
+      "teks": "A.1E",
+      "title": "Create representations"
+    },
+    {
+      "teks": "A.1F",
+      "title": "Connect relationships"
+    },
+    {
+      "teks": "A.1G",
+      "title": "Precise justification"
+    }
+  ],
+  "practice_difficulties": [
+    {
+      "id": "foundational",
+      "label": "foundational",
+      "description": "foundational"
+    },
+    {
+      "id": "grade-level",
+      "label": "grade-level",
+      "description": "grade-level"
+    },
+    {
+      "id": "challenging",
+      "label": "challenging",
+      "description": "challenging"
+    },
+    {
+      "id": "mixed",
+      "label": "mixed",
+      "description": "mixed"
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "functions",
+      "sequence": 1,
+      "title": "Functions and Inverses",
+      "description": "Functions and Inverses",
+      "modules": [
+        {
+          "module_id": "alg2-2a-parent-graphs-and-attributes",
+          "sequence": 1,
+          "teks": [
+            "A.2A"
+          ],
+          "title": "Parent graphs and attributes",
+          "summary": "Parent graphs and attributes",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-2b-write-and-graph-inverses",
+          "sequence": 2,
+          "teks": [
+            "A.2B"
+          ],
+          "title": "Write and graph inverses",
+          "summary": "Write and graph inverses",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-2c-inverse-relationships-and-restricted-domains",
+          "sequence": 3,
+          "teks": [
+            "A.2C"
+          ],
+          "title": "Inverse relationships and restricted domains",
+          "summary": "Inverse relationships and restricted domains",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-2d-verify-inverses-by-composition",
+          "sequence": 4,
+          "teks": [
+            "A.2D"
+          ],
+          "title": "Verify inverses by composition",
+          "summary": "Verify inverses by composition",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "systems",
+      "sequence": 2,
+      "title": "Systems",
+      "description": "Systems",
+      "modules": [
+        {
+          "module_id": "alg2-3a-model-three-variable-and-nonlinear-systems",
+          "sequence": 1,
+          "teks": [
+            "A.3A"
+          ],
+          "title": "Model three-variable and nonlinear systems",
+          "summary": "Model three-variable and nonlinear systems",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3b-solve-three-variable-linear-systems",
+          "sequence": 2,
+          "teks": [
+            "A.3B"
+          ],
+          "title": "Solve three-variable linear systems",
+          "summary": "Solve three-variable linear systems",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3c-solve-linear-quadratic-systems",
+          "sequence": 3,
+          "teks": [
+            "A.3C"
+          ],
+          "title": "Solve linear-quadratic systems",
+          "summary": "Solve linear-quadratic systems",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3d-evaluate-nonlinear-system-solutions",
+          "sequence": 4,
+          "teks": [
+            "A.3D"
+          ],
+          "title": "Evaluate nonlinear system solutions",
+          "summary": "Evaluate nonlinear system solutions",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3e-model-linear-inequality-systems",
+          "sequence": 5,
+          "teks": [
+            "A.3E"
+          ],
+          "title": "Model linear inequality systems",
+          "summary": "Model linear inequality systems",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3f-solve-linear-inequality-systems",
+          "sequence": 6,
+          "teks": [
+            "A.3F"
+          ],
+          "title": "Solve linear inequality systems",
+          "summary": "Solve linear inequality systems",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-3g-interpret-feasible-solutions",
+          "sequence": 7,
+          "teks": [
+            "A.3G"
+          ],
+          "title": "Interpret feasible solutions",
+          "summary": "Interpret feasible solutions",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "quadratics",
+      "sequence": 3,
+      "title": "Quadratics and Square Roots",
+      "description": "Quadratics and Square Roots",
+      "modules": [
+        {
+          "module_id": "alg2-4a-quadratics-from-three-points",
+          "sequence": 1,
+          "teks": [
+            "A.4A"
+          ],
+          "title": "Quadratics from three points",
+          "summary": "Quadratics from three points",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4b-parabolas-from-geometric-attributes",
+          "sequence": 2,
+          "teks": [
+            "A.4B"
+          ],
+          "title": "Parabolas from geometric attributes",
+          "summary": "Parabolas from geometric attributes",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4c-square-root-transformations",
+          "sequence": 3,
+          "teks": [
+            "A.4C"
+          ],
+          "title": "Square root transformations",
+          "summary": "Square root transformations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4d-convert-to-vertex-form",
+          "sequence": 4,
+          "teks": [
+            "A.4D"
+          ],
+          "title": "Convert to vertex form",
+          "summary": "Convert to vertex form",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4e-fit-quadratic-and-square-root-models",
+          "sequence": 5,
+          "teks": [
+            "A.4E"
+          ],
+          "title": "Fit quadratic and square root models",
+          "summary": "Fit quadratic and square root models",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4f-solve-quadratic-and-square-root-equations",
+          "sequence": 6,
+          "teks": [
+            "A.4F"
+          ],
+          "title": "Solve quadratic and square root equations",
+          "summary": "Solve quadratic and square root equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4g-check-extraneous-radical-solutions",
+          "sequence": 7,
+          "teks": [
+            "A.4G"
+          ],
+          "title": "Check extraneous radical solutions",
+          "summary": "Check extraneous radical solutions",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-4h-solve-quadratic-inequalities",
+          "sequence": 8,
+          "teks": [
+            "A.4H"
+          ],
+          "title": "Solve quadratic inequalities",
+          "summary": "Solve quadratic inequalities",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "exponentials",
+      "sequence": 4,
+      "title": "Exponentials and Logarithms",
+      "description": "Exponentials and Logarithms",
+      "modules": [
+        {
+          "module_id": "alg2-5a-transform-exponential-and-logarithmic-graphs",
+          "sequence": 1,
+          "teks": [
+            "A.5A"
+          ],
+          "title": "Transform exponential and logarithmic graphs",
+          "summary": "Transform exponential and logarithmic graphs",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-5b-model-exponential-and-logarithmic-relationships",
+          "sequence": 2,
+          "teks": [
+            "A.5B"
+          ],
+          "title": "Model exponential and logarithmic relationships",
+          "summary": "Model exponential and logarithmic relationships",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-5c-convert-exponential-and-logarithmic-forms",
+          "sequence": 3,
+          "teks": [
+            "A.5C"
+          ],
+          "title": "Convert exponential and logarithmic forms",
+          "summary": "Convert exponential and logarithmic forms",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-5d-solve-exponential-and-logarithmic-equations",
+          "sequence": 4,
+          "teks": [
+            "A.5D"
+          ],
+          "title": "Solve exponential and logarithmic equations",
+          "summary": "Solve exponential and logarithmic equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-5e-check-logarithmic-solutions",
+          "sequence": 5,
+          "teks": [
+            "A.5E"
+          ],
+          "title": "Check logarithmic solutions",
+          "summary": "Check logarithmic solutions",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "other-functions",
+      "sequence": 5,
+      "title": "Cubic, Absolute Value and Rational Functions",
+      "description": "Cubic, Absolute Value and Rational Functions",
+      "modules": [
+        {
+          "module_id": "alg2-6a-cubic-and-cube-root-transformations",
+          "sequence": 1,
+          "teks": [
+            "A.6A"
+          ],
+          "title": "Cubic and cube root transformations",
+          "summary": "Cubic and cube root transformations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6b-solve-cube-root-equations",
+          "sequence": 2,
+          "teks": [
+            "A.6B"
+          ],
+          "title": "Solve cube root equations",
+          "summary": "Solve cube root equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6c-absolute-value-transformations",
+          "sequence": 3,
+          "teks": [
+            "A.6C"
+          ],
+          "title": "Absolute value transformations",
+          "summary": "Absolute value transformations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6d-model-absolute-value-equations",
+          "sequence": 4,
+          "teks": [
+            "A.6D"
+          ],
+          "title": "Model absolute value equations",
+          "summary": "Model absolute value equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6e-solve-absolute-value-equations",
+          "sequence": 5,
+          "teks": [
+            "A.6E"
+          ],
+          "title": "Solve absolute value equations",
+          "summary": "Solve absolute value equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6f-solve-absolute-value-inequalities",
+          "sequence": 6,
+          "teks": [
+            "A.6F"
+          ],
+          "title": "Solve absolute value inequalities",
+          "summary": "Solve absolute value inequalities",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6g-reciprocal-graph-transformations",
+          "sequence": 7,
+          "teks": [
+            "A.6G"
+          ],
+          "title": "Reciprocal graph transformations",
+          "summary": "Reciprocal graph transformations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6h-model-rational-equations",
+          "sequence": 8,
+          "teks": [
+            "A.6H"
+          ],
+          "title": "Model rational equations",
+          "summary": "Model rational equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6i-solve-rational-equations",
+          "sequence": 9,
+          "teks": [
+            "A.6I"
+          ],
+          "title": "Solve rational equations",
+          "summary": "Solve rational equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6j-check-rational-solutions",
+          "sequence": 10,
+          "teks": [
+            "A.6J"
+          ],
+          "title": "Check rational solutions",
+          "summary": "Check rational solutions",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6k-rational-asymptotes-and-restrictions",
+          "sequence": 11,
+          "teks": [
+            "A.6K"
+          ],
+          "title": "Rational asymptotes and restrictions",
+          "summary": "Rational asymptotes and restrictions",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-6l-inverse-variation",
+          "sequence": 12,
+          "teks": [
+            "A.6L"
+          ],
+          "title": "Inverse variation",
+          "summary": "Inverse variation",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "algebraic-tools",
+      "sequence": 6,
+      "title": "Advanced Algebraic Tools",
+      "description": "Advanced Algebraic Tools",
+      "modules": [
+        {
+          "module_id": "alg2-7a-complex-arithmetic",
+          "sequence": 1,
+          "teks": [
+            "A.7A"
+          ],
+          "title": "Complex arithmetic",
+          "summary": "Complex arithmetic",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7b-polynomial-arithmetic",
+          "sequence": 2,
+          "teks": [
+            "A.7B"
+          ],
+          "title": "Polynomial arithmetic",
+          "summary": "Polynomial arithmetic",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7c-polynomial-division",
+          "sequence": 3,
+          "teks": [
+            "A.7C"
+          ],
+          "title": "Polynomial division",
+          "summary": "Polynomial division",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7d-linear-factors-of-cubic-and-quartic-functions",
+          "sequence": 4,
+          "teks": [
+            "A.7D"
+          ],
+          "title": "Linear factors of cubic and quartic functions",
+          "summary": "Linear factors of cubic and quartic functions",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7e-advanced-polynomial-factoring",
+          "sequence": 5,
+          "teks": [
+            "A.7E"
+          ],
+          "title": "Advanced polynomial factoring",
+          "summary": "Advanced polynomial factoring",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7f-rational-expression-operations",
+          "sequence": 6,
+          "teks": [
+            "A.7F"
+          ],
+          "title": "Rational expression operations",
+          "summary": "Rational expression operations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7g-equivalent-variable-radicals",
+          "sequence": 7,
+          "teks": [
+            "A.7G"
+          ],
+          "title": "Equivalent variable radicals",
+          "summary": "Equivalent variable radicals",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7h-rational-exponent-equations",
+          "sequence": 8,
+          "teks": [
+            "A.7H"
+          ],
+          "title": "Rational exponent equations",
+          "summary": "Rational exponent equations",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-7i-domain-and-range-notation",
+          "sequence": 9,
+          "teks": [
+            "A.7I"
+          ],
+          "title": "Domain and range notation",
+          "summary": "Domain and range notation",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    },
+    {
+      "unit_id": "data",
+      "sequence": 7,
+      "title": "Data and Modeling",
+      "description": "Data and Modeling",
+      "modules": [
+        {
+          "module_id": "alg2-8a-choose-a-model",
+          "sequence": 1,
+          "teks": [
+            "A.8A"
+          ],
+          "title": "Choose a model",
+          "summary": "Choose a model",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-8b-linear-quadratic-and-exponential-regression",
+          "sequence": 2,
+          "teks": [
+            "A.8B"
+          ],
+          "title": "Linear, quadratic and exponential regression",
+          "summary": "Linear, quadratic and exponential regression",
+          "status": "planned",
+          "available_modes": []
+        },
+        {
+          "module_id": "alg2-8c-predict-and-evaluate-with-models",
+          "sequence": 3,
+          "teks": [
+            "A.8C"
+          ],
+          "title": "Predict and evaluate with models",
+          "summary": "Predict and evaluate with models",
+          "status": "planned",
+          "available_modes": []
+        }
+      ]
+    }
+  ]
+}

@@ -373,6 +373,134 @@ main{padding:32px;max-width:1450px;width:100%;margin:auto}header{display:flex;ju
   margin: 8px 0;
 }
 
+.algebra2-graph-section {
+  margin: 30px 0;
+}
+
+.algebra2-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.algebra2-graph-card {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #dfe5ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.algebra2-graph-card figcaption {
+  min-height: 2.6em;
+  font-weight: 750;
+  color: #10233d;
+}
+
+.algebra2-graph-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.algebra2-graph-frame {
+  fill: #fbfcfe;
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+
+.algebra2-graph-axis {
+  stroke: #64748b;
+  stroke-width: 1.2;
+}
+
+.algebra2-graph-asymptote {
+  stroke: #d97706;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.algebra2-graph-curve {
+  fill: none;
+  stroke: #0b6b68;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.algebra2-graph-card svg text {
+  fill: #475467;
+  font-size: 9px;
+}
+
+.inverse-graph-section {
+  margin: 30px 0;
+}
+
+.inverse-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.inverse-graph-card {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #dfe5ef;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.inverse-graph-card figcaption {
+  font-weight: 800;
+  color: #10233d;
+}
+
+.inverse-graph-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inverse-graph-key {
+  display: inline-block;
+  margin: 8px 12px 0 0;
+  font-size: .85rem;
+}
+
+.inverse-graph-key-function,
+.inverse-graph-function {
+  color: #0b6b68;
+  stroke: #0b6b68;
+}
+
+.inverse-graph-key-inverse,
+.inverse-graph-inverse {
+  color: #f45132;
+  stroke: #f45132;
+}
+
+.inverse-graph-key-mirror,
+.inverse-graph-mirror {
+  color: #8a5a00;
+  stroke: #d97706;
+}
+
+.inverse-graph-function,
+.inverse-graph-inverse,
+.inverse-graph-mirror {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.inverse-graph-mirror {
+  stroke-dasharray: 6 4;
+  stroke-width: 1.8;
+}
+
 .solution-panel {
   margin: 24px 0;
   padding: 22px;

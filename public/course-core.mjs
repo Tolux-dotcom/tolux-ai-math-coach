@@ -1,4 +1,12 @@
 const TEKS_PATTERN = /^A\.(?:[1-9]|1[0-2])[A-Z]$/;
+const COURSE_CATALOG_PATHS = Object.freeze({
+  "algebra-1": "/algebra1-course.json",
+  "algebra-2": "/algebra2-course.json"
+});
+
+export function courseCatalogPath(courseId = "algebra-1") {
+  return COURSE_CATALOG_PATHS[courseId] || null;
+}
 
 const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a5a-linear-equations": { lesson_path: "/a5a-linear-equations.json", available_modes: ["lesson", "practice"] },
@@ -49,7 +57,55 @@ const STRUCTURED_LESSON_OVERRIDES = {
   "alg1-a3h-graph-systems-of-inequalities": { lesson_path: "/a3h-graph-systems-of-inequalities.json", available_modes: ["lesson", "practice"] },
   "alg1-a4a-correlation-coefficient": { lesson_path: "/a4a-correlation-coefficient.json", available_modes: ["lesson", "practice"] },
   "alg1-a4b-association-causation": { lesson_path: "/a4b-association-causation.json", available_modes: ["lesson", "practice"] },
-  "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] }
+  "alg1-a4c-linear-regression": { lesson_path: "/a4c-linear-regression.json", available_modes: ["lesson", "practice"] },
+  "alg2-2a-parent-graphs-and-attributes": { lesson_path: "/algebra2-2a-parent-graphs-and-attributes.json", available_modes: ["lesson"] },
+  "alg2-2b-write-and-graph-inverses": { lesson_path: "/algebra2-2b-write-and-graph-inverses.json", available_modes: ["lesson"] },
+  "alg2-2c-inverse-relationships-and-restricted-domains": { lesson_path: "/algebra2-2c-inverse-relationships-and-restricted-domains.json", available_modes: ["lesson"] },
+  "alg2-2d-verify-inverses-by-composition": { lesson_path: "/algebra2-2d-verify-inverses-by-composition.json", available_modes: ["lesson"] },
+  "alg2-3a-model-three-variable-and-nonlinear-systems": { lesson_path: "/algebra2-3a-model-three-variable-and-nonlinear-systems.json", available_modes: ["lesson"] },
+  "alg2-3b-solve-three-variable-linear-systems": { lesson_path: "/algebra2-3b-solve-three-variable-linear-systems.json", available_modes: ["lesson"] },
+  "alg2-3c-solve-linear-quadratic-systems": { lesson_path: "/algebra2-3c-solve-linear-quadratic-systems.json", available_modes: ["lesson"] },
+  "alg2-3d-evaluate-nonlinear-system-solutions": { lesson_path: "/algebra2-3d-evaluate-nonlinear-system-solutions.json", available_modes: ["lesson"] },
+  "alg2-3e-model-linear-inequality-systems": { lesson_path: "/algebra2-3e-model-linear-inequality-systems.json", available_modes: ["lesson"] },
+  "alg2-3f-solve-linear-inequality-systems": { lesson_path: "/algebra2-3f-solve-linear-inequality-systems.json", available_modes: ["lesson"] },
+  "alg2-3g-interpret-feasible-solutions": { lesson_path: "/algebra2-3g-interpret-feasible-solutions.json", available_modes: ["lesson"] },
+  "alg2-4a-quadratics-from-three-points": { lesson_path: "/algebra2-4a-quadratics-from-three-points.json", available_modes: ["lesson"] },
+  "alg2-4b-parabolas-from-geometric-attributes": { lesson_path: "/algebra2-4b-parabolas-from-geometric-attributes.json", available_modes: ["lesson"] },
+  "alg2-4c-square-root-transformations": { lesson_path: "/algebra2-4c-square-root-transformations.json", available_modes: ["lesson"] },
+  "alg2-4d-convert-to-vertex-form": { lesson_path: "/algebra2-4d-convert-to-vertex-form.json", available_modes: ["lesson"] },
+  "alg2-4e-fit-quadratic-and-square-root-models": { lesson_path: "/algebra2-4e-fit-quadratic-and-square-root-models.json", available_modes: ["lesson"] },
+  "alg2-4f-solve-quadratic-and-square-root-equations": { lesson_path: "/algebra2-4f-solve-quadratic-and-square-root-equations.json", available_modes: ["lesson"] },
+  "alg2-4g-check-extraneous-radical-solutions": { lesson_path: "/algebra2-4g-check-extraneous-radical-solutions.json", available_modes: ["lesson"] },
+  "alg2-4h-solve-quadratic-inequalities": { lesson_path: "/algebra2-4h-solve-quadratic-inequalities.json", available_modes: ["lesson"] },
+  "alg2-5a-transform-exponential-and-logarithmic-graphs": { lesson_path: "/algebra2-5a-transform-exponential-and-logarithmic-graphs.json", available_modes: ["lesson"] },
+  "alg2-5b-model-exponential-and-logarithmic-relationships": { lesson_path: "/algebra2-5b-model-exponential-and-logarithmic-relationships.json", available_modes: ["lesson"] },
+  "alg2-5c-convert-exponential-and-logarithmic-forms": { lesson_path: "/algebra2-5c-convert-exponential-and-logarithmic-forms.json", available_modes: ["lesson"] },
+  "alg2-5d-solve-exponential-and-logarithmic-equations": { lesson_path: "/algebra2-5d-solve-exponential-and-logarithmic-equations.json", available_modes: ["lesson"] },
+  "alg2-5e-check-logarithmic-solutions": { lesson_path: "/algebra2-5e-check-logarithmic-solutions.json", available_modes: ["lesson"] },
+  "alg2-6a-cubic-and-cube-root-transformations": { lesson_path: "/algebra2-6a-cubic-and-cube-root-transformations.json", available_modes: ["lesson"] },
+  "alg2-6b-solve-cube-root-equations": { lesson_path: "/algebra2-6b-solve-cube-root-equations.json", available_modes: ["lesson"] },
+  "alg2-6c-absolute-value-transformations": { lesson_path: "/algebra2-6c-absolute-value-transformations.json", available_modes: ["lesson"] },
+  "alg2-6d-model-absolute-value-equations": { lesson_path: "/algebra2-6d-model-absolute-value-equations.json", available_modes: ["lesson"] },
+  "alg2-6e-solve-absolute-value-equations": { lesson_path: "/algebra2-6e-solve-absolute-value-equations.json", available_modes: ["lesson"] },
+  "alg2-6f-solve-absolute-value-inequalities": { lesson_path: "/algebra2-6f-solve-absolute-value-inequalities.json", available_modes: ["lesson"] },
+  "alg2-6g-reciprocal-graph-transformations": { lesson_path: "/algebra2-6g-reciprocal-graph-transformations.json", available_modes: ["lesson"] },
+  "alg2-6h-model-rational-equations": { lesson_path: "/algebra2-6h-model-rational-equations.json", available_modes: ["lesson"] },
+  "alg2-6i-solve-rational-equations": { lesson_path: "/algebra2-6i-solve-rational-equations.json", available_modes: ["lesson"] },
+  "alg2-6j-check-rational-solutions": { lesson_path: "/algebra2-6j-check-rational-solutions.json", available_modes: ["lesson"] },
+  "alg2-6k-rational-asymptotes-and-restrictions": { lesson_path: "/algebra2-6k-rational-asymptotes-and-restrictions.json", available_modes: ["lesson"] },
+  "alg2-6l-inverse-variation": { lesson_path: "/algebra2-6l-inverse-variation.json", available_modes: ["lesson"] },
+  "alg2-7a-complex-arithmetic": { lesson_path: "/algebra2-7a-complex-arithmetic.json", available_modes: ["lesson"] },
+  "alg2-7b-polynomial-arithmetic": { lesson_path: "/algebra2-7b-polynomial-arithmetic.json", available_modes: ["lesson"] },
+  "alg2-7c-polynomial-division": { lesson_path: "/algebra2-7c-polynomial-division.json", available_modes: ["lesson"] },
+  "alg2-7d-linear-factors-of-cubic-and-quartic-functions": { lesson_path: "/algebra2-7d-linear-factors-of-cubic-and-quartic-functions.json", available_modes: ["lesson"] },
+  "alg2-7e-advanced-polynomial-factoring": { lesson_path: "/algebra2-7e-advanced-polynomial-factoring.json", available_modes: ["lesson"] },
+  "alg2-7f-rational-expression-operations": { lesson_path: "/algebra2-7f-rational-expression-operations.json", available_modes: ["lesson"] },
+  "alg2-7g-equivalent-variable-radicals": { lesson_path: "/algebra2-7g-equivalent-variable-radicals.json", available_modes: ["lesson"] },
+  "alg2-7h-rational-exponent-equations": { lesson_path: "/algebra2-7h-rational-exponent-equations.json", available_modes: ["lesson"] },
+  "alg2-7i-domain-and-range-notation": { lesson_path: "/algebra2-7i-domain-and-range-notation.json", available_modes: ["lesson"] },
+  "alg2-8a-choose-a-model": { lesson_path: "/algebra2-8a-choose-a-model.json", available_modes: ["lesson"] },
+  "alg2-8b-linear-quadratic-and-exponential-regression": { lesson_path: "/algebra2-8b-linear-quadratic-and-exponential-regression.json", available_modes: ["lesson"] },
+  "alg2-8c-predict-and-evaluate-with-models": { lesson_path: "/algebra2-8c-predict-and-evaluate-with-models.json", available_modes: ["lesson"] }
 };
 
 export function flattenCourseModules(catalog) {
@@ -81,7 +137,7 @@ export function validateCourseCatalog(catalog) {
     if (!module.module_id) errors.push("Every course module needs a module_id."); else if (moduleIds.has(module.module_id)) errors.push(`Duplicate module_id: ${module.module_id}.`); else moduleIds.add(module.module_id);
     if (!module.title) errors.push(`Module ${module.module_id || "(unknown)"} needs a title.`);
     if (!Array.isArray(module.teks) || module.teks.length !== 1) { errors.push(`Module ${module.module_id || "(unknown)"} must map to one content standard.`); continue; }
-    const [teks] = module.teks; if (!TEKS_PATTERN.test(teks) || /^A\.1[A-G]$/.test(teks)) errors.push(`Invalid Algebra 1 content standard: ${teks}.`); if (contentStandards.has(teks)) errors.push(`Duplicate content standard: ${teks}.`); contentStandards.add(teks);
+    const [teks] = module.teks; if (!TEKS_PATTERN.test(teks) || /^A\.1[A-G]$/.test(teks)) errors.push(`Invalid content standard: ${teks}.`); if (contentStandards.has(teks)) errors.push(`Duplicate content standard: ${teks}.`); contentStandards.add(teks);
     if (!Array.isArray(module.available_modes)) errors.push(`Module ${module.module_id} needs available_modes.`);
     if (module.available_modes?.includes("lesson") && !module.lesson_path) errors.push(`Lesson module ${module.module_id} needs a lesson_path.`);
   }

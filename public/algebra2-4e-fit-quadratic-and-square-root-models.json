@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-4e-fit-quadratic-and-square-root-models",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.4E"
+  ],
+  "title": "Fit Quadratic and Square Root Models",
+  "student_objective": "I can use technology and tabular data to formulate a quadratic or square-root equation and use it to make a prediction.",
+  "teacher_objective": "Assess learners' ability to use technology and tabular data to formulate a quadratic or square-root equation and use it to make a prediction.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A4E-D01",
+      "A4E-D02",
+      "A4E-D03"
+    ],
+    "guided_item_ids": [
+      "A4E-G01",
+      "A4E-G02",
+      "A4E-G03",
+      "A4E-G04"
+    ],
+    "independent_item_ids": [
+      "A4E-P01",
+      "A4E-P02",
+      "A4E-P03",
+      "A4E-P04",
+      "A4E-P05"
+    ],
+    "mastery_item_ids": [
+      "A4E-M01",
+      "A4E-M02",
+      "A4E-M03",
+      "A4E-M04",
+      "A4E-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A4E-C01",
+      "title": "Choose a model family",
+      "content": "Look for a quadratic pattern or a square-root relationship in the data; use a graphing or regression tool when directed."
+    },
+    {
+      "id": "A4E-C02",
+      "title": "Fit with the data",
+      "content": "Substitute known points or use regression to estimate the parameters of the model."
+    },
+    {
+      "id": "A4E-C03",
+      "title": "Check the model",
+      "content": "Compare predicted outputs to the table and only predict within a reasonable domain for the situation."
+    }
+  ],
+  "items": [
+    {
+      "id": "A4E-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "A quadratic regression through (0,1),(1,3),(2,9) gives what exact model?",
+      "answer_key": "y=2x²+1",
+      "diagnostic_tag": "a4e_d",
+      "solution_steps": [
+        {
+          "equation": "y=2x²+1",
+          "explanation": "The model matches the three entries and gives 2(9)+1=19."
+        }
+      ]
+    },
+    {
+      "id": "A4E-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Fit a quadratic to (−1,0),(0,−1),(1,0).",
+      "answer_key": "y=x²−1",
+      "diagnostic_tag": "a4e_d",
+      "solution_steps": [
+        {
+          "equation": "y=x²−1",
+          "explanation": "Substitution gives 4−1=3."
+        }
+      ]
+    },
+    {
+      "id": "A4E-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "A square-root regression fits (0,1),(1,3),(4,5). State a model.",
+      "answer_key": "y=2√x+1",
+      "diagnostic_tag": "a4e_d",
+      "solution_steps": [
+        {
+          "equation": "y=2√x+1",
+          "explanation": "The table supports vertical scale 2 and shift 1; 2√9+1=7."
+        }
+      ]
+    },
+    {
+      "id": "A4E-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "A square-root data set includes (1,4),(2,3),(5,2). Find a model of the form a√(x−h)+k.",
+      "answer_key": "y=−√(x−1)+4",
+      "diagnostic_tag": "a4e_l",
+      "hint_steps": [
+        "The endpoint is (1,4); at x=5, −2+4=2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−√(x−1)+4",
+          "explanation": "The endpoint is (1,4); at x=5, −2+4=2."
+        }
+      ]
+    },
+    {
+      "id": "A4E-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Fit a quadratic to (0,0),(1,2),(2,6).",
+      "answer_key": "y=x²+x",
+      "diagnostic_tag": "a4e_l",
+      "hint_steps": [
+        "Substitute 3: 9+3=12.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=x²+x",
+          "explanation": "Substitute 3: 9+3=12."
+        }
+      ]
+    },
+    {
+      "id": "A4E-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Fit a square-root model to (0,0),(4,4),(9,6).",
+      "answer_key": "y=2√x",
+      "diagnostic_tag": "a4e_l",
+      "hint_steps": [
+        "Twice the square root of 16 is 8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=2√x",
+          "explanation": "Twice the square root of 16 is 8."
+        }
+      ]
+    },
+    {
+      "id": "A4E-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A quadratic fit uses (0,3),(1,0),(2,1). Find the exact quadratic.",
+      "answer_key": "y=2x²−5x+3",
+      "diagnostic_tag": "a4e_g",
+      "hint_steps": [
+        "Substitution gives 2−5+3=0.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=2x²−5x+3",
+          "explanation": "Substitution gives 2−5+3=0."
+        }
+      ]
+    },
+    {
+      "id": "A4E-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Fit a square-root model to (0,2),(1,1),(4,0).",
+      "answer_key": "y=−√x+2",
+      "diagnostic_tag": "a4e_g",
+      "hint_steps": [
+        "The model gives −3+2=−1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−√x+2",
+          "explanation": "The model gives −3+2=−1."
+        }
+      ]
+    },
+    {
+      "id": "A4E-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Find the quadratic through (−1,4),(0,1),(1,0).",
+      "answer_key": "y=x²−2x+1",
+      "diagnostic_tag": "a4e_g",
+      "hint_steps": [
+        "Completing the square shows the vertex at (1,0).",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=x²−2x+1",
+          "explanation": "Completing the square shows the vertex at (1,0)."
+        }
+      ]
+    },
+    {
+      "id": "A4E-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A square-root fit through (4,5),(5,7),(8,9) is requested. State a model.",
+      "answer_key": "y=2√(x−4)+5",
+      "diagnostic_tag": "a4e_g",
+      "hint_steps": [
+        "The radicand x−4 must be nonnegative.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=2√(x−4)+5",
+          "explanation": "The radicand x−4 must be nonnegative."
+        }
+      ]
+    },
+    {
+      "id": "A4E-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Use the model to predict y when x=3.",
+      "answer_key": "y=19",
+      "diagnostic_tag": "a4e_p",
+      "hint_steps": [
+        "The model matches the three entries and gives 2(9)+1=19.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=19",
+          "explanation": "The model matches the three entries and gives 2(9)+1=19."
+        }
+      ]
+    },
+    {
+      "id": "A4E-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What does the model predict at x=2?",
+      "answer_key": "y=3",
+      "diagnostic_tag": "a4e_p",
+      "hint_steps": [
+        "Substitution gives 4−1=3.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=3",
+          "explanation": "Substitution gives 4−1=3."
+        }
+      ]
+    },
+    {
+      "id": "A4E-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Use the model to predict y at x=9.",
+      "answer_key": "y=7",
+      "diagnostic_tag": "a4e_p",
+      "hint_steps": [
+        "The table supports vertical scale 2 and shift 1; 2√9+1=7.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=7",
+          "explanation": "The table supports vertical scale 2 and shift 1; 2√9+1=7."
+        }
+      ]
+    },
+    {
+      "id": "A4E-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Verify the model at x=5.",
+      "answer_key": "y=2",
+      "diagnostic_tag": "a4e_p",
+      "hint_steps": [
+        "The endpoint is (1,4); at x=5, −2+4=2.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=2",
+          "explanation": "The endpoint is (1,4); at x=5, −2+4=2."
+        }
+      ]
+    },
+    {
+      "id": "A4E-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What does the model predict at x=3?",
+      "answer_key": "y=12",
+      "diagnostic_tag": "a4e_p",
+      "hint_steps": [
+        "Substitute 3: 9+3=12.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=12",
+          "explanation": "Substitute 3: 9+3=12."
+        }
+      ]
+    },
+    {
+      "id": "A4E-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What model value corresponds to x=16?",
+      "answer_key": "y=8",
+      "diagnostic_tag": "a4e_m",
+      "hint_steps": [
+        "Twice the square root of 16 is 8.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=8",
+          "explanation": "Twice the square root of 16 is 8."
+        }
+      ]
+    },
+    {
+      "id": "A4E-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Check the model at x=1.",
+      "answer_key": "y=0",
+      "diagnostic_tag": "a4e_m",
+      "hint_steps": [
+        "Substitution gives 2−5+3=0.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=0",
+          "explanation": "Substitution gives 2−5+3=0."
+        }
+      ]
+    },
+    {
+      "id": "A4E-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is y when x=9?",
+      "answer_key": "y=−1",
+      "diagnostic_tag": "a4e_m",
+      "hint_steps": [
+        "The model gives −3+2=−1.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−1",
+          "explanation": "The model gives −3+2=−1."
+        }
+      ]
+    },
+    {
+      "id": "A4E-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the vertex form of the fitted model?",
+      "answer_key": "y=(x−1)²",
+      "diagnostic_tag": "a4e_m",
+      "hint_steps": [
+        "Completing the square shows the vertex at (1,0).",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=(x−1)²",
+          "explanation": "Completing the square shows the vertex at (1,0)."
+        }
+      ]
+    },
+    {
+      "id": "A4E-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What endpoint and domain does the model indicate?",
+      "answer_key": "endpoint (4,5); domain x≥4",
+      "diagnostic_tag": "a4e_m",
+      "hint_steps": [
+        "The radicand x−4 must be nonnegative.",
+        "Check the original equation, transformed graph, or contextual restriction."
+      ],
+      "solution_steps": [
+        {
+          "equation": "endpoint (4,5); domain x≥4",
+          "explanation": "The radicand x−4 must be nonnegative."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "module_id": "alg2-3g-interpret-feasible-solutions",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.3G"
+  ],
+  "title": "Interpret Feasible Solutions",
+  "student_objective": "I can determine whether an ordered pair is a possible solution to a system of linear inequalities and explain what it means in context.",
+  "teacher_objective": "Assess learners' ability to determine whether an ordered pair is a possible solution to a system of linear inequalities and explain what it means in context.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A3G-D01",
+      "A3G-D02",
+      "A3G-D03"
+    ],
+    "guided_item_ids": [
+      "A3G-G01",
+      "A3G-G02",
+      "A3G-G03",
+      "A3G-G04"
+    ],
+    "independent_item_ids": [
+      "A3G-P01",
+      "A3G-P02",
+      "A3G-P03",
+      "A3G-P04",
+      "A3G-P05"
+    ],
+    "mastery_item_ids": [
+      "A3G-M01",
+      "A3G-M02",
+      "A3G-M03",
+      "A3G-M04",
+      "A3G-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A3G-C01",
+      "title": "Test every constraint",
+      "content": "Substitute the proposed values into each inequality in the system."
+    },
+    {
+      "id": "A3G-C02",
+      "title": "Honor the variable meaning",
+      "content": "Counts are usually nonnegative whole numbers; measurements can have different allowed values."
+    },
+    {
+      "id": "A3G-C03",
+      "title": "Explain feasibility",
+      "content": "A point is feasible only if it meets every mathematical constraint and every contextual restriction."
+    }
+  ],
+  "items": [
+    {
+      "id": "A3G-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For x≥0, y≥0, x+y≤10, is (4,5) feasible?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3g_core_skill",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "Both coordinates are nonnegative and the total stays within capacity."
+        }
+      ]
+    },
+    {
+      "id": "A3G-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "For x≥0, y≥0, x+y≤10, is (6,5) feasible?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3g_core_skill",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The pair exceeds the maximum total."
+        }
+      ]
+    },
+    {
+      "id": "A3G-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "A store can sell at most 8 items. Is (x,y)=(3,4) a possible pair of two item counts?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3g_core_skill",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "Both are nonnegative whole numbers and sum to less than 8."
+        }
+      ]
+    },
+    {
+      "id": "A3G-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Can (2.5,3) represent counts of two products?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3g_worked",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "A fractional product count is not possible."
+        }
+      ]
+    },
+    {
+      "id": "A3G-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "A budget system includes 5x+4y≤40 and x,y≥0. Is (4,5) feasible?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3g_worked",
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "It meets the budget exactly and has nonnegative quantities."
+        }
+      ]
+    },
+    {
+      "id": "A3G-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Under 5x+4y≤40, is (5,4) feasible?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3g_worked",
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "The point exceeds the budget."
+        }
+      ]
+    },
+    {
+      "id": "A3G-G01",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For y≥2x and x≥0, is (3,7) feasible?",
+      "answer_key": "yes",
+      "diagnostic_tag": "a3g_guided",
+      "hint_steps": [
+        "It also has a nonnegative x-coordinate.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes",
+          "explanation": "It also has a nonnegative x-coordinate."
+        }
+      ]
+    },
+    {
+      "id": "A3G-G02",
+      "type": "guided_practice",
+      "difficulty": "Grade-level",
+      "prompt": "For y≥2x and x≥0, is (4,7) feasible?",
+      "answer_key": "no",
+      "diagnostic_tag": "a3g_guided",
+      "hint_steps": [
+        "It violates the minimum relationship.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "no",
+          "explanation": "It violates the minimum relationship."
+        }
+      ]
+    },
+    {
+      "id": "A3G-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "A feasible point is (2,6) where x is adult tickets and y is student tickets. Interpret the coordinates.",
+      "answer_key": "2 adult tickets and 6 student tickets",
+      "diagnostic_tag": "a3g_guided",
+      "hint_steps": [
+        "The ordered pair records the two category counts.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2 adult tickets and 6 student tickets",
+          "explanation": "The ordered pair records the two category counts."
+        }
+      ]
+    },
+    {
+      "id": "A3G-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Why must a candidate point satisfy every inequality in a system?",
+      "answer_key": "because the situation must meet all constraints at once",
+      "diagnostic_tag": "a3g_guided",
+      "hint_steps": [
+        "The feasible region is the intersection of the half-planes.",
+        "Check the stated restrictions and substitute your result into the original conditions."
+      ],
+      "solution_steps": [
+        {
+          "equation": "because the situation must meet all constraints at once",
+          "explanation": "The feasible region is the intersection of the half-planes."
+        }
+      ]
+    },
+    {
+      "id": "A3G-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check nonnegativity and the total.",
+      "answer_key": "4+5=9≤10",
+      "diagnostic_tag": "a3g_reasoning",
+      "hint_steps": [
+        "Both coordinates are nonnegative and the total stays within capacity.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "4+5=9≤10",
+          "explanation": "Both coordinates are nonnegative and the total stays within capacity."
+        }
+      ]
+    },
+    {
+      "id": "A3G-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Check the total constraint.",
+      "answer_key": "6+5=11>10",
+      "diagnostic_tag": "a3g_reasoning",
+      "hint_steps": [
+        "The pair exceeds the maximum total.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "6+5=11>10",
+          "explanation": "The pair exceeds the maximum total."
+        }
+      ]
+    },
+    {
+      "id": "A3G-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Are the counts whole and within the limit?",
+      "answer_key": "yes; total 7",
+      "diagnostic_tag": "a3g_reasoning",
+      "hint_steps": [
+        "Both are nonnegative whole numbers and sum to less than 8.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "yes; total 7",
+          "explanation": "Both are nonnegative whole numbers and sum to less than 8."
+        }
+      ]
+    },
+    {
+      "id": "A3G-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What restriction applies to counts?",
+      "answer_key": "counts must be whole numbers",
+      "diagnostic_tag": "a3g_reasoning",
+      "hint_steps": [
+        "A fractional product count is not possible.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "counts must be whole numbers",
+          "explanation": "A fractional product count is not possible."
+        }
+      ]
+    },
+    {
+      "id": "A3G-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "Calculate the spending.",
+      "answer_key": "5(4)+4(5)=40",
+      "diagnostic_tag": "a3g_reasoning",
+      "hint_steps": [
+        "It meets the budget exactly and has nonnegative quantities.",
+        "Use the result to check the original condition(s)."
+      ],
+      "solution_steps": [
+        {
+          "equation": "5(4)+4(5)=40",
+          "explanation": "It meets the budget exactly and has nonnegative quantities."
+        }
+      ]
+    },
+    {
+      "id": "A3G-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Calculate the spending.",
+      "answer_key": "25+16=41>40",
+      "diagnostic_tag": "a3g_mastery",
+      "hint_steps": [
+        "The point exceeds the budget.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "25+16=41>40",
+          "explanation": "The point exceeds the budget."
+        }
+      ]
+    },
+    {
+      "id": "A3G-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Compare y with 2x.",
+      "answer_key": "7≥6",
+      "diagnostic_tag": "a3g_mastery",
+      "hint_steps": [
+        "It also has a nonnegative x-coordinate.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "7≥6",
+          "explanation": "It also has a nonnegative x-coordinate."
+        }
+      ]
+    },
+    {
+      "id": "A3G-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Compare y with 2x.",
+      "answer_key": "7<8",
+      "diagnostic_tag": "a3g_mastery",
+      "hint_steps": [
+        "It violates the minimum relationship.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "7<8",
+          "explanation": "It violates the minimum relationship."
+        }
+      ]
+    },
+    {
+      "id": "A3G-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "How many total tickets does the point represent?",
+      "answer_key": "8 tickets",
+      "diagnostic_tag": "a3g_mastery",
+      "hint_steps": [
+        "The ordered pair records the two category counts.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "8 tickets",
+          "explanation": "The ordered pair records the two category counts."
+        }
+      ]
+    },
+    {
+      "id": "A3G-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What does the overlap represent?",
+      "answer_key": "the choices that satisfy all conditions",
+      "diagnostic_tag": "a3g_mastery",
+      "hint_steps": [
+        "The feasible region is the intersection of the half-planes.",
+        "Verify the answer in the original system, model, graph, or context."
+      ],
+      "solution_steps": [
+        {
+          "equation": "the choices that satisfy all conditions",
+          "explanation": "The feasible region is the intersection of the half-planes."
+        }
+      ]
+    }
+  ]
+}

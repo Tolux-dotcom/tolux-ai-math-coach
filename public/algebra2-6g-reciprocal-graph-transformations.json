@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-6g-reciprocal-graph-transformations",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.6G"
+  ],
+  "title": "Transform Reciprocal Graphs",
+  "student_objective": "I can analyze how scales, reflections, and shifts change key attributes and asymptotes of f(x)=1/x.",
+  "teacher_objective": "Assess learners' ability to analyze how scales, reflections, and shifts change key attributes and asymptotes of f(x)=1/x.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A6G-D01",
+      "A6G-D02",
+      "A6G-D03"
+    ],
+    "guided_item_ids": [
+      "A6G-G01",
+      "A6G-G02",
+      "A6G-G03",
+      "A6G-G04"
+    ],
+    "independent_item_ids": [
+      "A6G-P01",
+      "A6G-P02",
+      "A6G-P03",
+      "A6G-P04",
+      "A6G-P05"
+    ],
+    "mastery_item_ids": [
+      "A6G-M01",
+      "A6G-M02",
+      "A6G-M03",
+      "A6G-M04",
+      "A6G-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A6G-C01",
+      "title": "Scale and reflect",
+      "content": "a(1/x) changes vertical scale; negative a reflects over the x-axis."
+    },
+    {
+      "id": "A6G-C02",
+      "title": "Horizontal changes",
+      "content": "1/(b(x−c)) changes horizontal scale and moves the vertical asymptote to x=c."
+    },
+    {
+      "id": "A6G-C03",
+      "title": "Track both asymptotes",
+      "content": "Adding d moves the horizontal asymptote from y=0 to y=d; the vertical asymptote follows the denominator."
+    }
+  ],
+  "items": [
+    {
+      "id": "A6G-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Describe g(x)=3/x relative to 1/x.",
+      "answer_key": "vertical stretch by 3",
+      "diagnostic_tag": "a6g_d",
+      "solution_steps": [
+        {
+          "equation": "vertical stretch by 3",
+          "explanation": "The horizontal and vertical asymptotes remain the axes."
+        }
+      ]
+    },
+    {
+      "id": "A6G-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Describe g(x)=−1/x.",
+      "answer_key": "reflection across the x-axis",
+      "diagnostic_tag": "a6g_d",
+      "solution_steps": [
+        {
+          "equation": "reflection across the x-axis",
+          "explanation": "The sign change reflects outputs but keeps both asymptotes."
+        }
+      ]
+    },
+    {
+      "id": "A6G-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Describe g(x)=1/(2x) relative to 1/x.",
+      "answer_key": "horizontal compression by 1/2",
+      "diagnostic_tag": "a6g_d",
+      "solution_steps": [
+        {
+          "equation": "horizontal compression by 1/2",
+          "explanation": "The denominator is zero at x=0."
+        }
+      ]
+    },
+    {
+      "id": "A6G-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Describe g(x)=1/(−2x).",
+      "answer_key": "reflection across y-axis and horizontal compression by 1/2",
+      "diagnostic_tag": "a6g_l",
+      "hint_steps": [
+        "The reciprocal output can never be zero.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "reflection across y-axis and horizontal compression by 1/2",
+          "explanation": "The reciprocal output can never be zero."
+        }
+      ]
+    },
+    {
+      "id": "A6G-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=1/(x−3).",
+      "answer_key": "shift right 3",
+      "diagnostic_tag": "a6g_l",
+      "hint_steps": [
+        "The denominator is zero at x=3.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift right 3",
+          "explanation": "The denominator is zero at x=3."
+        }
+      ]
+    },
+    {
+      "id": "A6G-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=1/(x+2).",
+      "answer_key": "shift left 2",
+      "diagnostic_tag": "a6g_l",
+      "hint_steps": [
+        "Rewrite x+2 as x−(−2).",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift left 2",
+          "explanation": "Rewrite x+2 as x−(−2)."
+        }
+      ]
+    },
+    {
+      "id": "A6G-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=1/x+4.",
+      "answer_key": "shift up 4",
+      "diagnostic_tag": "a6g_g",
+      "hint_steps": [
+        "The parent horizontal asymptote moves up 4.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift up 4",
+          "explanation": "The parent horizontal asymptote moves up 4."
+        }
+      ]
+    },
+    {
+      "id": "A6G-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Describe g(x)=1/x−3.",
+      "answer_key": "shift down 3",
+      "diagnostic_tag": "a6g_g",
+      "hint_steps": [
+        "The graph approaches −3 for large positive or negative x.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "shift down 3",
+          "explanation": "The graph approaches −3 for large positive or negative x."
+        }
+      ]
+    },
+    {
+      "id": "A6G-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For g(x)=2/(x−1)+5, state both asymptotes.",
+      "answer_key": "x=1 and y=5",
+      "diagnostic_tag": "a6g_g",
+      "hint_steps": [
+        "The shifted reciprocal has a vertical and a horizontal asymptote.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=1 and y=5",
+          "explanation": "The shifted reciprocal has a vertical and a horizontal asymptote."
+        }
+      ]
+    },
+    {
+      "id": "A6G-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "For g(x)=−1/(2(x+4))−2, state the asymptotes.",
+      "answer_key": "x=−4 and y=−2",
+      "diagnostic_tag": "a6g_g",
+      "hint_steps": [
+        "The denominator zero gives x=−4; the vertical shift gives y=−2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−4 and y=−2",
+          "explanation": "The denominator zero gives x=−4; the vertical shift gives y=−2."
+        }
+      ]
+    },
+    {
+      "id": "A6G-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the range?",
+      "answer_key": "y≠0",
+      "diagnostic_tag": "a6g_p",
+      "hint_steps": [
+        "The horizontal and vertical asymptotes remain the axes.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y≠0",
+          "explanation": "The horizontal and vertical asymptotes remain the axes."
+        }
+      ]
+    },
+    {
+      "id": "A6G-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What are its asymptotes?",
+      "answer_key": "x=0 and y=0",
+      "diagnostic_tag": "a6g_p",
+      "hint_steps": [
+        "The sign change reflects outputs but keeps both asymptotes.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=0 and y=0",
+          "explanation": "The sign change reflects outputs but keeps both asymptotes."
+        }
+      ]
+    },
+    {
+      "id": "A6G-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Where is its vertical asymptote?",
+      "answer_key": "x=0",
+      "diagnostic_tag": "a6g_p",
+      "hint_steps": [
+        "The denominator is zero at x=0.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=0",
+          "explanation": "The denominator is zero at x=0."
+        }
+      ]
+    },
+    {
+      "id": "A6G-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What is its range?",
+      "answer_key": "y≠0",
+      "diagnostic_tag": "a6g_p",
+      "hint_steps": [
+        "The reciprocal output can never be zero.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y≠0",
+          "explanation": "The reciprocal output can never be zero."
+        }
+      ]
+    },
+    {
+      "id": "A6G-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the vertical asymptote?",
+      "answer_key": "x=3",
+      "diagnostic_tag": "a6g_p",
+      "hint_steps": [
+        "The denominator is zero at x=3.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=3",
+          "explanation": "The denominator is zero at x=3."
+        }
+      ]
+    },
+    {
+      "id": "A6G-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the vertical asymptote?",
+      "answer_key": "x=−2",
+      "diagnostic_tag": "a6g_m",
+      "hint_steps": [
+        "Rewrite x+2 as x−(−2).",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=−2",
+          "explanation": "Rewrite x+2 as x−(−2)."
+        }
+      ]
+    },
+    {
+      "id": "A6G-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What is the horizontal asymptote?",
+      "answer_key": "y=4",
+      "diagnostic_tag": "a6g_m",
+      "hint_steps": [
+        "The parent horizontal asymptote moves up 4.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=4",
+          "explanation": "The parent horizontal asymptote moves up 4."
+        }
+      ]
+    },
+    {
+      "id": "A6G-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is the horizontal asymptote?",
+      "answer_key": "y=−3",
+      "diagnostic_tag": "a6g_m",
+      "hint_steps": [
+        "The graph approaches −3 for large positive or negative x.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "y=−3",
+          "explanation": "The graph approaches −3 for large positive or negative x."
+        }
+      ]
+    },
+    {
+      "id": "A6G-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What is excluded from the domain and range?",
+      "answer_key": "x=1; y=5",
+      "diagnostic_tag": "a6g_m",
+      "hint_steps": [
+        "The shifted reciprocal has a vertical and a horizontal asymptote.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x=1; y=5",
+          "explanation": "The shifted reciprocal has a vertical and a horizontal asymptote."
+        }
+      ]
+    },
+    {
+      "id": "A6G-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What transformation shifts the horizontal asymptote?",
+      "answer_key": "down 2",
+      "diagnostic_tag": "a6g_m",
+      "hint_steps": [
+        "The denominator zero gives x=−4; the vertical shift gives y=−2.",
+        "Check the original equation, denominator restrictions, or graph attributes."
+      ],
+      "solution_steps": [
+        {
+          "equation": "down 2",
+          "explanation": "The denominator zero gives x=−4; the vertical shift gives y=−2."
+        }
+      ]
+    }
+  ]
+}

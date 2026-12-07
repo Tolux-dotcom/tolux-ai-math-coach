@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7d-linear-factors-of-cubic-and-quartic-functions",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7D"
+  ],
+  "title": "Find Linear Factors of Cubic and Quartic Functions",
+  "student_objective": "I can use algebraic methods to determine linear factors of cubic and quartic polynomial functions.",
+  "teacher_objective": "Assess learners' ability to use algebraic methods to determine linear factors of cubic and quartic polynomial functions.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7D-D01",
+      "A7D-D02",
+      "A7D-D03"
+    ],
+    "guided_item_ids": [
+      "A7D-G01",
+      "A7D-G02",
+      "A7D-G03",
+      "A7D-G04"
+    ],
+    "independent_item_ids": [
+      "A7D-P01",
+      "A7D-P02",
+      "A7D-P03",
+      "A7D-P04",
+      "A7D-P05"
+    ],
+    "mastery_item_ids": [
+      "A7D-M01",
+      "A7D-M02",
+      "A7D-M03",
+      "A7D-M04",
+      "A7D-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7D-C01",
+      "title": "Connect roots and factors",
+      "content": "If r is a zero, then x−r is a linear factor."
+    },
+    {
+      "id": "A7D-C02",
+      "title": "Search for rational roots",
+      "content": "Use possible rational zeros, substitution, or synthetic division to find a factor."
+    },
+    {
+      "id": "A7D-C03",
+      "title": "Continue factoring",
+      "content": "Divide out each linear factor and factor the remaining polynomial when possible."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7D-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Factor f(x)=x³−6x²+11x−6 into linear factors.",
+      "answer_key": "(x−1)(x−2)(x−3)",
+      "diagnostic_tag": "a7d_d",
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x−2)(x−3)",
+          "explanation": "Each zero r gives a factor x−r."
+        }
+      ]
+    },
+    {
+      "id": "A7D-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Factor f(x)=x³−4x²+x+6.",
+      "answer_key": "(x−3)(x−2)(x+1)",
+      "diagnostic_tag": "a7d_d",
+      "solution_steps": [
+        {
+          "equation": "(x−3)(x−2)(x+1)",
+          "explanation": "Test the rational roots and divide out each factor."
+        }
+      ]
+    },
+    {
+      "id": "A7D-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Factor f(x)=x³−x²−4x+4.",
+      "answer_key": "(x−1)(x−2)(x+2)",
+      "diagnostic_tag": "a7d_d",
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x−2)(x+2)",
+          "explanation": "Continue by factoring x²−4."
+        }
+      ]
+    },
+    {
+      "id": "A7D-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Factor f(x)=x⁴−5x²+4 into linear factors.",
+      "answer_key": "(x−1)(x+1)(x−2)(x+2)",
+      "diagnostic_tag": "a7d_l",
+      "hint_steps": [
+        "Factor u²−5u+4, then difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)(x−2)(x+2)",
+          "explanation": "Factor u²−5u+4, then difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=x⁴−5x³+5x²+5x−6.",
+      "answer_key": "(x−1)(x+1)(x−2)(x−3)",
+      "diagnostic_tag": "a7d_l",
+      "hint_steps": [
+        "Test rational roots and continue dividing.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)(x−2)(x−3)",
+          "explanation": "Test rational roots and continue dividing."
+        }
+      ]
+    },
+    {
+      "id": "A7D-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=x³+2x²−x−2.",
+      "answer_key": "(x+2)(x−1)(x+1)",
+      "diagnostic_tag": "a7d_l",
+      "hint_steps": [
+        "Factor by grouping, then use difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+2)(x−1)(x+1)",
+          "explanation": "Factor by grouping, then use difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=x⁴−x².",
+      "answer_key": "x²(x−1)(x+1)",
+      "diagnostic_tag": "a7d_g",
+      "hint_steps": [
+        "Factor out x², then factor x²−1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²(x−1)(x+1)",
+          "explanation": "Factor out x², then factor x²−1."
+        }
+      ]
+    },
+    {
+      "id": "A7D-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=2x³−8x.",
+      "answer_key": "2x(x−2)(x+2)",
+      "diagnostic_tag": "a7d_g",
+      "hint_steps": [
+        "Then factor the difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x(x−2)(x+2)",
+          "explanation": "Then factor the difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=x⁴−10x²+9.",
+      "answer_key": "(x−1)(x+1)(x−3)(x+3)",
+      "diagnostic_tag": "a7d_g",
+      "hint_steps": [
+        "Factor as (u−1)(u−9), then factor each difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)(x−3)(x+3)",
+          "explanation": "Factor as (u−1)(u−9), then factor each difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor f(x)=x³+3x²−4x−12.",
+      "answer_key": "(x+3)(x−2)(x+2)",
+      "diagnostic_tag": "a7d_g",
+      "hint_steps": [
+        "Factor x+3, then factor x²−4.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+3)(x−2)(x+2)",
+          "explanation": "Factor x+3, then factor x²−4."
+        }
+      ]
+    },
+    {
+      "id": "A7D-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What are the zeros?",
+      "answer_key": "1, 2, and 3",
+      "diagnostic_tag": "a7d_p",
+      "hint_steps": [
+        "Each zero r gives a factor x−r.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "1, 2, and 3",
+          "explanation": "Each zero r gives a factor x−r."
+        }
+      ]
+    },
+    {
+      "id": "A7D-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "Which root gives the factor x+1?",
+      "answer_key": "−1",
+      "diagnostic_tag": "a7d_p",
+      "hint_steps": [
+        "Test the rational roots and divide out each factor.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "−1",
+          "explanation": "Test the rational roots and divide out each factor."
+        }
+      ]
+    },
+    {
+      "id": "A7D-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "How can grouping begin?",
+      "answer_key": "x²(x−1)−4(x−1)",
+      "diagnostic_tag": "a7d_p",
+      "hint_steps": [
+        "Continue by factoring x²−4.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²(x−1)−4(x−1)",
+          "explanation": "Continue by factoring x²−4."
+        }
+      ]
+    },
+    {
+      "id": "A7D-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What substitution can simplify the quadratic in x²?",
+      "answer_key": "u=x²",
+      "diagnostic_tag": "a7d_p",
+      "hint_steps": [
+        "Factor u²−5u+4, then difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "u=x²",
+          "explanation": "Factor u²−5u+4, then difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What is the constant term's relationship to the roots?",
+      "answer_key": "their product is −6",
+      "diagnostic_tag": "a7d_p",
+      "hint_steps": [
+        "Test rational roots and continue dividing.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "their product is −6",
+          "explanation": "Test rational roots and continue dividing."
+        }
+      ]
+    },
+    {
+      "id": "A7D-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which grouping exposes a factor?",
+      "answer_key": "x²(x+2)−1(x+2)",
+      "diagnostic_tag": "a7d_m",
+      "hint_steps": [
+        "Factor by grouping, then use difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²(x+2)−1(x+2)",
+          "explanation": "Factor by grouping, then use difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What are its distinct linear factors?",
+      "answer_key": "x, x−1, and x+1",
+      "diagnostic_tag": "a7d_m",
+      "hint_steps": [
+        "Factor out x², then factor x²−1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x, x−1, and x+1",
+          "explanation": "Factor out x², then factor x²−1."
+        }
+      ]
+    },
+    {
+      "id": "A7D-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Which factorization comes first?",
+      "answer_key": "2x(x²−4)",
+      "diagnostic_tag": "a7d_m",
+      "hint_steps": [
+        "Then factor the difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x(x²−4)",
+          "explanation": "Then factor the difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What quadratic in u=x² should be factored?",
+      "answer_key": "u²−10u+9",
+      "diagnostic_tag": "a7d_m",
+      "hint_steps": [
+        "Factor as (u−1)(u−9), then factor each difference of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "u²−10u+9",
+          "explanation": "Factor as (u−1)(u−9), then factor each difference of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7D-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "How does grouping reveal the first factor?",
+      "answer_key": "x²(x+3)−4(x+3)",
+      "diagnostic_tag": "a7d_m",
+      "hint_steps": [
+        "Factor x+3, then factor x²−4.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²(x+3)−4(x+3)",
+          "explanation": "Factor x+3, then factor x²−4."
+        }
+      ]
+    }
+  ]
+}

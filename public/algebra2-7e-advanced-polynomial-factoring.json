@@ -1,0 +1,450 @@
+{
+  "module_id": "alg2-7e-advanced-polynomial-factoring",
+  "version": "1.0.0-preview",
+  "course": "Algebra 2",
+  "teks": [
+    "A.7E"
+  ],
+  "title": "Factor Polynomials by Grouping and Cube Identities",
+  "student_objective": "I can factor cubic and quartic polynomial expressions, including sums and differences of cubes and grouping.",
+  "teacher_objective": "Assess learners' ability to factor cubic and quartic polynomial expressions, including sums and differences of cubes and grouping.",
+  "mastery_policy": {
+    "threshold_percent": 80,
+    "minimum_mastery_items": 5,
+    "critical_misconceptions_allowed": 0,
+    "requires_explanation_item": false,
+    "recheck_after_remediation_items": 2
+  },
+  "lesson_settings": {
+    "diagnostic_item_ids": [
+      "A7E-D01",
+      "A7E-D02",
+      "A7E-D03"
+    ],
+    "guided_item_ids": [
+      "A7E-G01",
+      "A7E-G02",
+      "A7E-G03",
+      "A7E-G04"
+    ],
+    "independent_item_ids": [
+      "A7E-P01",
+      "A7E-P02",
+      "A7E-P03",
+      "A7E-P04",
+      "A7E-P05"
+    ],
+    "mastery_item_ids": [
+      "A7E-M01",
+      "A7E-M02",
+      "A7E-M03",
+      "A7E-M04",
+      "A7E-M05"
+    ],
+    "assessed_items_in_core_lesson": 20
+  },
+  "lesson_flow": [
+    {
+      "step": 1,
+      "type": "prerequisite_diagnostic",
+      "label": "Check prior knowledge"
+    },
+    {
+      "step": 2,
+      "type": "concept",
+      "label": "Learn the key ideas"
+    },
+    {
+      "step": 3,
+      "type": "worked_examples",
+      "label": "Study worked examples"
+    },
+    {
+      "step": 4,
+      "type": "guided_practice",
+      "label": "Practice with Tolux"
+    },
+    {
+      "step": 5,
+      "type": "independent_practice",
+      "label": "Try it yourself"
+    },
+    {
+      "step": 6,
+      "type": "mastery_check",
+      "label": "Check mastery"
+    },
+    {
+      "step": 7,
+      "type": "remediation_or_complete",
+      "label": "Review or move ahead"
+    }
+  ],
+  "concept_cards": [
+    {
+      "id": "A7E-C01",
+      "title": "Use cube identities",
+      "content": "a³+b³=(a+b)(a²−ab+b²); a³−b³=(a−b)(a²+ab+b²)."
+    },
+    {
+      "id": "A7E-C02",
+      "title": "Group four terms",
+      "content": "Group terms to create a common binomial factor, then factor the remaining expression."
+    },
+    {
+      "id": "A7E-C03",
+      "title": "Continue when possible",
+      "content": "Factor any difference of squares or common factors; multiply factors to verify."
+    }
+  ],
+  "items": [
+    {
+      "id": "A7E-D01",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Factor x³+8.",
+      "answer_key": "(x+2)(x²−2x+4)",
+      "diagnostic_tag": "a7e_d",
+      "solution_steps": [
+        {
+          "equation": "(x+2)(x²−2x+4)",
+          "explanation": "Use a= x and b=2."
+        }
+      ]
+    },
+    {
+      "id": "A7E-D02",
+      "type": "diagnostic",
+      "difficulty": "Foundational",
+      "prompt": "Factor x³−27.",
+      "answer_key": "(x−3)(x²+3x+9)",
+      "diagnostic_tag": "a7e_d",
+      "solution_steps": [
+        {
+          "equation": "(x−3)(x²+3x+9)",
+          "explanation": "Use the difference-of-cubes identity."
+        }
+      ]
+    },
+    {
+      "id": "A7E-D03",
+      "type": "diagnostic",
+      "difficulty": "Grade-level",
+      "prompt": "Factor 8x³+27.",
+      "answer_key": "(2x+3)(4x²−6x+9)",
+      "diagnostic_tag": "a7e_d",
+      "solution_steps": [
+        {
+          "equation": "(2x+3)(4x²−6x+9)",
+          "explanation": "Apply the sum-of-cubes pattern."
+        }
+      ]
+    },
+    {
+      "id": "A7E-L01",
+      "type": "worked_example",
+      "difficulty": "Grade-level",
+      "prompt": "Factor 8x³−1.",
+      "answer_key": "(2x−1)(4x²+2x+1)",
+      "diagnostic_tag": "a7e_l",
+      "hint_steps": [
+        "Use a³−b³ with a=2x and b=1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2x−1)(4x²+2x+1)",
+          "explanation": "Use a³−b³ with a=2x and b=1."
+        }
+      ]
+    },
+    {
+      "id": "A7E-L02",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Factor x³+3x²+2x+6 by grouping.",
+      "answer_key": "(x+3)(x²+2)",
+      "diagnostic_tag": "a7e_l",
+      "hint_steps": [
+        "Group x²(x+3)+2(x+3).",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x+3)(x²+2)",
+          "explanation": "Group x²(x+3)+2(x+3)."
+        }
+      ]
+    },
+    {
+      "id": "A7E-L03",
+      "type": "worked_example",
+      "difficulty": "Challenging",
+      "prompt": "Factor x³−x²−4x+4 completely.",
+      "answer_key": "(x−1)(x−2)(x+2)",
+      "diagnostic_tag": "a7e_l",
+      "hint_steps": [
+        "Factor x−1, then factor x²−4.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x−2)(x+2)",
+          "explanation": "Factor x−1, then factor x²−4."
+        }
+      ]
+    },
+    {
+      "id": "A7E-G01",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor x⁴−16 over the real numbers.",
+      "answer_key": "(x−2)(x+2)(x²+4)",
+      "diagnostic_tag": "a7e_g",
+      "hint_steps": [
+        "Factor x²−4 and retain x²+4 as an irreducible real quadratic.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−2)(x+2)(x²+4)",
+          "explanation": "Factor x²−4 and retain x²+4 as an irreducible real quadratic."
+        }
+      ]
+    },
+    {
+      "id": "A7E-G02",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor x⁴+2x³−x²−2x completely.",
+      "answer_key": "x(x+2)(x−1)(x+1)",
+      "diagnostic_tag": "a7e_g",
+      "hint_steps": [
+        "Group x³(x+2)−x(x+2), then factor x³−x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x(x+2)(x−1)(x+1)",
+          "explanation": "Group x³(x+2)−x(x+2), then factor x³−x."
+        }
+      ]
+    },
+    {
+      "id": "A7E-G03",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor x⁴−5x²+4 completely.",
+      "answer_key": "(x−1)(x+1)(x−2)(x+2)",
+      "diagnostic_tag": "a7e_g",
+      "hint_steps": [
+        "Factor u²−5u+4, then factor both differences of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)(x−2)(x+2)",
+          "explanation": "Factor u²−5u+4, then factor both differences of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7E-G04",
+      "type": "guided_practice",
+      "difficulty": "Challenging",
+      "prompt": "Factor x⁴−1 completely over the real numbers.",
+      "answer_key": "(x−1)(x+1)(x²+1)",
+      "diagnostic_tag": "a7e_g",
+      "hint_steps": [
+        "Use difference of squares twice, noting x²+1 has no real linear factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(x−1)(x+1)(x²+1)",
+          "explanation": "Use difference of squares twice, noting x²+1 has no real linear factors."
+        }
+      ]
+    },
+    {
+      "id": "A7E-P01",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What cube identity applies?",
+      "answer_key": "sum of cubes",
+      "diagnostic_tag": "a7e_p",
+      "hint_steps": [
+        "Use a= x and b=2.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "sum of cubes",
+          "explanation": "Use a= x and b=2."
+        }
+      ]
+    },
+    {
+      "id": "A7E-P02",
+      "type": "independent_practice",
+      "difficulty": "Foundational",
+      "prompt": "What is the quadratic factor?",
+      "answer_key": "x²+3x+9",
+      "diagnostic_tag": "a7e_p",
+      "hint_steps": [
+        "Use the difference-of-cubes identity.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²+3x+9",
+          "explanation": "Use the difference-of-cubes identity."
+        }
+      ]
+    },
+    {
+      "id": "A7E-P03",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "What are the two cubes?",
+      "answer_key": "(2x)³ and 3³",
+      "diagnostic_tag": "a7e_p",
+      "hint_steps": [
+        "Apply the sum-of-cubes pattern.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "(2x)³ and 3³",
+          "explanation": "Apply the sum-of-cubes pattern."
+        }
+      ]
+    },
+    {
+      "id": "A7E-P04",
+      "type": "independent_practice",
+      "difficulty": "Grade-level",
+      "prompt": "Which binomial is the linear factor?",
+      "answer_key": "2x−1",
+      "diagnostic_tag": "a7e_p",
+      "hint_steps": [
+        "Use a³−b³ with a=2x and b=1.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "2x−1",
+          "explanation": "Use a³−b³ with a=2x and b=1."
+        }
+      ]
+    },
+    {
+      "id": "A7E-P05",
+      "type": "independent_practice",
+      "difficulty": "Challenging",
+      "prompt": "What common binomial appears after grouping?",
+      "answer_key": "x+3",
+      "diagnostic_tag": "a7e_p",
+      "hint_steps": [
+        "Group x²(x+3)+2(x+3).",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x+3",
+          "explanation": "Group x²(x+3)+2(x+3)."
+        }
+      ]
+    },
+    {
+      "id": "A7E-M01",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "What grouping exposes the first factor?",
+      "answer_key": "x²(x−1)−4(x−1)",
+      "diagnostic_tag": "a7e_m",
+      "hint_steps": [
+        "Factor x−1, then factor x²−4.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²(x−1)−4(x−1)",
+          "explanation": "Factor x−1, then factor x²−4."
+        }
+      ]
+    },
+    {
+      "id": "A7E-M02",
+      "type": "mastery_check",
+      "difficulty": "Grade-level",
+      "prompt": "Which identity is used first?",
+      "answer_key": "difference of squares",
+      "diagnostic_tag": "a7e_m",
+      "hint_steps": [
+        "Factor x²−4 and retain x²+4 as an irreducible real quadratic.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "difference of squares",
+          "explanation": "Factor x²−4 and retain x²+4 as an irreducible real quadratic."
+        }
+      ]
+    },
+    {
+      "id": "A7E-M03",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What common binomial appears by grouping?",
+      "answer_key": "x+2",
+      "diagnostic_tag": "a7e_m",
+      "hint_steps": [
+        "Group x³(x+2)−x(x+2), then factor x³−x.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x+2",
+          "explanation": "Group x³(x+2)−x(x+2), then factor x³−x."
+        }
+      ]
+    },
+    {
+      "id": "A7E-M04",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "What substitution simplifies the expression?",
+      "answer_key": "u=x²",
+      "diagnostic_tag": "a7e_m",
+      "hint_steps": [
+        "Factor u²−5u+4, then factor both differences of squares.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "u=x²",
+          "explanation": "Factor u²−5u+4, then factor both differences of squares."
+        }
+      ]
+    },
+    {
+      "id": "A7E-M05",
+      "type": "mastery_check",
+      "difficulty": "Challenging",
+      "prompt": "Which factor remains irreducible over the reals?",
+      "answer_key": "x²+1",
+      "diagnostic_tag": "a7e_m",
+      "hint_steps": [
+        "Use difference of squares twice, noting x²+1 has no real linear factors.",
+        "Check restrictions and verify the result in the original form."
+      ],
+      "solution_steps": [
+        {
+          "equation": "x²+1",
+          "explanation": "Use difference of squares twice, noting x²+1 has no real linear factors."
+        }
+      ]
+    }
+  ]
+}
