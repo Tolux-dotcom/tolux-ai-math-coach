@@ -167,3 +167,33 @@ test('token-refresh failure clears the dashboard auth deadline without another r
   assert.equal(state.requests.length, 1);
   assert.equal(state.timers.size, 0);
 });
+
+test('integration: unconfirmed auth timeout cannot hang again in owner-only fallback', async () => {
+  const state = fixture(success); let lookups = 0; const owners = [];
+  state.context.readLocalLessonActivities = owner => { owners.push(owner); return []; };
+  state.context.supabaseClient.auth.getSession = () => { lookups++; return new Promise(() => {}); };
+  const pending = state.context.refreshDashboardProgress(session);
+  await tick(); state.expire(); await pending;
+  assert.equal(lookups, 1);
+  assert.equal(state.requests.length, 0);
+  assert.deepEqual(owners, [null], 'Unavailable identity cannot expose an owned local record');
+  assert.deepEqual(state.renders, ['local']);
+  assert.equal(state.timers.size, 0);
+});
+
+test('integration: fallback identity lookup is bounded and ignores a late other account', async () => {
+  const state = fixture(() => ({ status: 503, ok: false, json: async () => ({}) }));
+  let lookups = 0, finish; const owners = [];
+  state.context.readLocalLessonActivities = owner => { owners.push(owner); return []; };
+  state.context.supabaseClient.auth.getSession = () => ++lookups === 3
+    ? new Promise(resolve => { finish = resolve; }) : Promise.resolve({ data: { session } });
+  const pending = state.context.refreshDashboardProgress(session);
+  await tick(); state.expire(); await pending;
+  assert.deepEqual(owners, [null]);
+  assert.deepEqual(state.renders, ['local']);
+  finish({ data: { session: { access_token: 'other-token', user: { id: 'other-owner' } } } });
+  await tick();
+  assert.deepEqual(owners, [null]);
+  assert.equal(state.requests.length, 1);
+  assert.equal(state.timers.size, 0);
+});

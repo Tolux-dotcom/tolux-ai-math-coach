@@ -308,10 +308,11 @@ async function runDashboardRetry(viewport) {
       var progressRefreshSequence = 0;
       window.__session = { access_token: 'synthetic-owner', user: { id: 'owner-a' } };
       window.__calls = 0; window.__allow = false; window.__hold = false;
+      window.__fallbackOwners = [];
       window.toluxTestPrepProgress = { flushPending: async () => {} };
       const supabaseClient = { auth: { getSession: async () => ({ data: { session: window.__session } }) } };
       async function syncPendingLessonProgress() {}
-      function readLocalLessonActivities() { return []; }
+      function readLocalLessonActivities(owner) { window.__fallbackOwners.push(owner || null); return []; }
       function renderDeviceOnlyTestPrep() {}
       function renderDashboardProgress(activities, source) { document.querySelector('#progressStatus').textContent = source === 'account' ? 'Synced' : ''; }
       window.fetch = async () => { window.__calls++;
@@ -322,6 +323,7 @@ async function runDashboardRetry(viewport) {
       ${fn}
     ` });
     await page.evaluate(() => refreshDashboardProgress(window.__session));
+    assert.equal(await page.evaluate(() => window.__fallbackOwners.at(-1)), 'owner-a');
     const retry = page.getByRole('button', { name: 'Retry account progress', exact: true });
     await retry.waitFor();
     await page.evaluate(() => { window.__allow = true; window.__hold = true; });
@@ -335,6 +337,10 @@ async function runDashboardRetry(viewport) {
     await retry.click();
     await page.waitForFunction(() => window.__calls === 4 && !document.querySelector('#progressStatus button').disabled);
     assert.equal(await retry.count(), 1);
+    await page.evaluate(() => { window.__session = { access_token: 'other-token', user: { id: 'owner-b' } }; });
+    await retry.click();
+    await page.waitForFunction(() => window.__fallbackOwners.at(-1) === null);
+    assert.equal(await page.evaluate(() => window.__calls), 4, 'Other owner must not trigger history fetch');
     await page.evaluate(async () => {
       const stale = document.querySelector('#progressStatus button');
       await refreshDashboardProgress(null);
