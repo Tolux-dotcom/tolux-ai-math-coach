@@ -43,7 +43,9 @@ export function grade(question,response) {
   if(!Number.isFinite(numerator)||!Number.isFinite(denominator)||denominator===0) return false;
   n=numerator/denominator;
  }
- return Number.isFinite(n)&&Number.isFinite(question.answer)&&Math.abs(n-question.answer)<=1e-9*Math.max(1,Math.abs(question.answer));
+ if(!Number.isFinite(n)||!Number.isFinite(question.answer)) return false;
+ if(n===0||question.answer===0) return n===question.answer;
+ return Math.abs(n-question.answer)<=1e-9*Math.max(Math.abs(question.answer),Math.abs(n));
 }
 export function graphSamples(family,min=-5,max=5,steps=100) {
  if(!Object.hasOwn(families,family)||!Number.isFinite(min)||!Number.isFinite(max)||min>=max||!Number.isInteger(steps)||steps<1||steps>2000) throw new RangeError('Invalid graph parameters');
