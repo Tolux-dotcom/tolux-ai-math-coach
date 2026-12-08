@@ -28,8 +28,8 @@ export function practice(seed=0) {
  const family=keys[seed%keys.length];
  const n=Math.floor(seed/keys.length)%7-3;
  const labels={linear:'x',quadratic:'x²',cubic:'x³',absolute:'|x|',squareRoot:'√x',cubeRoot:'∛x',reciprocal:'1/x',exponential:'2^x',exponential10:'10^x',exponentialE:'e^x',logarithmic:'log₂(x)',logarithmic10:'log₁₀(x)',logarithmicE:'ln(x)'};
- const x=family==='squareRoot'?n*n:family==='cubeRoot'?n**3:family==='reciprocal'?(n||1):family==='logarithmic'?2**n:family==='logarithmic10'?10**n:family==='logarithmicE'?1:n;
- return {family,x,prompt:'Evaluate f(x) = '+labels[family]+' at x = '+x+(family==='exponentialE'?' (round to 10 decimal places)':''),answer:families[family].evaluate(x)};
+ const x=family==='squareRoot'?n*n:family==='cubeRoot'?n**3:family==='reciprocal'?(n||1):family==='logarithmic'?2**n:family==='logarithmic10'?10**n:family==='logarithmicE'?Math.exp(n):n;
+ return {family,x,prompt:'Evaluate f(x) = '+labels[family]+' at x = '+(family==='logarithmicE'?'e^('+n+')':x)+(family==='exponentialE'?' (round to 10 decimal places)':''),answer:families[family].evaluate(x)};
 }
 export function grade(question,response) {
  if(typeof response!=='number' && (typeof response!=='string'||!response.trim())) return false;
