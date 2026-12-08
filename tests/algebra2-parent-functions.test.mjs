@@ -10,3 +10,5 @@ test('every Algebra 2 parent family produces graph samples',()=>{for(const famil
 test('equivalent numeric fractions and invalid responses',()=>{const q={answer:0.5};for(const a of ['1/2','2/4',' 1 / 2 ','5e-1',0.5])assert.ok(grade(q,a),String(a));for(const a of ['1/0','0/0','1/2/3','0x1','Infinity','0.6',null,true])assert.equal(grade(q,a),false,String(a));assert.ok(grade({answer:-0.75},'-3/4'));});
 
 test('practice uses mathematical notation and valid signed inputs',()=>{const qs=Array.from({length:91},(_,i)=>practice(i));assert.ok(qs.some(q=>q.x<0));assert.ok(qs.some(q=>q.x===0));assert.ok(qs.every(q=>Number.isFinite(q.answer)&&q.prompt.includes('f(x) = ')));assert.ok(qs.filter(q=>q.family==='reciprocal').every(q=>q.x!==0));assert.ok(qs.filter(q=>q.family.startsWith('logarithmic')).every(q=>q.x>0));});
+
+test('natural logarithm practice covers seven exact powers of e',()=>{const qs=Array.from({length:91},(_,i)=>practice(i)).filter(q=>q.family==='logarithmicE');assert.equal(qs.length,7);for(let i=0;i<7;i++){assert.ok(Math.abs(qs[i].answer-(i-3))<1e-12);assert.ok(qs[i].prompt.includes('e^('+(i-3)+')'));assert.ok(grade(qs[i],String(i-3)));}});
