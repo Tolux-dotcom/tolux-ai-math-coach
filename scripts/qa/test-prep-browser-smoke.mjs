@@ -395,7 +395,9 @@ async function runReadinessDiagnostic(viewport, scenario) {
     // A corrected response must not erase the first-attempt prerequisite gap.
     await page.locator('#lessonAnswer').fill('3x + 4');
     await page.locator('#submitLessonAnswer').click();
-    await page.waitForFunction(() => document.querySelector('#lessonFeedback').textContent.trim().length > 0);
+    await page.waitForFunction(() => document.querySelector('#lessonFeedback').textContent.includes('Not quite yet.'));
+    assert.equal(await page.locator('#lessonAnswer').isEnabled(), true,
+      await page.locator('#lessonFeedback').textContent());
     await page.locator('#lessonAnswer').fill('3x + 12');
     await page.locator('#submitLessonAnswer').click();
     await page.locator('#nextLessonStep').click();
