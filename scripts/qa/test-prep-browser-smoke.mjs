@@ -392,14 +392,14 @@ async function runReadinessDiagnostic(viewport, scenario) {
   try {
     await page.goto(`${origin}/lesson.html?module=alg1-a5a-linear-equations&start=diagnostic`);
     await page.waitForFunction(() => document.querySelector('#lessonStage').textContent.startsWith('Quick Readiness Check'));
-    // A corrected response must not erase the first-attempt prerequisite gap.
+    // The shipped Batch 9 overlay reveals a solution after a miss and locks
+    // resubmission. Follow its actual review-and-continue flow; do not bypass it.
     await page.locator('#lessonAnswer').fill('3x + 4');
     await page.locator('#submitLessonAnswer').click();
     await page.waitForFunction(() => document.querySelector('#lessonFeedback').textContent.includes('Not quite yet.'));
-    assert.equal(await page.locator('#lessonAnswer').isEnabled(), true,
-      await page.locator('#lessonFeedback').textContent());
-    await page.locator('#lessonAnswer').fill('3x + 12');
-    await page.locator('#submitLessonAnswer').click();
+    await page.locator('[data-batch9-reveal="true"]').waitFor();
+    assert.equal(await page.locator('#lessonAnswer').isDisabled(), true);
+    assert.match(await page.locator('#lessonFeedback').textContent(), /Final answer: 3x \+ 12/);
     await page.locator('#nextLessonStep').click();
     await page.waitForFunction(() => document.querySelector('#lessonContent').textContent.includes('A5A-D02'));
     await page.locator('#lessonAnswer').fill('7x - 3');

@@ -14,10 +14,11 @@ Imported behavior: both readiness landing CTAs launch the existing two-question 
 - Fresh main baseline: **548/548**, zero failures/skips.
 - `npm run check`, browser-harness syntax, staged/unstaged whitespace checks pass.
 - Mathematical checks: **10/10** across `test/test-prep-answer-keys.test.mjs`, `test/staar-quick-check.test.mjs`, `tests/algebra2-parent-functions.test.mjs`. These do not constitute an audit of every course answer key.
-- Added six actual lesson-page browser scenarios (three per desktop/narrow viewport): first miss then correction retains 50% first-attempt score and prerequisite review; guest result device-only with no upload/pending queue; original-account outage retries exact completion; switched account cannot receive earlier student's diagnostic, restored original account can retry.
+- Added six actual lesson-page browser scenarios (three per desktop/narrow viewport): first miss, solution review and continuation retains 50% first-attempt score and prerequisite review; guest result device-only with no upload/pending queue; original-account outage retries exact completion; switched account cannot receive earlier student's diagnostic, restored original account can retry.
 - Existing 30 Test Prep/access/dashboard browser scenarios are retained, for 36 total planned cases. Matching Playwright Chromium CI is the authoritative browser execution. Local installed `/usr/bin/chromium` launcher lacks its binary; local browser download/execution is not evidence of passed QA.
 - Browser workflow paths now include the lesson/diagnostic/progress/dashboard sources it actually tests.
 - Initial browser CI passed the first 15 retained desktop cases, then exposed a new harness assertion expecting an exact stage title without the real runtime's question counter. Corrected the assertion to match the heading prefix and explicitly await the second diagnostic item; no application behavior or correctness assertions were weakened.
+- Subsequent browser runs identified the real Batch 9 overlay's intended reveal-and-lock behavior after a wrong diagnostic response, absent from the core VM fixture. The browser now asserts that the solution is revealed and resubmission disabled, then follows the visible Continue control. It still requires 50% first-attempt scoring and exact original-owner retry. Corrected-response first-attempt preservation remains covered by existing core-runtime Node tests, not claimed as a browser interaction. Application/overlay behavior was not modified.
 
 ## Safety, limitations, next step
 
