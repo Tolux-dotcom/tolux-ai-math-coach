@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'public/test-prep*'
+      - 'public/lesson*'
+      - 'public/diagnostic*'
+      - 'public/practice-progress.mjs'
+      - 'public/app.js'
+      - 'public/free-algebra-readiness-test.html'
       - 'public/styles.css'
       - 'public/assessment-progress.js'
       - 'public/subscriber-access-client.js'

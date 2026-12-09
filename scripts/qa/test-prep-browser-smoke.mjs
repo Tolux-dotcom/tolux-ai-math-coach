@@ -353,6 +353,86 @@ async function runDashboardRetry(viewport) {
   } finally { await context.close(); }
 }
 
+async function runReadinessDiagnostic(viewport, scenario) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const errors = [], external = [], posts = [];
+  page.on('pageerror', error => errors.push(error.message));
+  let allowSave = false;
+  const owner = { access_token: 'synthetic-diagnostic', user: { id: 'diagnostic-owner' } };
+  await context.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.hostname === 'cdn.jsdelivr.net' && url.pathname === '/npm/@supabase/supabase-js@2') {
+      return route.fulfill({ contentType: 'text/javascript', body: `
+        window.__diagnosticSession = ${JSON.stringify(scenario === 'guest' ? null : owner)};
+        window.supabase = { createClient: () => ({ auth: {
+          getSession: async () => ({ data: { session: window.__diagnosticSession } }),
+          refreshSession: async () => ({ data: { session: window.__diagnosticSession } })
+        } }) };` });
+    }
+    if (url.origin !== origin) { external.push(url.origin); return route.abort(); }
+    if (url.pathname === '/public-auth-config.js') return route.fulfill({ contentType: 'text/javascript',
+      body: 'window.TOLUX_PUBLIC_CONFIG = { url: "https://example.supabase.co", publishableKey: "sb_publishable_dummy" };' });
+    if (url.pathname === '/api/lesson-usage') return route.fulfill({ json: {
+      allowed: true, isSubscriber: false, isFreeDiagnostic: scenario === 'guest'
+    } });
+    if (url.pathname === '/api/growth-event') return route.fulfill({ json: { ok: true } });
+    if (url.pathname === '/api/lesson-progress') {
+      assert.equal(scenario === 'guest', false, 'Guest diagnostic must never upload');
+      assert.equal(request.headers().authorization, 'Bearer synthetic-diagnostic');
+      posts.push(request.postDataJSON());
+      const report = posts.at(-1);
+      return route.fulfill({ status: allowSave ? 200 : 503, json: allowSave
+        ? { activity: { ...report, client_completion_id: report.completion_id } }
+        : { error: 'Synthetic outage' } });
+    }
+    return route.continue();
+  });
+  try {
+    await page.goto(`${origin}/lesson.html?module=alg1-a5a-linear-equations&start=diagnostic`);
+    await page.waitForFunction(() => document.querySelector('#lessonStage').textContent === 'Quick Readiness Check');
+    // A corrected response must not erase the first-attempt prerequisite gap.
+    await page.locator('#lessonAnswer').fill('3x + 4');
+    await page.locator('#submitLessonAnswer').click();
+    await page.waitForFunction(() => document.querySelector('#lessonFeedback').textContent.trim().length > 0);
+    await page.locator('#lessonAnswer').fill('3x + 12');
+    await page.locator('#submitLessonAnswer').click();
+    await page.locator('#nextLessonStep').click();
+    await page.locator('#lessonAnswer').fill('7x - 3');
+    await page.locator('#submitLessonAnswer').click();
+    await page.locator('#nextLessonStep').click();
+    const status = page.locator('#diagnosticSaveStatus');
+    await status.waitFor();
+    assert.match(await page.locator('#lessonContent').textContent(), /50%[\s\S]*1 of 2 readiness questions/);
+    assert.match(await page.locator('#lessonContent').textContent(), /Review these prerequisite skills/);
+    if (scenario === 'guest') {
+      await page.waitForFunction(() => document.querySelector('#diagnosticSaveStatus').textContent.includes('device only'));
+      assert.equal(posts.length, 0);
+      assert.equal(await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith('toluxPendingLessonProgress:'))), false);
+    } else {
+      await page.waitForFunction(() => document.querySelector('#diagnosticSaveStatus').textContent.includes('account that started'));
+      const first = structuredClone(posts[0]);
+      const retry = page.locator('#retryDiagnosticSaveBtn');
+      if (scenario === 'account-switch') {
+        await page.evaluate(() => { window.__diagnosticSession = { access_token: 'other-token', user: { id: 'other-owner' } }; });
+        await retry.click();
+        await page.waitForFunction(() => !document.querySelector('#retryDiagnosticSaveBtn').disabled);
+        assert.equal(posts.length, 1, 'Switched account must not receive diagnostic');
+        await page.evaluate(session => { window.__diagnosticSession = session; }, owner);
+      }
+      allowSave = true;
+      await retry.click();
+      await page.waitForFunction(() => document.querySelector('#diagnosticSaveStatus').textContent.includes('saved to your Tolux account'));
+      assert.deepEqual(posts.at(-1), first, 'Retry preserves exact completion and first attempts');
+      assert.equal(first.mastery_score, 50);
+      assert.equal(first.owner_user_id, owner.user.id);
+    }
+    assert.deepEqual(errors, []); assert.deepEqual(external, []);
+    console.log(JSON.stringify({ readinessDiagnostic: scenario, viewport, passed: true }));
+  } finally { await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
@@ -361,8 +441,9 @@ try {
     for (const scenario of ['queued-retry', 'unconfirmed-record', 'missing-helper', 'guest', 'account-replay', 'expired-retry', 'refresh-other-account']) await runScenario(viewport, scenario);
     for (const scenario of ['signed-out', 'free', 'subscriber', 'administrator', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
     await runDashboardRetry(viewport);
+    for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
   }
-  console.log('Browser smoke: 30/30 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 36/36 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
