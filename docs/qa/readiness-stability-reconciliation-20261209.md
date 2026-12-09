@@ -17,6 +17,7 @@ Imported behavior: both readiness landing CTAs launch the existing two-question 
 - Added six actual lesson-page browser scenarios (three per desktop/narrow viewport): first miss then correction retains 50% first-attempt score and prerequisite review; guest result device-only with no upload/pending queue; original-account outage retries exact completion; switched account cannot receive earlier student's diagnostic, restored original account can retry.
 - Existing 30 Test Prep/access/dashboard browser scenarios are retained, for 36 total planned cases. Matching Playwright Chromium CI is the authoritative browser execution. Local installed `/usr/bin/chromium` launcher lacks its binary; local browser download/execution is not evidence of passed QA.
 - Browser workflow paths now include the lesson/diagnostic/progress/dashboard sources it actually tests.
+- Initial browser CI passed the first 15 retained desktop cases, then exposed a new harness assertion expecting an exact stage title without the real runtime's question counter. Corrected the assertion to match the heading prefix and explicitly await the second diagnostic item; no application behavior or correctness assertions were weakened.
 
 ## Safety, limitations, next step
 

@@ -391,7 +391,7 @@ async function runReadinessDiagnostic(viewport, scenario) {
   });
   try {
     await page.goto(`${origin}/lesson.html?module=alg1-a5a-linear-equations&start=diagnostic`);
-    await page.waitForFunction(() => document.querySelector('#lessonStage').textContent === 'Quick Readiness Check');
+    await page.waitForFunction(() => document.querySelector('#lessonStage').textContent.startsWith('Quick Readiness Check'));
     // A corrected response must not erase the first-attempt prerequisite gap.
     await page.locator('#lessonAnswer').fill('3x + 4');
     await page.locator('#submitLessonAnswer').click();
@@ -399,6 +399,7 @@ async function runReadinessDiagnostic(viewport, scenario) {
     await page.locator('#lessonAnswer').fill('3x + 12');
     await page.locator('#submitLessonAnswer').click();
     await page.locator('#nextLessonStep').click();
+    await page.waitForFunction(() => document.querySelector('#lessonContent').textContent.includes('A5A-D02'));
     await page.locator('#lessonAnswer').fill('7x - 3');
     await page.locator('#submitLessonAnswer').click();
     await page.locator('#nextLessonStep').click();
