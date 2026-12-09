@@ -45,6 +45,7 @@ export function grade(question,response) {
  }
  if(!Number.isFinite(n)||!Number.isFinite(question.answer)) return false;
  if(n===0||question.answer===0) return n===question.answer;
+ if(question.family==='exponentialE') return Math.abs(n-question.answer)<=5e-11+Number.EPSILON*Math.abs(question.answer);
  return Math.abs(n-question.answer)<=1e-9*Math.max(Math.abs(question.answer),Math.abs(n));
 }
 export function graphSamples(family,min=-5,max=5,steps=100) {
