@@ -22,6 +22,8 @@ Imported behavior: both readiness landing CTAs launch the existing two-question 
 
 ## Safety, limitations, next step
 
+Real-browser QA also exposed a pre-existing parse error in `audit4-visual.js`, loaded by lesson HTML but omitted from the old syntax command. JavaScript rejects unary minus immediately before an exponentiation expression. Parenthesized the square before negation, preserving the intended downward parabola. Added tests parsing every local lesson-HTML script (except generated auth configuration) and checking the actual curve expression at five symmetric points including vertex (-1, 3). This is a graph syntax repair, not newly authored instruction or an answer-key change. Final counts and CI links are recorded in the PR.
+
 No production deployment, merge to main, prices, billing policy, secrets, SQL/schema, stored student data, curriculum keys, or authentication policy changes. Synthetic browser API/session fixtures never access a real account or payment provider. Browser scenarios exercise the real lesson HTML/runtime, but do not prove live Supabase auth, database writes, paid entitlements or cross-device recovery. Narrow viewport is not a physical Android test. Other ongoing Algebra 2 draft work is untouched.
 
 Before release: verify new/existing real test-account diagnostic → dashboard → sign-out/sign-in and second-device history, guest isolation, storage failure and original-account retry; complete issue #5's three consecutive journeys on desktop and physical phone and obtain review/approval. No production-ready claim is made. Attach exact-commit CI and preview evidence in PR #134 when available.
