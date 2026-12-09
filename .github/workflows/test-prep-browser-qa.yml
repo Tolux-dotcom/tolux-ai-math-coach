@@ -6,6 +6,7 @@ on:
     paths:
       - 'public/test-prep*'
       - 'public/lesson*'
+      - 'public/audit4-visual.js'
       - 'public/diagnostic*'
       - 'public/practice-progress.mjs'
       - 'public/app.js'
