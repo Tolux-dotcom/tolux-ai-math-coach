@@ -4,6 +4,8 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { buildDiagnosticProgressReport, persistDiagnosticProgress } from '../public/diagnostic-progress.mjs';
+import { persistPracticeCompletion } from '../public/practice-progress.mjs';
 
 const root = new URL('../', import.meta.url);
 const source = fs.readFileSync(new URL('../public/assessment-progress.js', import.meta.url), 'utf8');
@@ -31,7 +33,7 @@ function progressClient(url, session = sessionA, storageData = new Map()) {
     dependencies: { client, storage, fetchImpl }, setSession: value => { active = value; } };
 }
 
-test('Test Prep helper → actual server/SDK → synthetic storage roundtrip', async t => {
+test('Test Prep and diagnostic helpers → actual server/SDK → synthetic storage roundtrip', async t => {
   // Whitelist env: no production credentials, .env loading or real database connection.
   const child = spawn(process.execPath, ['--import',
     new URL('./fixtures/progress-roundtrip-upstream.mjs', import.meta.url).href, 'server.mjs'], {
@@ -144,6 +146,92 @@ test('Test Prep helper → actual server/SDK → synthetic storage roundtrip', a
       assert.deepEqual(matches.map(row => row.item_records[0].item_id).sort(), ['distinct-item-0', 'distinct-item-1']);
       assert.equal(new Set(history.map(row => row.client_completion_id)).size, history.length,
         'Recent-history/latest-Test-Prep overlap must still render once');
+    });
+    const bank = JSON.parse(fs.readFileSync(new URL('../public/a5a-linear-equations.json', import.meta.url), 'utf8'));
+    const diagnosticItems = bank.items.filter(item => item.type === 'diagnostic');
+    const diagnosticReport = (suffix, ownerId = ownerA) => buildDiagnosticProgressReport({
+      moduleId: bank.module_id, items: diagnosticItems,
+      itemRecords: diagnosticItems.map((item, index) => ({ item_id: item.id,
+        attempt_count: index === 0 ? 2 : 1, first_attempt_correct: index !== 0,
+        hint_count: 0, first_error_tag: index === 0 ? item.diagnostic_tag : null })),
+      ownerId, completionId: `123e4567-e89b-42d3-a456-4266141740${suffix}`,
+      completedAt: '2026-12-10T12:10:00Z', timeOnSkillSeconds: 42
+    });
+    const isDiagnostic = row => row.module_id === `diagnostic-${bank.module_id}`;
+    const device = new Map();
+    const storage = { getItem: key => device.get(key) ?? null,
+      setItem: (key, value) => device.set(key, String(value)),
+      removeItem: key => device.delete(key) };
+    let diagnosticSession = sessionA;
+    const diagnosticPosts = [];
+    const saveDiagnostic = (report, targetStorage = storage) => persistDiagnosticProgress({ report, storage: targetStorage,
+      persistOwned: () => persistPracticeCompletion({ report, storage: targetStorage,
+        getSession: async () => diagnosticSession, refreshSession: async () => diagnosticSession,
+        fetchImpl: async (path, options) => {
+          assert.equal(path, '/api/lesson-progress');
+          diagnosticPosts.push(JSON.parse(options.body));
+          return fetch(url, options);
+        } }) });
+
+    await t.test('diagnostic first-attempt evidence survives server save and fresh account-history request', async () => {
+      const report = diagnosticReport('21');
+      assert.equal(report.mastery_score, 50);
+      assert.equal((await saveDiagnostic(report)).synced, true);
+      assert.equal(device.has(`toluxPendingLessonProgress:${report.completion_id}`), false);
+      diagnosticSession = null;
+      assert.equal((await request(null)).status, 401);
+      diagnosticSession = structuredClone(sessionA);
+      const saved = (await request(diagnosticSession.access_token)).data.activities.find(isDiagnostic);
+      assert.equal(saved.client_completion_id, report.completion_id);
+      assert.equal(saved.mastery_score, 50);
+      assert.deepEqual(saved.item_records, report.item_records);
+      assert.equal(saved.item_records[0].first_attempt_correct, false);
+      assert.equal(saved.item_records[0].attempt_count, 2);
+      assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
+    });
+    await t.test('diagnostic write failure retains identical original-owner completion across account switch and retry', async () => {
+      const report = diagnosticReport('22');
+      await control(true);
+      const failed = await saveDiagnostic(report);
+      assert.equal(failed.synced, false);
+      assert.equal(failed.pendingSaved, true);
+      const pendingKey = `toluxPendingLessonProgress:${report.completion_id}`;
+      const bytes = device.get(pendingKey), postsBeforeSwitch = diagnosticPosts.length;
+      await control(false);
+      diagnosticSession = sessionB;
+      assert.equal((await saveDiagnostic(report)).synced, false);
+      assert.equal(diagnosticPosts.length, postsBeforeSwitch, 'No request using another account');
+      assert.equal(device.get(pendingKey), bytes);
+      diagnosticSession = structuredClone(sessionA);
+      assert.equal((await saveDiagnostic(report)).synced, true);
+      assert.deepEqual(diagnosticPosts.at(-1), diagnosticPosts.at(-2));
+      assert.equal(device.has(pendingKey), false);
+      assert.equal((await control()).rows.filter(row => row.client_completion_id === report.completion_id).length, 1);
+      assert.ok((await request('token-a')).data.activities.some(row => row.client_completion_id === report.completion_id));
+      assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
+    });
+    await t.test('guest diagnostic remains device-only after later sign-in and makes no server write', async () => {
+      const report = diagnosticReport('23', null);
+      const before = (await control()).rows.length, postsBefore = diagnosticPosts.length;
+      diagnosticSession = null;
+      assert.equal((await saveDiagnostic(report)).deviceOnly, true);
+      diagnosticSession = sessionB;
+      assert.equal((await saveDiagnostic(report)).deviceOnly, true);
+      assert.equal(diagnosticPosts.length, postsBefore);
+      assert.equal((await control()).rows.length, before);
+      assert.equal(device.has(`toluxPendingLessonProgress:${report.completion_id}`), false);
+      assert.equal(JSON.parse(device.get(`toluxLessonProgress:${report.module_id}`)).owner_user_id, null);
+      diagnosticSession = sessionA;
+    });
+    await t.test('diagnostic server rejects invalid auth and derives owner/subscriber/QA fields itself', async () => {
+      const report = { ...diagnosticReport('24', ownerB), user_id: ownerB, is_subscriber: false, qa_mode: true };
+      assert.equal((await request('invalid', report)).status, 401);
+      assert.equal((await request('token-a', report)).status, 200);
+      const row = (await control()).rows.find(row => row.client_completion_id === report.completion_id);
+      assert.equal(row.user_id, ownerA);
+      assert.equal(row.is_subscriber, true);
+      assert.equal(row.qa_mode, false);
+      assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
     });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {

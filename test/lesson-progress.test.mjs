@@ -137,6 +137,25 @@ test('unidentified legacy Test Prep records retain existing summary deduplicatio
   assert.deepEqual(dedupeLessonProgressActivities([first, { ...first }]), [first]);
 });
 
+test('diagnostic history preserves distinct saved attempts with identical summaries', () => {
+  const first = { ...validReport, module_id: 'diagnostic-alg1-a5a-linear-equations',
+    client_completion_id: validReport.completion_id };
+  const second = { ...first, client_completion_id: 'cc45d55c-7c3c-4bce-882f-517c0b263394',
+    item_records: [{ ...first.item_records[0], first_attempt_correct: false }] };
+  assert.deepEqual(mergeLessonProgressActivities([first, second], [first]), [first, second]);
+});
+
+test('diagnostic duplicate projections of one saved completion render once', () => {
+  const first = { ...validReport, module_id: 'diagnostic-alg1-a5a-linear-equations',
+    client_completion_id: validReport.completion_id };
+  assert.deepEqual(mergeLessonProgressActivities([first], [{ ...first }]), [first]);
+});
+
+test('unidentified legacy diagnostic records retain summary deduplication', () => {
+  const first = { ...validReport, module_id: 'diagnostic-alg1-a5a-linear-equations' };
+  assert.deepEqual(dedupeLessonProgressActivities([first, { ...first }]), [first]);
+});
+
 test("account history requests the latest Test Prep result outside the recent 25", () => {
   const server = fs.readFileSync(
     new URL("../server.mjs", import.meta.url),

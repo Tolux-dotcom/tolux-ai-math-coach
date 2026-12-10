@@ -139,11 +139,13 @@ export function dedupeLessonProgressActivities(activities) {
       ? activity.client_completion_id.trim() : "";
     const isTestPrep = ["test-prep-quick-check", "test-prep-half-test", "test-prep-full-simulation"]
       .includes(activity.module_id);
+    const isDiagnostic = typeof activity.module_id === "string" &&
+      activity.module_id.startsWith("diagnostic-");
     // Separate assessment attempts can have the same summary but different work.
     // Deduplicate overlapping history queries by their saved identity, not score.
-    // Keep existing summary fallback for unidentified and non-Test-Prep records.
-    const key = isTestPrep && completionId
-      ? JSON.stringify(["test-prep-completion", activity.module_id, completionId])
+    // Keep existing summary fallback for unidentified and other lesson records.
+    const key = (isTestPrep || isDiagnostic) && completionId
+      ? JSON.stringify(["assessment-completion", activity.module_id, completionId])
       : [
       activity.module_id,
       activity.completed_at,
