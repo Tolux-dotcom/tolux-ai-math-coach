@@ -13,7 +13,7 @@ import {
   findCourseModule,
   validateCourseCatalog
 } from "./course-core.mjs";
-import { graphSamples } from "./algebra2-parent-functions.mjs";
+import { graphSamples, gradeReciprocalIntervalMinimum, reciprocalInterval, reciprocalIntervalEndpoints } from "./algebra2-parent-functions.mjs";
 
 const ALGEBRA2_GRAPH_CONFIGS = {
   squareRoot: { label: "Square root · √x", min: 0, max: 9, yMin: -1, yMax: 3 },
@@ -74,6 +74,46 @@ function renderAlgebra2Graphs(familyIds = []) {
 
   if (!graphs.length) return "";
   return `<section class="algebra2-graph-section" aria-labelledby="parentGraphTitle"><h3 id="parentGraphTitle">Parent function graph sketches</h3><p>Use each sketch to connect the equation with its domain, range, intercepts, symmetry, and asymptotes. The reciprocal and logarithm sketches show their breaks or boundaries.</p><div class="algebra2-graph-grid">${graphs.join("")}</div></section>`;
+}
+
+function isReciprocalIntervalExercise(item) {
+  return lessonModule?.module_id === "alg2-2a-parent-graphs-and-attributes"
+    && item?.id === "A2A-P04"
+    && item.parent_graph_exercise === "reciprocal_interval";
+}
+
+function renderReciprocalIntervalExercise() {
+  const { family, start, end } = reciprocalInterval;
+  const x = value => 156 + 24 * value;
+  const y = value => 94 - 20 * value;
+  const coordinate = point => `${x(point.x).toFixed(2)},${y(point.y).toFixed(2)}`;
+  const full = [];
+  let current = [];
+  const flush = () => {
+    if (current.length > 1) full.push(`M${current.join(" L")}`);
+    current = [];
+  };
+  for (const point of graphSamples(family, -5, 5, 120)) {
+    if (point.y === null || Math.abs(point.y) > 3.5) flush();
+    else current.push(coordinate(point));
+  }
+  flush();
+  const focus = graphSamples(family, start, end, 36).map(coordinate);
+  const [a, b] = reciprocalIntervalEndpoints();
+  return `<figure class="algebra2-graph-card algebra2-exercise-graph">
+    <figcaption>Reciprocal graph: marked interval 1 ≤ x ≤ 4</figcaption>
+    <svg viewBox="0 0 312 184" role="img" aria-label="Reciprocal graph with separate branches on either side of x equals zero. The marked interval starts at (1, 1) and ends at (4, one quarter).">
+      <rect class="algebra2-graph-frame" x="24" y="18" width="264" height="152" />
+      <path class="algebra2-graph-axis" d="M24,94 H288 M156,18 V170" />
+      ${full.map(path => `<path class="algebra2-graph-curve algebra2-exercise-parent" d="${path}" />`).join("")}
+      <path class="algebra2-graph-curve algebra2-exercise-interval" d="M${focus.join(" L")}" />
+      <circle class="algebra2-exercise-dot" cx="${x(a.x)}" cy="${y(a.y)}" r="3.5" />
+      <circle class="algebra2-exercise-dot" cx="${x(b.x)}" cy="${y(b.y)}" r="3.5" />
+      <text x="${x(a.x) - 12}" y="${y(a.y) - 9}">(1, 1)</text>
+      <text x="${x(b.x) - 20}" y="${y(b.y) + 18}">(4, ¼)</text>
+      <text x="291" y="98">x</text><text x="160" y="15">y</text>
+    </svg>
+  </figure>`;
 }
 
 function renderInverseGraphs(graphs = []) {
@@ -509,6 +549,7 @@ function renderCurrentQuestion() {
     </div>
     <h2>${escapeHtml(heading)}</h2>
     <div class="math-prompt">${displayText(item.prompt)}</div>
+    ${isReciprocalIntervalExercise(item) ? renderReciprocalIntervalExercise() : ""}
     ${item.explanation_prompt ? `
       <div class="explanation-field">
         <label for="lessonExplanation">
@@ -997,7 +1038,9 @@ async function checkCurrentAnswer() {
   const allowed = await ensureLessonAccess(item, currentUsageKey(item));
   if (!allowed) return;
 
-  const answerCorrect = answersEquivalent(studentAnswer, item);
+  const answerCorrect = isReciprocalIntervalExercise(item)
+    ? gradeReciprocalIntervalMinimum(studentAnswer)
+    : answersEquivalent(studentAnswer, item);
   const explanationCorrect = explanationSatisfies(explanation, item);
   const correct = answerCorrect && explanationCorrect;
   recordAttempt(item, correct);
@@ -1416,6 +1459,10 @@ async function loadLesson() {
     }
 
     lessonModule = module;
+    if (requestedCourse === "algebra-2") {
+      // Keep Continue close to the response controls, above long feedback on small screens.
+      lessonFeedback.before(nextLessonStep);
+    }
     document.title = `Tolux AI Math Coach | ${lessonModule.course} Lesson`;
     if (backDashboardLink && requestedCourse === "algebra-2") {
       backDashboardLink.href = "/algebra2.html";

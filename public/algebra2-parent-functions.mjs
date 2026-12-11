@@ -54,3 +54,13 @@ export function graphSamples(family,min=-5,max=5,steps=100) {
  for(let i=0;i<=steps;i++){const x=min+(max-min)*i/steps;const y=families[family].evaluate(x);if(family==='reciprocal'&&i>0&&points.at(-1)?.x<0&&x>0)points.push({x:0,y:null});points.push({x,y:Number.isFinite(y)?y:null});}
  return points;
 }
+
+export const reciprocalInterval = Object.freeze({ family: 'reciprocal', start: 1, end: 4 });
+export function reciprocalIntervalEndpoints() {
+ return [reciprocalInterval.start,reciprocalInterval.end].map(x=>({
+  x,y:families[reciprocalInterval.family].evaluate(x)
+ }));
+}
+export function gradeReciprocalIntervalMinimum(response) {
+ return grade({family:reciprocalInterval.family,answer:reciprocalIntervalEndpoints()[1].y},response);
+}
