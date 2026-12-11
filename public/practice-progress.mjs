@@ -100,14 +100,28 @@ export async function persistPracticeCompletion({
     console.warn("Practice progress could not be saved on this device:", error);
   }
 
-  const ownedSession = async reader => {
-    const session = await reader?.();
-    return session?.access_token && ownerId && sessionOwner(session) === ownerId
-      ? session
-      : null;
-  };
   const timeoutMs = Number.isFinite(requestTimeoutMs) && requestTimeoutMs > 0
     ? requestTimeoutMs : 15000;
+  const ownedSession = async reader => {
+    let timer;
+    try {
+      // Bound the await, not the SDK operation. Late resolution must not resume
+      // this save or reconcile its queue without a fresh original-owner check.
+      const session = await Promise.race([
+        Promise.resolve().then(() => reader?.()),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error(
+            "Progress session check timed out. Retry this result when connected."
+          )), timeoutMs);
+        })
+      ]);
+      return session?.access_token && ownerId && sessionOwner(session) === ownerId
+        ? session
+        : null;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
   const send = session => sendProgressRequest(fetchImpl, session, report, timeoutMs);
 
   try {
