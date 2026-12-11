@@ -13,6 +13,12 @@ import {
   findCourseModule,
   validateCourseCatalog
 } from "./course-core.mjs";
+import {
+  buildDiagnosticProgressReport,
+  persistDiagnosticProgress,
+  summarizeDiagnosticReadiness
+} from "./diagnostic-progress.mjs";
+import { persistPracticeCompletion } from "./practice-progress.mjs";
 import { graphSamples } from "./algebra2-parent-functions.mjs";
 
 const ALGEBRA2_GRAPH_CONFIGS = {
@@ -112,8 +118,6 @@ function displayText(value) {
 const SUPABASE_URL = window.TOLUX_PUBLIC_CONFIG.url;
 const SUPABASE_PUBLISHABLE_KEY =
   window.TOLUX_PUBLIC_CONFIG.publishableKey;
-const LESSON_PROGRESS_PREFIX = "toluxLessonProgress:";
-const PENDING_PROGRESS_PREFIX = "toluxPendingLessonProgress:";
 
 const supabaseClient = window.supabase?.createClient
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
@@ -157,7 +161,10 @@ let isSubscriber = false;
 let isAdministrator = false;
 let includeDiagnostic = false;
 let completionReport = null;
+let diagnosticReport = null;
+let lessonOwnerId = null;
 let completionSavePromise = null;
+let diagnosticSavePromise = null;
 let trialHeartbeatTimer = null;
 
 const countedLessonInteractions = new Set();
@@ -274,16 +281,19 @@ function showFatalLessonError(message) {
 async function getLessonSession() {
   if (!supabaseClient) return null;
 
-  let {
-    data: { session }
-  } = await supabaseClient.auth.getSession();
+  const { data, error } = await supabaseClient.auth.getSession();
+  const session = error ? null : data?.session;
+  const ownerId = session?.user?.id;
+  if (!session?.access_token || !ownerId) return null;
+  if (!lessonOwnerId) lessonOwnerId = ownerId;
+  return ownerId === lessonOwnerId ? session : null;
+}
 
-  if (!session) {
-    const { data: refreshData } = await supabaseClient.auth.refreshSession();
-    session = refreshData?.session || null;
-  }
-
-  return session;
+async function refreshLessonSession() {
+  if (!supabaseClient || !lessonOwnerId) return null;
+  const { data, error } = await supabaseClient.auth.refreshSession();
+  const session = error ? null : data?.session;
+  return session?.access_token && session?.user?.id === lessonOwnerId ? session : null;
 }
 
 async function fetchWithLessonSession(url, options = {}) {
@@ -301,16 +311,16 @@ async function fetchWithLessonSession(url, options = {}) {
   let response = await request(session);
 
   if (response.status === 401) {
-    const { data, error } = await supabaseClient.auth.refreshSession();
-    const refreshedSession = error ? null : data?.session;
+    if (!(await getLessonSession())) return { response: null, session: null };
+    const refreshedSession = await refreshLessonSession();
 
-    if (refreshedSession) {
+    if (refreshedSession && await getLessonSession()) {
       session = refreshedSession;
       response = await request(session);
     }
   }
 
-  return { response, session };
+  return await getLessonSession() ? { response, session } : { response: null, session: null };
 }
 
 function showLessonUpgrade(message) {
@@ -336,11 +346,26 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
 
   const key = interactionKey || item.id || item.prompt;
 
-  if (countedLessonInteractions.has(key)) {
-    return true;
-  }
-
   try {
+    const authenticatedSession = await getLessonSession();
+    // The two public readiness items do not create an authenticated lesson owner.
+    // Only the server's explicit free-diagnostic response can grant this access.
+    if (!authenticatedSession && !lessonOwnerId && currentStageType === "diagnostic" &&
+        lessonModule?.module_id === "alg1-a5a-linear-equations" &&
+        ["A5A-D01", "A5A-D02"].includes(item.id)) {
+      const response = await fetch("/api/lesson-usage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId: item.id })
+      });
+      const data = await response.json();
+      return Boolean(response.ok && data.allowed && data.isFreeDiagnostic);
+    }
+    if (!authenticatedSession) {
+      setFeedback('<strong>Sign in required.</strong><p>Sign in to the account that started this lesson.</p>');
+      return false;
+    }
+    if (countedLessonInteractions.has(key)) return true;
     const { response, session } = await fetchWithLessonSession(
       "/api/lesson-usage",
       {
@@ -364,6 +389,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
     }
 
     const data = await response.json();
+    if (!(await getLessonSession())) return false;
 
     if (response.ok && data.allowed) {
       countedLessonInteractions.add(key);
@@ -419,6 +445,7 @@ async function sendTrialHeartbeat() {
     );
     if (!response) return;
     const data = await response.json();
+    if (!(await getLessonSession())) return;
     if (data.limitReached) {
       showLessonUpgrade(
         data.error || "You've completed your 10-minute free learning trial."
@@ -599,6 +626,109 @@ function renderConceptStage() {
     .addEventListener("click", advanceStage);
 }
 
+function buildDiagnosticCompletionReport() {
+  if (diagnosticReport) return diagnosticReport;
+
+  diagnosticReport = buildDiagnosticProgressReport({
+    moduleId: lessonModule.module_id,
+    items: selectStageItems(lessonModule, "diagnostic"),
+    itemRecords: [...itemRecords.values()],
+    ownerId: lessonOwnerId,
+    completionId: generateCompletionId(),
+    timeOnSkillSeconds: (Date.now() - lessonStartedAt) / 1000
+  });
+  return diagnosticReport;
+}
+
+async function saveDiagnosticCompletion() {
+  const report = buildDiagnosticCompletionReport();
+  return persistDiagnosticProgress({
+    report,
+    persistOwned: () => persistPracticeCompletion({
+      report,
+      getSession: getLessonSession,
+      refreshSession: refreshLessonSession
+    })
+  });
+}
+
+function renderDiagnosticOutcome() {
+  currentStageType = "diagnostic_outcome";
+  stageItems = [];
+  const items = selectStageItems(lessonModule, "diagnostic");
+  const summary = summarizeDiagnosticReadiness(items, [...itemRecords.values()]);
+  const reviewMarkup = summary.missedItems.length
+    ? summary.missedItems.map(item => `
+        <article class="remediation-card">
+          <span>${escapeHtml(item.id)}</span>
+          <h3>${escapeHtml(
+            lessonModule.misconception_routes?.[item.diagnostic_tag]?.teacher_signal ||
+            "Prerequisite review"
+          )}</h3>
+          <p>${displayText(item.tutor_behavior)}</p>
+        </article>
+      `).join("")
+    : `<p>You showed the prerequisite skills needed to begin this lesson.</p>`;
+
+  lessonStage.textContent = "Readiness Result";
+  lessonContent.innerHTML = `
+    <div class="lesson-complete diagnostic-result">
+      <h2>${escapeHtml(summary.readinessLabel)}</h2>
+      <p class="mastery-score">${summary.scorePercent}%</p>
+      <p>You answered ${summary.correctCount} of ${summary.total} readiness questions correctly on the first attempt.</p>
+      ${summary.missedItems.length ? `
+        <h3>Review these prerequisite skills</h3>
+        <div class="remediation-grid">${reviewMarkup}</div>
+      ` : reviewMarkup}
+      <p id="diagnosticSaveStatus" class="completion-save-status" role="status">
+        Saving your readiness result…
+      </p>
+      <button id="retryDiagnosticSaveBtn" class="lesson-link-button" type="button" hidden>
+        Retry result save
+      </button>
+      <button id="continueAfterDiagnosticBtn" class="lesson-primary-button" type="button">
+        Continue to Lesson →
+      </button>
+      <a class="lesson-link-button" href="/">Return to Dashboard</a>
+    </div>
+  `;
+  showInterface();
+  setFeedback();
+  updateProgress();
+
+  const saveStatus = document.querySelector("#diagnosticSaveStatus");
+  const retryButton = document.querySelector("#retryDiagnosticSaveBtn");
+  const retrySave = () => {
+    retryButton.disabled = true;
+    saveStatus.textContent = "Saving your readiness result…";
+    diagnosticSavePromise = saveDiagnosticCompletion()
+      .then(result => {
+        saveStatus.textContent = result.synced
+          ? "Readiness result saved to your Tolux account."
+          : result.deviceOnly
+            ? "Readiness result saved on this device only. Sign in before a future diagnostic to sync it across devices."
+            : result.pendingSaved
+              ? "Saved on this device for the account that started this diagnostic. Open the dashboard while signed in to retry."
+              : "This result is visible now but could not be stored. Keep this page open and try again.";
+        retryButton.hidden = Boolean(result.synced || result.deviceOnly);
+      })
+      .catch(error => {
+        console.warn("Diagnostic result save failed:", error);
+        saveStatus.textContent = "Unable to confirm a result save. Keep this page open and try again.";
+        retryButton.hidden = false;
+      })
+      .finally(() => {
+        retryButton.disabled = false;
+      });
+    return diagnosticSavePromise;
+  };
+
+  retryButton.addEventListener("click", retrySave);
+  document.querySelector("#continueAfterDiagnosticBtn")
+    .addEventListener("click", advanceStage);
+  retrySave();
+}
+
 function renderWorkedExample() {
   const workedItems = lessonModule.items.filter(
     item => item.type === "worked_example"
@@ -664,6 +794,9 @@ function renderCompletion() {
       <p id="completionSaveStatus" class="completion-save-status" role="status">
         Saving your mastery progress…
       </p>
+      <button id="retryLessonSaveBtn" class="lesson-link-button" type="button" hidden>
+        Retry progress save
+      </button>
       <button
         id="returnDashboardBtn"
         class="lesson-link-button"
@@ -678,20 +811,34 @@ function renderCompletion() {
   setFeedback();
   const returnDashboardBtn = document.querySelector("#returnDashboardBtn");
   const completionSaveStatus = document.querySelector("#completionSaveStatus");
+  const retryLessonSaveBtn = document.querySelector("#retryLessonSaveBtn");
 
-  completionSavePromise = saveLessonCompletion()
-    .then(() => {
-      completionSaveStatus.textContent =
-        "Progress saved. Your dashboard and My Progress are up to date.";
-    })
-    .catch(error => {
-      console.warn("Lesson progress will be retried from the dashboard:", error);
-      completionSaveStatus.textContent =
-        "Saved on this device. Tolux will retry the secure account save on your dashboard.";
-    })
-    .finally(() => {
-      returnDashboardBtn.disabled = false;
-    });
+  const retrySave = () => {
+    retryLessonSaveBtn.disabled = true;
+    returnDashboardBtn.disabled = true;
+    completionSaveStatus.textContent = "Saving your mastery progress…";
+    completionSavePromise = saveLessonCompletion()
+      .then(result => {
+        completionSaveStatus.textContent = result.synced
+          ? "Progress saved. Your dashboard and My Progress are up to date."
+          : result.pendingSaved
+            ? "Saved on this device for the account that started this lesson. Open the dashboard while signed in to retry."
+            : "Progress could not be saved to your account or this device. Keep this page open and try again.";
+        retryLessonSaveBtn.hidden = result.synced;
+      })
+      .catch(error => {
+        console.warn("Lesson progress save failed:", error);
+        completionSaveStatus.textContent = "Unable to confirm a progress save. Keep this page open and try again.";
+        retryLessonSaveBtn.hidden = false;
+      })
+      .finally(() => {
+        returnDashboardBtn.disabled = false;
+        retryLessonSaveBtn.disabled = false;
+      });
+    return completionSavePromise;
+  };
+  retryLessonSaveBtn.addEventListener("click", retrySave);
+  retrySave();
 
   returnDashboardBtn.addEventListener("click", async () => {
     await completionSavePromise;
@@ -728,6 +875,7 @@ function buildLessonCompletionReport() {
 
   completionReport = {
     completion_id: generateCompletionId(),
+    owner_user_id: lessonOwnerId,
     module_id: lessonModule.module_id,
     completed_at: new Date().toISOString(),
     mastery_label: masterySummary.label,
@@ -741,44 +889,12 @@ function buildLessonCompletionReport() {
 }
 
 async function saveLessonCompletion() {
-  const report = buildLessonCompletionReport();
-  const moduleKey = `${LESSON_PROGRESS_PREFIX}${lessonModule.module_id}`;
-  const pendingKey = `${PENDING_PROGRESS_PREFIX}${report.completion_id}`;
-
-  try {
-    localStorage.setItem(moduleKey, JSON.stringify(report));
-    localStorage.setItem(pendingKey, JSON.stringify(report));
-  } catch (error) {
-    console.warn("Lesson completion could not be saved locally:", error);
-  }
-
-  const { response, session } = await fetchWithLessonSession(
-    "/api/lesson-progress",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(report)
-    }
-  );
-  if (!session || !response) {
-    throw new Error("Sign in is required to sync lesson progress.");
-  }
-  const data = await response.json();
-
-  if (!response.ok || !data.activity) {
-    throw new Error(data.error || "Unable to save lesson progress.");
-  }
-
-  try {
-    localStorage.setItem(moduleKey, JSON.stringify(data.activity));
-    localStorage.removeItem(pendingKey);
-  } catch (error) {
-    console.warn("Saved progress could not be reconciled locally:", error);
-  }
-
-  return data.activity;
+  // Tutor and Practice share the same server report and owner-safe recovery contract.
+  return persistPracticeCompletion({
+    report: buildLessonCompletionReport(),
+    getSession: getLessonSession,
+    refreshSession: refreshLessonSession
+  });
 }
 
 function remediationReviewMarkup() {
@@ -942,6 +1058,11 @@ function advanceStage() {
 }
 
 function advanceAfterQuestionStage() {
+  if (currentStageType === "diagnostic") {
+    renderDiagnosticOutcome();
+    return;
+  }
+
   if (currentStageType === "mastery_check") {
     finalizeMastery();
     return;
