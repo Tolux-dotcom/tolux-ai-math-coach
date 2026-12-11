@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {families,practice,grade,graphSamples} from '../public/algebra2-parent-functions.mjs';
+import {families,practice,grade,graphSamples,reciprocalIntervalEndpoints,gradeReciprocalIntervalMinimum} from '../public/algebra2-parent-functions.mjs';
 test('parent function values and restricted domains',()=>{assert.equal(families.quadratic.evaluate(-3),9);assert.equal(families.squareRoot.evaluate(-1),null);assert.equal(families.reciprocal.evaluate(0),null);assert.equal(families.logarithmic.evaluate(0),null);assert.equal(families.cubeRoot.evaluate(-8),-2);});
 test('Algebra 2 exponential and logarithmic bases include 2, 10, and e',()=>{assert.equal(families.exponential.evaluate(3),8);assert.equal(families.exponential10.evaluate(2),100);assert.ok(Math.abs(families.exponentialE.evaluate(1)-Math.E)<1e-12);assert.equal(families.logarithmic.evaluate(8),3);assert.equal(families.logarithmic10.evaluate(100),2);assert.ok(Math.abs(families.logarithmicE.evaluate(Math.E)-1)<1e-12);});
 test('deterministic practice and grading',()=>{for(let i=0;i<91;i++){const q=practice(i);assert.deepEqual(q,practice(i));assert.ok(grade(q,String(q.answer)));assert.ok(!grade(q,''));assert.ok(!grade(q,q.answer+1));}});
@@ -22,4 +22,10 @@ test('natural exponential accepts all seven correctly rounded answers',()=>{
   assert.equal(grade(q,q.answer+1e-9),false);
  }
  assert.equal(grade({answer:0},'0.00000000001'),false);
+});
+
+test('reciprocal interval endpoints and minimum accept equivalent fractions',()=>{
+ assert.deepEqual(reciprocalIntervalEndpoints(),[{x:1,y:1},{x:4,y:0.25}]);
+ for(const a of ['1/4','2/8','0.25',0.25]) assert.equal(gradeReciprocalIntervalMinimum(a),true);
+ for(const a of ['1','4','-1/4','1/0','',null]) assert.equal(gradeReciprocalIntervalMinimum(a),false);
 });
