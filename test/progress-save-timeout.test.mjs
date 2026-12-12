@@ -8,7 +8,7 @@ const report = { owner_user_id: 'student-a', module_id: 'practice-alg1-a5a',
   completion_id: '97f36c84-0df0-4a41-8b42-f7dd26c7282b', mastery_score: 100 };
 const pendingKey = `toluxPendingLessonProgress:${report.completion_id}`;
 const never = () => new Promise(() => {});
-const success = () => ({ ok: true, status: 200, async json() { return { activity: report }; } });
+const success = () => ({ ok: true, status: 200, async json() { return { activity: { ...report, client_completion_id: report.completion_id } }; } });
 
 function fixture() {
   const data = new Map();
@@ -111,7 +111,7 @@ test('native HTTP fetch abort preserves the result and a connected retry saves t
     bodies.push(body);
     const reply = () => {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ activity: report }));
+      res.end(JSON.stringify({ activity: { ...report, client_completion_id: report.completion_id } }));
     };
     if (delayed) {
       const timer = setTimeout(() => { timers.delete(timer); reply(); }, 200);

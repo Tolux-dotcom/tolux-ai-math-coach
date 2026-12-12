@@ -37,7 +37,7 @@ for (const [label, stalledRead, use401, stallRefresh, expectedPosts] of [
         posts.push(init.body);
         const unauthorized = use401 && posts.length === 1;
         return { ok: !unauthorized, status: unauthorized ? 401 : 200,
-          json: async () => unauthorized ? {} : { activity: report } };
+          json: async () => unauthorized ? {} : { activity: { ...report, client_completion_id: report.completion_id } } };
       } }));
     assert.equal(result.synced, false);
     assert.equal(result.pendingSaved, true);
@@ -53,7 +53,7 @@ for (const [label, stalledRead, use401, stallRefresh, expectedPosts] of [
       getSession: async () => owner, fetchImpl: async (_url, init) => {
         assert.equal(init.body, JSON.stringify(report));
         assert.equal(init.headers.Authorization, 'Bearer synthetic-a');
-        return { ok: true, status: 200, json: async () => ({ activity: report }) };
+        return { ok: true, status: 200, json: async () => ({ activity: { ...report, client_completion_id: report.completion_id } }) };
       } })).synced, true);
     assert.equal(data.has(pendingKey), false);
   });

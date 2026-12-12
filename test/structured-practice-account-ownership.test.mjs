@@ -11,8 +11,8 @@ const other = { access_token: 'other-token', user: { id: 'student-b' } };
 const id = '123e4567-e89b-42d3-a456-426614174000';
 const pendingKey = `toluxPendingLessonProgress:${id}`;
 
-function response(status = 200, data = { activity: { mastery_score: 80 } }) {
-  return { status, ok: status >= 200 && status < 300, async json() { return data; } };
+function response(status = 200, data) {
+  return { fixtureAcknowledgement: data === undefined, status, ok: status >= 200 && status < 300, async json() { return data; } };
 }
 
 async function fixture(skill, { refreshed = { ...owner, access_token: 'fresh-token' }, respond, storageFails = false } = {}) {
@@ -29,7 +29,13 @@ async function fixture(skill, { refreshed = { ...owner, access_token: 'fresh-tok
       return response(200, bank);
     }
     requests.push({ url, options });
-    return respond ? respond(url, options, api) : url === '/api/lesson-progress' ? response() : response(200, { allowed: true, isSubscriber: true });
+    const result = respond ? await respond(url, options, api) : url === '/api/lesson-progress' ? response() : response(200, { allowed: true, isSubscriber: true });
+    // Only the fixture's default success is expanded; explicit malformed replies stay malformed.
+    if (url === '/api/lesson-progress' && result.fixtureAcknowledgement) {
+      const report = JSON.parse(options.body);
+      return response(200, { activity: { ...report, client_completion_id: report.completion_id } });
+    }
+    return result;
   };
   const client = { auth: {
     async getSession() { return { data: { session: active }, error: null }; },

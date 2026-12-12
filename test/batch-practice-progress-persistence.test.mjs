@@ -22,7 +22,7 @@ function report() {
   };
 }
 
-function response(status = 200, activity = { mastery_score: 80 }) {
+function response(status = 200, activity = { ...report(), client_completion_id: completionId }) {
   return {
     status,
     ok: status >= 200 && status < 300,

@@ -23,8 +23,8 @@ const id = '123e4567-e89b-42d3-a456-426614174000';
 const pendingKey = `toluxPendingLessonProgress:${id}`;
 const localKey = `toluxLessonProgress:${module.module_id}`;
 
-function response(status = 200, data = { activity: { mastery_score: 100 } }) {
-  return { status, ok: status >= 200 && status < 300, async json() { return data; } };
+function response(status = 200, data) {
+  return { fixtureAcknowledgement: data === undefined, status, ok: status >= 200 && status < 300, async json() { return data; } };
 }
 
 function fixture({ initial = owner, refreshed = { ...owner, access_token: 'refreshed-a' }, respond, storageFails = false } = {}) {
@@ -49,8 +49,13 @@ function fixture({ initial = owner, refreshed = { ...owner, access_token: 'refre
   } };
   const fetchImpl = async (url, options) => {
     requests.push({ url, options });
-    return respond ? respond(url, options, api) : url === '/api/lesson-progress'
+    const result = respond ? await respond(url, options, api) : url === '/api/lesson-progress'
       ? response() : response(200, { allowed: true, isSubscriber: false });
+    if (url === '/api/lesson-progress' && result.fixtureAcknowledgement) {
+      const report = JSON.parse(options.body);
+      return response(200, { activity: { ...report, client_completion_id: report.completion_id } });
+    }
+    return result;
   };
   const context = vm.createContext({
     AbortController, setTimeout, clearTimeout,
@@ -274,9 +279,10 @@ test('offline Tutor result replays only after the original account returns', asy
 });
 
 test('already-confirmed server-shaped Tutor history is not migrated into another completion', async () => {
-  const f = fixture({ respond: () => response(200, { activity: {
-    module_id: module.module_id, client_completion_id: id, mastery_score: 100
-  } }) });
+  const f = fixture({ respond: (_url, options) => {
+    const report = JSON.parse(options.body);
+    return response(200, { activity: { ...report, client_completion_id: report.completion_id } });
+  } });
   await f.bind(); await f.save();
   const confirmed = f.data.get(localKey);
   await f.dashboard();

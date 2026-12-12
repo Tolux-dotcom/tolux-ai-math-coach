@@ -26,7 +26,7 @@ for (const [label, storage] of [
           assert.equal(options.headers.Authorization, 'Bearer student-a');
           assert.deepEqual(JSON.parse(options.body), report);
           return { ok: success, status: success ? 200 : 503,
-            async json() { return success ? { activity: report } : {}; } };
+            async json() { return success ? { activity: { ...report, client_completion_id: report.completion_id } } : {}; } };
         }
       });
       assert.equal(sends, 1);
@@ -50,7 +50,7 @@ for (const success of [false, true]) {
         fetchImpl: async () => {
           sends++;
           return { ok: success, status: success ? 200 : 503,
-            async json() { return success ? { activity: report } : {}; } };
+            async json() { return success ? { activity: { ...report, client_completion_id: report.completion_id } } : {}; } };
         }
       });
       assert.equal(sends, 1);
