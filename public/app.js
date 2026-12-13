@@ -1595,6 +1595,21 @@ async function postPendingLessonProgress(active, report) {
 }
 
 async function syncPendingLessonProgress(session) {
+  const boundedSession = async operation => {
+    let timer;
+    try {
+      // Bound the await only: an SDK refresh may finish internally later, but
+      // must not resume this expired replay into writes or queue reconciliation.
+      return await Promise.race([
+        Promise.resolve().then(operation),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Pending progress session check timed out.")), 15000);
+        })
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
   migrateLegacyLocalLessonProgress();
 
   for (const { key, report } of readPendingLessonProgress(session?.user?.id)) {
@@ -1602,7 +1617,7 @@ async function syncPendingLessonProgress(session) {
       const ownedReport = String(report.module_id || "").startsWith("practice-") ||
         String(report.module_id || "").startsWith("alg1-") || Boolean(report.owner_user_id);
       const ownedSession = async () => {
-        const { data, error } = await supabaseClient.auth.getSession();
+        const { data, error } = await boundedSession(() => supabaseClient.auth.getSession());
         const active = error ? null : data?.session;
         return active?.access_token && active.user?.id === report.owner_user_id ? active : null;
       };
@@ -1620,7 +1635,7 @@ async function syncPendingLessonProgress(session) {
           // Retry this completion once, and never refresh/replay across students.
           // A second 401 stops the batch instead of refreshing each pending item.
           try {
-            const { data, error } = await supabaseClient.auth.refreshSession();
+            const { data, error } = await boundedSession(() => supabaseClient.auth.refreshSession());
             const refreshed = error ? null : data?.session;
             if (!refreshed?.access_token || refreshed.user?.id !== report.owner_user_id ||
                 !(await ownedSession())) return;
