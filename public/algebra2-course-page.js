@@ -1,4 +1,4 @@
-import { practice, grade } from "./algebra2-parent-functions.mjs";
+import { practice, grade, reciprocalInterval, gradeReciprocalIntervalMinimum } from "./algebra2-parent-functions.mjs";
 import { findCourseModule } from "./course-core.mjs";
 
 const status = document.querySelector("#courseStatus");
@@ -71,6 +71,32 @@ function renderModule(module) {
       });
       practiceBox.append(heading, prompt, form, feedback);
       card.append(practiceBox);
+      const intervalBox = document.createElement("section");
+      const intervalHeading = document.createElement("h4");
+      intervalHeading.textContent = "Reciprocal function: minimum on an interval";
+      const intervalPrompt = document.createElement("p");
+      intervalPrompt.textContent = `Find the minimum value of f(x) = 1/x on [${reciprocalInterval.start}, ${reciprocalInterval.end}].`;
+      const intervalForm = document.createElement("form");
+      const intervalLabel = document.createElement("label");
+      intervalLabel.textContent = "Minimum value (decimal or fraction) ";
+      const intervalInput = document.createElement("input");
+      intervalInput.type = "text";
+      intervalInput.required = true;
+      intervalLabel.append(intervalInput);
+      const intervalCheck = document.createElement("button");
+      intervalCheck.type = "submit";
+      intervalCheck.textContent = "Check minimum";
+      const intervalFeedback = document.createElement("p");
+      intervalFeedback.setAttribute("role", "status");
+      intervalForm.append(intervalLabel, intervalCheck);
+      intervalForm.addEventListener("submit", event => {
+        event.preventDefault();
+        intervalFeedback.textContent = gradeReciprocalIntervalMinimum(intervalInput.value)
+          ? "Correct! The reciprocal function decreases on this positive interval, so its minimum occurs at the right endpoint."
+          : "Try again. Compare the function values at both endpoints; the function decreases for positive x.";
+      });
+      intervalBox.append(intervalHeading, intervalPrompt, intervalForm, intervalFeedback);
+      card.append(intervalBox);
     }
   }
   return card;
