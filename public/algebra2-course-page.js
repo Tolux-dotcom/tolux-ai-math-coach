@@ -1,3 +1,4 @@
+import { practice, grade } from "./algebra2-parent-functions.mjs";
 import { findCourseModule } from "./course-core.mjs";
 
 const status = document.querySelector("#courseStatus");
@@ -31,6 +32,46 @@ function renderModule(module) {
     link.href = `/lesson.html?${params.toString()}`;
     link.textContent = "Open lesson";
     card.append(link);
+    if (module.module_id === "alg2-2a-parent-graphs-and-attributes") {
+      const practiceBox = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = "Parent function evaluation practice";
+      const prompt = document.createElement("p");
+      const form = document.createElement("form");
+      const label = document.createElement("label");
+      label.textContent = "Your answer (decimal or fraction) ";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.required = true;
+      label.append(input);
+      const check = document.createElement("button");
+      check.type = "submit";
+      check.textContent = "Check answer";
+      const next = document.createElement("button");
+      next.type = "button";
+      next.textContent = "Next question";
+      const feedback = document.createElement("p");
+      feedback.setAttribute("role", "status");
+      let seed = 0;
+      let question = practice(seed);
+      prompt.textContent = question.prompt;
+      form.append(label, check, next);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        feedback.textContent = grade(question, input.value)
+          ? "Correct!"
+          : "Not quite. Substitute the given value into the function and try again.";
+      });
+      next.addEventListener("click", () => {
+        question = practice(++seed % 91);
+        prompt.textContent = question.prompt;
+        input.value = "";
+        feedback.textContent = "";
+        input.focus();
+      });
+      practiceBox.append(heading, prompt, form, feedback);
+      card.append(practiceBox);
+    }
   }
   return card;
 }
