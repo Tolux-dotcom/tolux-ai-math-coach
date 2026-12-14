@@ -46,7 +46,12 @@ function fixture({ initial = owner, refreshed = { ...owner, access_token: 'fresh
     async fetch(url, options) {
       const index = requests.length;
       requests.push({ url, options });
-      return responses[index] ? await responses[index]() : response();
+      const result = responses[index] ? await responses[index]() : response();
+      if (url === '/api/lesson-progress' && result.status === 200 && result.fixtureAcknowledgement) {
+        const report = JSON.parse(options.body);
+        return response(200, async () => ({ activity: { ...report, client_completion_id: report.completion_id } }));
+      }
+      return result;
     }
   });
   vm.runInContext(practiceSource, context);
@@ -67,7 +72,7 @@ function fixture({ initial = owner, refreshed = { ...owner, access_token: 'fresh
   };
 }
 function response(status = 200, json) {
-  return { status, ok: status >= 200 && status < 300, async json() {
+  return { fixtureAcknowledgement: json === undefined, status, ok: status >= 200 && status < 300, async json() {
     return json ? await json() : { activity: { mastery_score: 80 } };
   } };
 }

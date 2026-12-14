@@ -14,8 +14,8 @@ const refreshedOwner = { ...owner, access_token: 'fresh-token' };
 const other = { access_token: 'other-token', user: { id: 'cefac2b0-5c7c-46ca-bc63-58900aacb002' } };
 const prefix = 'toluxPendingLessonProgress:';
 
-function response(status = 200, data = { activity: { mastery_score: 80 } }) {
-  return { status, ok: status >= 200 && status < 300, async json() { return data; } };
+function response(status = 200, data) {
+  return { fixtureAcknowledgement: data === undefined, status, ok: status >= 200 && status < 300, async json() { return data; } };
 }
 
 function fixture(moduleId, { initial = owner, refreshed = refreshedOwner, refreshImpl, respond, count = 2 } = {}) {
@@ -53,7 +53,12 @@ function fixture(moduleId, { initial = owner, refreshed = refreshedOwner, refres
     },
     async fetch(url, options) {
       requests.push({ url, options });
-      return respond ? respond(api, url, options) : response();
+      const result = respond ? await respond(api, url, options) : response();
+      if (options.method === 'POST' && result.status === 200 && result.fixtureAcknowledgement) {
+        const report = JSON.parse(options.body);
+        return response(200, { activity: { ...report, client_completion_id: report.completion_id } });
+      }
+      return result;
     }
   });
   vm.runInContext(source, context);

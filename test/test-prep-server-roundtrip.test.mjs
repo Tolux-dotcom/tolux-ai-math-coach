@@ -233,6 +233,35 @@ test('Test Prep and diagnostic helpers → actual server/SDK → synthetic stora
       assert.equal(row.qa_mode, false);
       assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
     });
+    await t.test('dashboard replay retains a mismatched server reply then confirms the same saved completion', async () => {
+      const report = diagnosticReport('25'), key = `toluxPendingLessonProgress:${report.completion_id}`;
+      const pending = new Map([[key, JSON.stringify(report)]]), bodies = [];
+      let mismatch = true;
+      const app = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+      const replay = app.slice(app.indexOf('function readPendingLessonProgress('), app.indexOf('function renderDashboardProgress('));
+      const context = vm.createContext({ AbortController, setTimeout, clearTimeout,
+        PENDING_PROGRESS_PREFIX: 'toluxPendingLessonProgress:', migrateLegacyLocalLessonProgress() {}, console: { warn() {} },
+        supabaseClient: { auth: { getSession: async () => ({ data: { session: sessionA } }) } },
+        localStorage: { get length() { return pending.size; }, key: i => [...pending.keys()][i],
+          getItem: k => pending.get(k), removeItem: k => pending.delete(k) },
+        fetch: async (path, options) => {
+          assert.equal(path, '/api/lesson-progress'); bodies.push(options.body);
+          const response = await fetch(url, options);
+          if (!mismatch) return response;
+          const data = await response.json();
+          return { status: response.status, ok: response.ok,
+            json: async () => ({ activity: { ...data.activity, client_completion_id: 'other-completion' } }) };
+        }
+      });
+      vm.runInContext(replay, context);
+      const run = () => vm.runInContext(`syncPendingLessonProgress(${JSON.stringify(sessionA)})`, context);
+      await run(); assert.equal(pending.get(key), JSON.stringify(report));
+      mismatch = false; await run(); assert.equal(pending.size, 0);
+      assert.deepEqual(bodies, [JSON.stringify(report), JSON.stringify(report)]);
+      assert.equal((await control()).rows.filter(row => row.client_completion_id === report.completion_id).length, 1);
+      assert.ok((await request('token-a')).data.activities.some(row => row.client_completion_id === report.completion_id));
+      assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {

@@ -1562,6 +1562,22 @@ function readPendingLessonProgress(ownerId) {
   return pending.slice(0, 25);
 }
 
+function confirmsPendingProgressReport(activity, report) {
+  if (!activity || typeof activity !== "object" || Array.isArray(activity) ||
+      !report.completion_id || activity.client_completion_id !== report.completion_id) return false;
+  const fields = ["module_id", "mastery_label", "mastery_score", "time_on_skill_seconds"];
+  if (fields.some(field => activity[field] !== report[field])) return false;
+  if (report.completed_at !== undefined) {
+    const expectedTime = new Date(report.completed_at).getTime();
+    if (!Number.isFinite(expectedTime) || new Date(activity.completed_at).getTime() !== expectedTime) return false;
+  } else if (activity.completed_at !== undefined) return false;
+  if (!Array.isArray(report.item_records)) return activity.item_records === report.item_records;
+  if (!Array.isArray(activity.item_records) || activity.item_records.length !== report.item_records.length) return false;
+  const itemFields = ["item_id", "attempt_count", "first_attempt_correct", "hint_count", "first_error_tag"];
+  return activity.item_records.every((item, index) => item &&
+    itemFields.every(field => item[field] === report.item_records[index]?.[field]));
+}
+
 async function postPendingLessonProgress(active, report) {
   const controller = new AbortController();
   let timer;
@@ -1647,7 +1663,7 @@ async function syncPendingLessonProgress(session) {
       }
 
       if (response.ok) {
-        if (!data.activity) continue;
+        if (response.status !== 200 || !confirmsPendingProgressReport(data?.activity, report)) continue;
         if (ownedReport && !(await ownedSession())) return;
         localStorage.removeItem(key);
       }
