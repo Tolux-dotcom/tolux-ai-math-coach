@@ -99,6 +99,80 @@ function renderModule(module) {
       card.append(intervalBox);
     }
   }
+  if (module.module_id === "alg2-4c-square-root-transformations") {
+    const box = document.createElement("section");
+    const heading = document.createElement("h4");
+    heading.textContent = "Square-root transformations: guided graph practice";
+    const explanation = document.createElement("p");
+    explanation.textContent = "Outside multiplication changes vertical scale; a negative factor reflects across the x-axis. Inside multiplication changes horizontal scale; a negative factor reflects across the y-axis. Outside addition shifts vertically; subtracting inside shifts right.";
+    const cases = [
+      [2,1,0,0,"2√x"],[-2,1,0,0,"−2√x"],
+      [1,1,0,3,"√x + 3"],[1,1,0,-3,"√x − 3"],
+      [1,4,0,0,"√(4x)"],[1,-4,0,0,"√(−4x)"],
+      [1,1,2,0,"√(x − 2)"],[1,1,-2,0,"√(x + 2)"],
+      [0.5,1,0,0,"½√x"],[1,0.25,0,0,"√(x/4)"]
+    ];
+    const prompt = document.createElement("p");
+    prompt.setAttribute("aria-live","polite");
+    const graph = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    graph.setAttribute("viewBox","0 0 320 220");
+    graph.setAttribute("width","100%");
+    graph.setAttribute("role","img");
+    const points = document.createElement("p");
+    const form = document.createElement("form");
+    const label = document.createElement("label");
+    label.textContent = "Function value (decimal or fraction) ";
+    const input = document.createElement("input");
+    input.required = true;
+    label.append(input);
+    const check = document.createElement("button");
+    check.type = "submit";
+    check.textContent = "Check answer";
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = "Next transformation";
+    const feedback = document.createElement("p");
+    feedback.setAttribute("role","status");
+    let seed = 0, answer;
+    function draw() {
+      const [a,b,c,d,equation] = cases[seed];
+      const x = c + 4/b;
+      answer = 2*a+d;
+      prompt.textContent = "For g(x) = "+equation+", find g("+x+").";
+      const samples = Array.from({length:65},(_,i)=>{
+        const t=i/8;
+        return [c+t*t/b,a*t+d];
+      }).filter(([x,y])=>Math.abs(x)<=10 && Math.abs(y)<=7);
+      const ns="http://www.w3.org/2000/svg";
+      const project=([x,y])=>[160+14*x,110-14*y];
+      graph.replaceChildren();
+      for(const ends of [[[0,110],[320,110]],[[160,0],[160,220]]]){
+        const line=document.createElementNS(ns,"line");
+        for(const [key,value] of Object.entries({x1:ends[0][0],y1:ends[0][1],x2:ends[1][0],y2:ends[1][1],stroke:"currentColor"}))line.setAttribute(key,value);
+        graph.append(line);
+      }
+      const curve=document.createElementNS(ns,"polyline");
+      curve.setAttribute("points",samples.map(p=>project(p).join(",")).join(" "));
+      curve.setAttribute("fill","none");
+      curve.setAttribute("stroke","#176b91");
+      curve.setAttribute("stroke-width","3");
+      graph.append(curve);
+      const description="Endpoint ("+c+", "+d+"); extends "+(b>0?"right":"left")+" and "+(a>0?"up":"down")+".";
+      graph.setAttribute("aria-label","Graph of "+equation+". "+description);
+      points.textContent=description;
+      input.value="";
+      feedback.textContent="";
+    }
+    form.append(label,check,next);
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      feedback.textContent=grade({answer},input.value)?"Correct!":"Try again: evaluate the expression inside the radical first, then apply the outside operations.";
+    });
+    next.addEventListener("click",()=>{seed=(seed+1)%cases.length;draw();input.focus();});
+    box.append(heading,explanation,prompt,graph,points,form,feedback);
+    card.append(box);
+    draw();
+  }
   return card;
 }
 
