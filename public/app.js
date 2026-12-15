@@ -1544,8 +1544,8 @@ function readPendingLessonProgress(ownerId) {
       const key = localStorage.key(index);
       if (!key?.startsWith(PENDING_PROGRESS_PREFIX)) continue;
 
-      let report;
-      try { report = JSON.parse(localStorage.getItem(key)); }
+      let report, serialized;
+      try { serialized = localStorage.getItem(key); report = JSON.parse(serialized); }
       catch { continue; } // Preserve the unreadable value; never clear browser data to recover.
       if (!report || typeof report !== "object" || Array.isArray(report)) continue;
       if (!report?.completion_id) continue;
@@ -1553,7 +1553,7 @@ function readPendingLessonProgress(ownerId) {
       const moduleId = String(report.module_id || "");
       if ((moduleId.startsWith("practice-") || moduleId.startsWith("alg1-") || report.owner_user_id) &&
           (!ownerId || report.owner_user_id !== ownerId)) continue;
-      pending.push({ key, report });
+      pending.push({ key, report, serialized });
     }
   } catch (error) {
     console.warn("Unable to read pending lesson progress:", error);
@@ -1628,8 +1628,10 @@ async function syncPendingLessonProgress(session) {
   };
   migrateLegacyLocalLessonProgress();
 
-  for (const { key, report } of readPendingLessonProgress(session?.user?.id)) {
+  for (const { key, report, serialized } of readPendingLessonProgress(session?.user?.id)) {
     try {
+      // Another save/tab may replace a later batch entry after the snapshot.
+      if (localStorage.getItem(key) !== serialized) continue;
       const ownedReport = String(report.module_id || "").startsWith("practice-") ||
         String(report.module_id || "").startsWith("alg1-") || Boolean(report.owner_user_id);
       const ownedSession = async () => {
@@ -1665,7 +1667,9 @@ async function syncPendingLessonProgress(session) {
       if (response.ok) {
         if (response.status !== 200 || !confirmsPendingProgressReport(data?.activity, report)) continue;
         if (ownedReport && !(await ownedSession())) return;
-        localStorage.removeItem(key);
+        // Acknowledgement confirms only the submitted version, not a newer
+        // pending report that replaced it while identity/network work awaited.
+        if (localStorage.getItem(key) === serialized) localStorage.removeItem(key);
       }
     } catch (error) {
       console.warn("Pending lesson progress will be retried later:", error);
