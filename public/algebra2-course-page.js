@@ -19,7 +19,7 @@ function renderModule(module) {
   const available = module.available_modes?.includes("lesson");
   const state = document.createElement("p");
   state.className = "module-state";
-  state.textContent = available ? "Lesson ready · Open to start" : "Coming soon";
+  state.textContent = available ? "Lesson available · Validation pending" : "Coming soon";
   card.append(state);
 
   if (available) {
@@ -139,12 +139,14 @@ function renderModule(module) {
       const x = c + 4/b;
       answer = 2*a+d;
       prompt.textContent = "For g(x) = "+equation+", find g("+x+").";
+      const xLimit = Math.max(10, Math.ceil(Math.abs(x) + 2));
+      const yLimit = Math.max(7, Math.ceil(Math.abs(answer) + 1));
       const samples = Array.from({length:65},(_,i)=>{
         const t=i/8;
         return [c+t*t/b,a*t+d];
-      }).filter(([x,y])=>Math.abs(x)<=10 && Math.abs(y)<=7);
+      }).filter(([x,y])=>Math.abs(x)<=xLimit && Math.abs(y)<=yLimit);
       const ns="http://www.w3.org/2000/svg";
-      const project=([x,y])=>[160+14*x,110-14*y];
+      const project=([x,y])=>[160+140*x/xLimit,110-98*y/yLimit];
       graph.replaceChildren();
       for(const ends of [[[0,110],[320,110]],[[160,0],[160,220]]]){
         const line=document.createElementNS(ns,"line");
@@ -182,7 +184,7 @@ try {
   const catalog = await response.json();
   const modules = catalog.units.flatMap(unit => unit.modules || []);
   const readyCount = modules.filter(module => findCourseModule(catalog, module.module_id)?.available_modes?.includes("lesson")).length;
-  status.textContent = `${catalog.units.length} units · ${catalog.content_standard_count} content expectations · ${catalog.embedded_process_standards.length} process standards · ${readyCount} lessons ready`;
+  status.textContent = `${catalog.units.length} units · ${catalog.content_standard_count} content expectations · ${catalog.embedded_process_standards.length} process standards · ${readyCount} lessons available (validation pending)`;
 
   for (const unit of catalog.units) {
     const section = document.createElement("section");
