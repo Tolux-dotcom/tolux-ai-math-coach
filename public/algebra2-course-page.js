@@ -159,8 +159,33 @@ function renderModule(module) {
       curve.setAttribute("stroke","#176b91");
       curve.setAttribute("stroke-width","3");
       graph.append(curve);
+      // Label the coordinate scale without revealing the requested function value.
+      for (const [x,y,label] of [[xLimit,0,String(xLimit)],[-xLimit,0,String(-xLimit)],[0,yLimit,String(yLimit)],[0,-yLimit,String(-yLimit)],[0,0,"0"]]) {
+        const [px,py]=project([x,y]);
+        const tick=document.createElementNS(ns,"text");
+        tick.setAttribute("data-axis-label","true");
+        tick.setAttribute("x",px+(x===0?5:0));
+        tick.setAttribute("y",py+(y===-yLimit?-4:14));
+        tick.setAttribute("text-anchor",x===0?"start":"middle");
+        tick.setAttribute("font-size","11");
+        tick.setAttribute("fill","currentColor");
+        tick.textContent=label;
+        graph.append(tick);
+      }
+      const [targetX]=project([x,0]);
+      const guide=document.createElementNS(ns,"line");
+      for(const [key,value] of Object.entries({x1:targetX,y1:12,x2:targetX,y2:208,stroke:"currentColor","stroke-dasharray":"4 4",opacity:"0.55"}))guide.setAttribute(key,value);
+      graph.append(guide);
+      const targetLabel=document.createElementNS(ns,"text");
+      targetLabel.setAttribute("x",targetX);
+      targetLabel.setAttribute("y","10");
+      targetLabel.setAttribute("text-anchor","middle");
+      targetLabel.setAttribute("font-size","11");
+      targetLabel.setAttribute("fill","currentColor");
+      targetLabel.textContent="x = "+x;
+      graph.append(targetLabel);
       const description="Endpoint ("+c+", "+d+"); extends "+(b>0?"right":"left")+" and "+(a>0?"up":"down")+".";
-      graph.setAttribute("aria-label","Graph of "+equation+". "+description);
+      graph.setAttribute("aria-label","Graph of "+equation+". "+description+" Dashed guide at x = "+x+".");
       points.textContent=description;
       input.value="";
       feedback.textContent="";
