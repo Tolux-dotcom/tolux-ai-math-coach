@@ -13,6 +13,7 @@ const success = () => ({ ok: true, status: 200, async json() { return { activity
 function fixture() {
   const data = new Map();
   return { data, storage: {
+    getItem(k) { return data.get(k) ?? null; },
     setItem(k, v) { data.set(k, v); }, removeItem(k) { data.delete(k); }
   } };
 }

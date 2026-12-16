@@ -27,7 +27,7 @@ for (const [label, stalledRead, use401, stallRefresh, expectedPosts] of [
 ]) {
   test(`${label}: deadline preserves completion and ignores late other-account resolution`, async () => {
     const data = new Map(), posts = [];
-    const storage = { setItem: (k, v) => data.set(k, String(v)), removeItem: k => data.delete(k) };
+    const storage = { getItem: k => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)), removeItem: k => data.delete(k) };
     let reads = 0, release;
     const delayed = new Promise(resolve => { release = resolve; });
     const result = await bounded(persistPracticeCompletion({ report, storage, requestTimeoutMs: 10,

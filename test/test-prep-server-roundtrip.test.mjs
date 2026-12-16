@@ -262,6 +262,30 @@ test('Test Prep and diagnostic helpers → actual server/SDK → synthetic stora
       assert.ok((await request('token-a')).data.activities.some(row => row.client_completion_id === report.completion_id));
       assert.equal((await request('token-b')).data.activities.some(isDiagnostic), false);
     });
+    await t.test('direct diagnostic save preserves replaced device evidence while confirming actual server write', async () => {
+      const report = diagnosticReport('26'), replacement = { ...report, mastery_score: 80 };
+      const local = `toluxLessonProgress:${report.module_id}`, pending = `toluxPendingLessonProgress:${report.completion_id}`;
+      const bytes = JSON.stringify(replacement);
+      let replace = true;
+      const options = { report, storage, getSession: async () => sessionA,
+        fetchImpl: async (path, init) => {
+          assert.equal(path, '/api/lesson-progress');
+          assert.equal(init.headers.Authorization, 'Bearer token-a');
+          const response = await fetch(url, init), data = await response.json();
+          if (replace) { device.set(local, bytes); device.set(pending, bytes); }
+          return { status: response.status, ok: response.ok, json: async () => data };
+        } };
+      assert.equal((await persistPracticeCompletion(options)).synced, true);
+      assert.equal(device.get(local), bytes); assert.equal(device.get(pending), bytes);
+      assert.equal((await request('token-a')).data.activities.find(row => row.client_completion_id === report.completion_id).mastery_score, 50);
+      replace = false;
+      assert.equal((await persistPracticeCompletion({ ...options, report: replacement })).synced, true);
+      assert.equal(device.has(pending), false);
+      assert.equal(JSON.parse(device.get(local)).mastery_score, 80);
+      const rows = (await control()).rows.filter(row => row.client_completion_id === report.completion_id);
+      assert.equal(rows.length, 1); assert.equal(rows[0].mastery_score, 80);
+      assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === report.completion_id), false);
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {

@@ -32,7 +32,7 @@ function response(status = 200, data) {
 async function fixture(skill, { refreshed = { ...owner, access_token: 'fresh-token' }, respond, storageFails = false } = {}) {
   let active = owner, refreshes = 0;
   const data = new Map(), requests = [], elements = new Map();
-  const storage = { setItem(k, v) { if (storageFails) throw new Error('Quota exceeded'); data.set(k, String(v)); }, removeItem(k) { data.delete(k); } };
+  const storage = { getItem: k => data.get(k) ?? null, setItem(k, v) { if (storageFails) throw new Error('Quota exceeded'); data.set(k, String(v)); }, removeItem(k) { data.delete(k); } };
   const element = selector => {
     if (!elements.has(selector)) elements.set(selector, { style: {}, value: '', innerHTML: '', handlers: {}, addEventListener(event, handler) { this.handlers[event] = handler; }, setAttribute() {}, focus() {} });
     return elements.get(selector);

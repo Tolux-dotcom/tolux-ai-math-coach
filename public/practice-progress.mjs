@@ -101,6 +101,7 @@ export async function persistPracticeCompletion({
   const pendingKey = `${PENDING_PROGRESS_PREFIX}${report?.completion_id || ""}`;
   let pendingSaved = false;
   let deviceStorage;
+  let serializedReport;
 
   try {
     // Privacy settings may throw when reading localStorage itself. Do not let
@@ -109,8 +110,9 @@ export async function persistPracticeCompletion({
     if (typeof deviceStorage?.setItem !== "function") {
       throw new Error("Device storage is unavailable.");
     }
-    deviceStorage.setItem(moduleKey, JSON.stringify(report));
-    deviceStorage.setItem(pendingKey, JSON.stringify(report));
+    serializedReport = JSON.stringify(report);
+    deviceStorage.setItem(moduleKey, serializedReport);
+    deviceStorage.setItem(pendingKey, serializedReport);
     pendingSaved = true;
   } catch (error) {
     console.warn("Practice progress could not be saved on this device:", error);
@@ -176,11 +178,18 @@ export async function persistPracticeCompletion({
     }
 
     try {
-      deviceStorage?.setItem(
-        moduleKey,
-        JSON.stringify({ ...data.activity, owner_user_id: ownerId })
-      );
-      deviceStorage?.removeItem(pendingKey);
+      // A newer completion or another tab may have replaced either key while
+      // this request awaited. Reconcile each key only if it still holds our
+      // exact snapshot. These synchronous checks are not cross-tab atomic CAS.
+      if (serializedReport !== undefined && deviceStorage?.getItem?.(moduleKey) === serializedReport) {
+        deviceStorage.setItem(
+          moduleKey,
+          JSON.stringify({ ...data.activity, owner_user_id: ownerId })
+        );
+      }
+      if (serializedReport !== undefined && deviceStorage?.getItem?.(pendingKey) === serializedReport) {
+        deviceStorage.removeItem(pendingKey);
+      }
     } catch (error) {
       console.warn("Synced practice progress could not be reconciled locally:", error);
     }

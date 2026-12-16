@@ -24,7 +24,7 @@ for (const moduleId of ['practice-alg1-a5a-linear-equations', 'alg1-a5a-linear-e
   ]) {
     test(`${moduleId}: HTTP 200/${label} retains original queued report for retry`, async () => {
       const data = new Map(), pending = `toluxPendingLessonProgress:${report.completion_id}`;
-      const storage = { setItem: (k, v) => data.set(k, String(v)), removeItem: k => data.delete(k) };
+      const storage = { getItem: k => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)), removeItem: k => data.delete(k) };
       let recover = false;
       const options = { report, storage, getSession: async () => session,
         fetchImpl: async (_url, init) => {
