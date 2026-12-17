@@ -1260,3 +1260,20 @@ body:has(.practice-page) {
     padding: 20px;
   }
 }
+
+/* The rest of the parent graph stays visible, while the task interval is emphasized. */
+.algebra2-exercise-graph { max-width: 430px; margin: 12px 0; }
+.algebra2-exercise-graph figcaption { min-height: 0; }
+.algebra2-exercise-graph svg text { font-size: 11px; }
+.algebra2-exercise-parent { stroke: #657486; stroke-width: 1.5px; }
+.algebra2-exercise-interval { stroke-width: 3.5px; }
+.algebra2-exercise-dot { fill: #0b6b68; }
+@media (max-width: 820px) {
+  .lesson-page:has(.algebra2-exercise-graph) .lesson-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-page:has(.algebra2-exercise-graph) .lesson-card,
+  .lesson-page:has(.algebra2-exercise-graph) .lesson-sidebar {
+    min-width: 0;
+  }
+}

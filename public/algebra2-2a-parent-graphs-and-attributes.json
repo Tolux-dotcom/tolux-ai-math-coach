@@ -448,26 +448,32 @@
       "id": "A2A-P04",
       "type": "independent_practice",
       "difficulty": "Challenging",
-      "prompt": "For f(x)=x³ on [-2,1], give the minimum and maximum values.",
-      "answer_key": "minimum -8; maximum 1",
+      "prompt": "Use the marked part of the reciprocal graph f(x)=1/x, from x=1 to x=4 inclusive. What is the minimum y-value on this interval? Enter a fraction or decimal.",
+      "answer_key": "1/4",
       "accepted_answers": [
-        "min -8 max 1",
-        "minimum=-8 maximum=1"
+        "1/4",
+        "0.25"
       ],
-      "diagnostic_tag": "cubic_extrema",
+      "parent_graph_exercise": "reciprocal_interval",
+      "answer_placeholder": "Enter the minimum y-value",
+      "diagnostic_tag": "reciprocal_interval_minimum",
       "hint_steps": [
-        "The cubic increases across the real line.",
-        "Evaluate the two interval endpoints.",
-        "Compare f(-2) and f(1)."
+        "Check only the part of the graph between the two marked endpoints.",
+        "On this positive branch, the graph falls as x increases.",
+        "Read the y-coordinate of the right endpoint."
       ],
       "solution_steps": [
         {
-          "equation": "f(-2)=(-2)³=-8",
-          "explanation": "The left endpoint gives the minimum."
+          "equation": "f(1)=1",
+          "explanation": "The left endpoint is the maximum because this branch decreases throughout the interval."
         },
         {
-          "equation": "f(1)=1³=1",
-          "explanation": "The right endpoint gives the maximum."
+          "equation": "f(4)=1/4",
+          "explanation": "The right endpoint gives the minimum. The negative branch is outside the interval."
+        },
+        {
+          "equation": "y≠0; x≠0",
+          "explanation": "On the entire reciprocal graph, both the domain and the range exclude zero. The graph has two branches and neither crosses an axis."
         }
       ]
     },
