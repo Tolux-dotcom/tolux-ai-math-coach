@@ -333,6 +333,12 @@
     let synced = 0;
     for (const report of pending) {
       try {
+        // Earlier requests await network and identity checks. Do not upload a
+        // later batch snapshot that was replaced or removed in the meantime.
+        // An unreadable current queue is not permission to use stale evidence.
+        const current = readPendingForWrite(ownerId, storage);
+        if (!current?.some(item => item?.completion_id === report?.completion_id &&
+            JSON.stringify(item) === JSON.stringify(report))) continue;
         const response = await postReport(report, client, fetchImpl, ownerId);
         // A server-rejected report must not starve later valid completions.
         // Retain it for recovery; only confirmed successes are removed below.

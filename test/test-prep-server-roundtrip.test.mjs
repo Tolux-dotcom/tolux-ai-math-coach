@@ -286,6 +286,28 @@ test('Test Prep and diagnostic helpers → actual server/SDK → synthetic stora
       assert.equal(rows.length, 1); assert.equal(rows[0].mastery_score, 80);
       assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === report.completion_id), false);
     });
+    await t.test('Test Prep replay skips replaced later evidence before actual server write and recovers fresh snapshot', async () => {
+      const f = progressClient(url), queueKey = `toluxTestPrepPendingProgress:v2:${ownerA}`;
+      const first = f.api.buildReport({ ...input('quick'), completionId: '123e4567-e89b-42d3-a456-426614174031' });
+      const second = f.api.buildReport({ ...input('half'), percent: 50, completionId: '123e4567-e89b-42d3-a456-426614174032' });
+      const replacement = { ...second, mastery_score: 80, mastery_label: 'Mastered' };
+      f.storageData.set(queueKey, JSON.stringify([first, second]));
+      let replace = true;
+      const dependencies = { ...f.dependencies, fetchImpl: async (path, init) => {
+        const response = await f.dependencies.fetchImpl(path, init);
+        if (replace) { replace = false; f.storageData.set(queueKey, JSON.stringify([first, replacement])); }
+        return response;
+      } };
+      assert.equal((await f.api.flushPending(dependencies)).synced, 1);
+      assert.equal(f.requests.length, 1);
+      assert.equal((await control()).rows.some(row => row.client_completion_id === second.completion_id), false);
+      assert.equal((await f.api.flushPending(dependencies)).synced, 1);
+      assert.equal(f.requests[1].mastery_score, 80);
+      const rows = (await control()).rows.filter(row => row.client_completion_id === second.completion_id);
+      assert.equal(rows.length, 1); assert.equal(rows[0].mastery_score, 80);
+      assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === second.completion_id), false);
+      assert.equal(f.api.readPending(ownerA, f.dependencies.storage).length, 0);
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {
