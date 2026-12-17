@@ -1,4 +1,5 @@
 import { practice, grade, reciprocalInterval, gradeReciprocalIntervalMinimum } from "./algebra2-parent-functions.mjs";
+import { transformationCount, transformationPractice, transformationGraph, gradeTransformationValue, gradeTransformationEffect, effects } from "./algebra2-square-root-transformations.mjs";
 import { findCourseModule } from "./course-core.mjs";
 
 const status = document.querySelector("#courseStatus");
@@ -105,13 +106,6 @@ function renderModule(module) {
     heading.textContent = "Square-root transformations: guided graph practice";
     const explanation = document.createElement("p");
     explanation.textContent = "Outside multiplication changes vertical scale; a negative factor reflects across the x-axis. Inside multiplication changes horizontal scale; a negative factor reflects across the y-axis. Outside addition shifts vertically; subtracting inside shifts right.";
-    const cases = [
-      [2,1,0,0,"2√x"],[-2,1,0,0,"−2√x"],
-      [1,1,0,3,"√x + 3"],[1,1,0,-3,"√x − 3"],
-      [1,4,0,0,"√(4x)"],[1,-4,0,0,"√(−4x)"],
-      [1,1,2,0,"√(x − 2)"],[1,1,-2,0,"√(x + 2)"],
-      [0.5,1,0,0,"½√x"],[1,0.25,0,0,"√(x/4)"]
-    ];
     const prompt = document.createElement("p");
     prompt.setAttribute("aria-live","polite");
     const graph = document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -133,18 +127,37 @@ function renderModule(module) {
     next.textContent = "Next transformation";
     const feedback = document.createElement("p");
     feedback.setAttribute("role","status");
-    let seed = 0, answer;
+    const effectForm = document.createElement("form");
+    const effectLabel = document.createElement("label");
+    effectLabel.textContent = "Which transformation is shown by the parameter as written (inside or outside the radical)? ";
+    const effectSelect = document.createElement("select");
+    effectSelect.required = true;
+    effectLabel.append(effectSelect);
+    const effectCheck = document.createElement("button");
+    effectCheck.type = "submit";
+    effectCheck.textContent = "Check transformation";
+    const effectFeedback = document.createElement("p");
+    effectFeedback.setAttribute("role","status");
+    effectForm.append(effectLabel,effectCheck,effectFeedback);
+    let seed = 0, question;
     function draw() {
-      const [a,b,c,d,equation] = cases[seed];
-      const x = c + 4/b;
-      answer = 2*a+d;
-      prompt.textContent = "For g(x) = "+equation+", find g("+x+").";
-      const xLimit = Math.max(10, Math.ceil(Math.abs(x) + 2));
-      const yLimit = Math.max(7, Math.ceil(Math.abs(answer) + 1));
-      const samples = Array.from({length:65},(_,i)=>{
-        const t=i/8;
-        return [c+t*t/b,a*t+d];
-      }).filter(([x,y])=>Math.abs(x)<=xLimit && Math.abs(y)<=yLimit);
+      question = transformationPractice(seed);
+      const {x,equation,description} = question;
+      prompt.textContent = question.prompt;
+      const {xLimit,yLimit,samples} = transformationGraph(question);
+      effectSelect.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Choose a transformation";
+      effectSelect.append(placeholder);
+      for (const key of question.choices) {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = effects[key];
+        effectSelect.append(option);
+      }
+      effectSelect.value = "";
+      effectFeedback.textContent = "";
       const ns="http://www.w3.org/2000/svg";
       const project=([x,y])=>[160+140*x/xLimit,110-98*y/yLimit];
       graph.replaceChildren();
@@ -184,7 +197,6 @@ function renderModule(module) {
       targetLabel.setAttribute("fill","currentColor");
       targetLabel.textContent="x = "+x;
       graph.append(targetLabel);
-      const description="Endpoint ("+c+", "+d+"); extends "+(b>0?"right":"left")+" and "+(a>0?"up":"down")+".";
       graph.setAttribute("aria-label","Graph of "+equation+". "+description+" Dashed guide at x = "+x+".");
       points.textContent=description;
       input.value="";
@@ -193,10 +205,16 @@ function renderModule(module) {
     form.append(label,check,next);
     form.addEventListener("submit",event=>{
       event.preventDefault();
-      feedback.textContent=grade({answer},input.value)?"Correct!":"Try again: evaluate the expression inside the radical first, then apply the outside operations.";
+      feedback.textContent=gradeTransformationValue(question,input.value)?"Correct!":"Try again: evaluate the expression inside the radical first, then apply the outside operations.";
     });
-    next.addEventListener("click",()=>{seed=(seed+1)%cases.length;draw();input.focus();});
-    box.append(heading,explanation,prompt,graph,points,form,feedback);
+    effectForm.addEventListener("submit",event=>{
+      event.preventDefault();
+      effectFeedback.textContent = gradeTransformationEffect(question,effectSelect.value)
+        ? "Correct! " + effects[question.effect] + "."
+        : "Try again: an outside factor changes vertical scale; an inside factor changes horizontal scale. Check the sign and where the parameter appears.";
+    });
+    next.addEventListener("click",()=>{seed=(seed+1)%transformationCount;draw();input.focus();});
+    box.append(heading,explanation,prompt,graph,points,form,feedback,effectForm);
     card.append(box);
     draw();
   }
