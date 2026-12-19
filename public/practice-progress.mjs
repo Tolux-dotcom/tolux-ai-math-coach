@@ -96,12 +96,20 @@ export async function persistPracticeCompletion({
   requestTimeoutMs = 15000,
   storage
 }) {
+  let serializedReport;
+  try {
+    // Own the JSON evidence before any storage or asynchronous session work.
+    // The caller may reuse/mutate its report while this save or retry awaits.
+    serializedReport = JSON.stringify(report);
+    report = JSON.parse(serializedReport);
+  } catch {
+    return { synced: false, pendingSaved: false, reason: "Progress report could not be prepared for saving." };
+  }
   const ownerId = String(report?.owner_user_id || "").trim();
   const moduleKey = `${LESSON_PROGRESS_PREFIX}${report?.module_id || ""}`;
   const pendingKey = `${PENDING_PROGRESS_PREFIX}${report?.completion_id || ""}`;
   let pendingSaved = false;
   let deviceStorage;
-  let serializedReport;
 
   try {
     // Privacy settings may throw when reading localStorage itself. Do not let
@@ -110,7 +118,6 @@ export async function persistPracticeCompletion({
     if (typeof deviceStorage?.setItem !== "function") {
       throw new Error("Device storage is unavailable.");
     }
-    serializedReport = JSON.stringify(report);
     deviceStorage.setItem(moduleKey, serializedReport);
     deviceStorage.setItem(pendingKey, serializedReport);
     pendingSaved = true;

@@ -308,6 +308,25 @@ test('Test Prep and diagnostic helpers → actual server/SDK → synthetic stora
       assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === second.completion_id), false);
       assert.equal(f.api.readPending(ownerA, f.dependencies.storage).length, 0);
     });
+    await t.test('direct diagnostic save owns its evidence before a caller mutation during session lookup', async () => {
+      const report = diagnosticReport('41'), original = structuredClone(report);
+      let mutate = true;
+      const result = await persistPracticeCompletion({ report, storage,
+        getSession: async () => {
+          if (mutate) { mutate = false; report.mastery_score = 100; report.item_records[0].first_attempt_correct = true; }
+          return sessionA;
+        }, fetchImpl: async (path, init) => {
+          assert.equal(path, '/api/lesson-progress');
+          assert.deepEqual(JSON.parse(init.body), original);
+          return fetch(url, init);
+        } });
+      assert.equal(result.synced, true);
+      const row = (await control()).rows.find(row => row.client_completion_id === original.completion_id);
+      assert.equal(row.mastery_score, 50); assert.deepEqual(row.item_records, original.item_records);
+      assert.equal(report.mastery_score, 100, 'The saver must not freeze or rewrite the caller object');
+      assert.equal(device.has(`toluxPendingLessonProgress:${original.completion_id}`), false);
+      assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === original.completion_id), false);
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {
