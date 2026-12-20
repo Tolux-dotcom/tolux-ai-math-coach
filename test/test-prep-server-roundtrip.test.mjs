@@ -327,6 +327,30 @@ test('Test Prep and diagnostic helpers → actual server/SDK → synthetic stora
       assert.equal(device.has(`toluxPendingLessonProgress:${original.completion_id}`), false);
       assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === original.completion_id), false);
     });
+    await t.test('direct diagnostic save refreshes after actual 401 without reading stalled error body', async () => {
+      const report = diagnosticReport('42'), requests = [];
+      let active = { ...sessionA, access_token: 'invalid' }, refreshes = 0, bodyReads = 0;
+      const result = await persistPracticeCompletion({ report, storage, requestTimeoutMs: 1000,
+        getSession: async () => active,
+        refreshSession: async () => { refreshes++; active = sessionA; return active; },
+        fetchImpl: async (path, init) => {
+          assert.equal(path, '/api/lesson-progress'); requests.push(init);
+          const response = await fetch(url, init);
+          if (response.status !== 401) return response;
+          // Drain the real local response, then model a transport whose error
+          // JSON never resolves. No production session or project is involved.
+          await response.text();
+          return { status: 401, ok: false, json() { bodyReads++; return new Promise(() => {}); } };
+        } });
+      assert.equal(result.synced, true); assert.equal(refreshes, 1); assert.equal(bodyReads, 0);
+      assert.equal(requests.length, 2); assert.equal(requests[0].body, requests[1].body);
+      assert.equal(requests[0].headers.Authorization, 'Bearer invalid');
+      assert.equal(requests[1].headers.Authorization, 'Bearer token-a');
+      const rows = (await control()).rows.filter(row => row.client_completion_id === report.completion_id);
+      assert.equal(rows.length, 1); assert.equal(rows[0].mastery_score, 50);
+      assert.equal(device.has(`toluxPendingLessonProgress:${report.completion_id}`), false);
+      assert.equal((await request('token-b')).data.activities.some(row => row.client_completion_id === report.completion_id), false);
+    });
     assert.deepEqual((await control()).violations, [], 'No other upstream host, method or path allowed');
   } finally {
     if (child.exitCode === null && child.signalCode === null) {

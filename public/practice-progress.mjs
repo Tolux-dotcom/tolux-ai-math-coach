@@ -80,7 +80,9 @@ async function sendProgressRequest(fetchImpl, session, report, timeoutMs) {
           body: JSON.stringify(report),
           signal: controller.signal
         });
-        return { response, data: await responseData(response) };
+        // The status alone triggers the single owner-checked refresh. A stalled
+        // unauthorized body must not consume the deadline before that retry.
+        return { response, data: response.status === 401 ? {} : await responseData(response) };
       })()
     ]);
   } finally {
