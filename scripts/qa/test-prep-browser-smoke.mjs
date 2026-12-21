@@ -436,6 +436,80 @@ async function runReadinessDiagnostic(viewport, scenario) {
   } finally { await context.close(); }
 }
 
+async function runDirectProgressRefresh(viewport, scenario) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = [], posts = [], tokens = [], external = [];
+  let recover = false;
+  page.on('pageerror', error => errors.push(error.message));
+  await context.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.origin !== origin) { external.push(url.origin); return route.abort(); }
+    if (url.pathname === '/__direct-progress-qa') return route.fulfill({ contentType: 'text/html', body: '<main>Isolated direct-save QA</main>' });
+    if (url.pathname === '/api/lesson-progress') {
+      assert.equal(request.method(), 'POST');
+      const token = request.headers().authorization;
+      assert.ok(['Bearer direct-old', 'Bearer direct-fresh'].includes(token), 'Never POST using another owner');
+      tokens.push(token); const report = request.postDataJSON(); posts.push(report);
+      const unauthorized = !recover && (posts.length === 1 || scenario === 'repeated-401');
+      return route.fulfill({ status: unauthorized ? 401 : 200, json: unauthorized ? { error: 'Synthetic expired token' }
+        : { activity: { ...report, client_completion_id: report.completion_id } } });
+    }
+    assert.equal(url.pathname, '/practice-progress.mjs', 'No other app/API route belongs to this isolated scenario');
+    assert.equal(request.method(), 'GET');
+    return route.continue();
+  });
+  try {
+    await page.goto(`${origin}/__direct-progress-qa`);
+    const result = await page.evaluate(async scenario => {
+      const { persistPracticeCompletion } = await import('/practice-progress.mjs');
+      const report = { owner_user_id: 'direct-owner', completion_id: 'browser-direct-attempt',
+        module_id: 'diagnostic-alg1-a5a-linear-equations', mastery_score: 50,
+        item_records: [{ item_id: 'A5A-D01', first_attempt_correct: false, attempt_count: 2 }] };
+      const original = { access_token: 'direct-old', user: { id: 'direct-owner' } };
+      let active = original, refreshes = 0, bodyReads = 0;
+      localStorage.setItem('qa-unrelated-evidence', 'preserve');
+      const options = { report, storage: localStorage, requestTimeoutMs: 1000,
+        getSession: async () => active,
+        refreshSession: async () => {
+          refreshes++;
+          active = scenario === 'other-owner'
+            ? { access_token: 'direct-other', user: { id: 'different-owner' } }
+            : { access_token: 'direct-fresh', user: { id: 'direct-owner' } };
+          return active;
+        }, fetchImpl: async (url, init) => {
+          const response = await fetch(url, init);
+          // Exercise real browser fetch/storage/imports, modeling a transport
+          // whose unauthorized JSON never settles. No actual SDK is mocked in.
+          return response.status === 401 ? { status: 401, ok: false,
+            json() { bodyReads++; return new Promise(() => {}); } } : response;
+        } };
+      window.__directRetry = async () => { active = original; return persistPracticeCompletion(options); };
+      return { result: await persistPracticeCompletion(options), report, refreshes, get bodyReads() { return bodyReads; },
+        storage: { ...localStorage } };
+    }, scenario);
+    assert.equal(result.refreshes, 1); assert.equal(result.bodyReads, 0);
+    assert.equal(result.result.synced, scenario === 'success');
+    assert.equal(posts.length, scenario === 'other-owner' ? 1 : 2);
+    assert.deepEqual(tokens, scenario === 'other-owner' ? ['Bearer direct-old'] : ['Bearer direct-old', 'Bearer direct-fresh']);
+    for (const report of posts) assert.deepEqual(report, result.report);
+    const pending = 'toluxPendingLessonProgress:browser-direct-attempt';
+    assert.equal(result.storage['qa-unrelated-evidence'], 'preserve');
+    if (scenario === 'success') assert.equal(result.storage[pending], undefined);
+    else {
+      assert.equal(result.result.pendingSaved, true);
+      assert.equal(result.storage[pending], JSON.stringify(result.report));
+      recover = true;
+      assert.equal((await page.evaluate(() => window.__directRetry())).synced, true);
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), pending), null);
+      assert.deepEqual(posts.at(-1), result.report);
+    }
+    assert.equal(await page.evaluate(() => localStorage.getItem('qa-unrelated-evidence')), 'preserve');
+    assert.deepEqual(errors, []); assert.deepEqual(external, []);
+    console.log(JSON.stringify({ directProgressRefresh: scenario, viewport, passed: true, posts: posts.length }));
+  } finally { await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
@@ -445,8 +519,9 @@ try {
     for (const scenario of ['signed-out', 'free', 'subscriber', 'administrator', 'expired-token', 'offline', 'malformed']) await runAccessScenario(viewport, scenario);
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
+    for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
   }
-  console.log('Browser smoke: 36/36 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 42/42 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
