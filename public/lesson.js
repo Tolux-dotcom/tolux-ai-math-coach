@@ -321,7 +321,7 @@ function showFatalLessonError(message) {
 async function getLessonSession() {
   if (!supabaseClient) return null;
 
-  const { data, error } = await supabaseClient.auth.getSession();
+  const { data, error } = await boundedLessonSession(() => supabaseClient.auth.getSession());
   const session = error ? null : data?.session;
   const ownerId = session?.user?.id;
   if (!session?.access_token || !ownerId) return null;
@@ -331,9 +331,25 @@ async function getLessonSession() {
 
 async function refreshLessonSession() {
   if (!supabaseClient || !lessonOwnerId) return null;
-  const { data, error } = await supabaseClient.auth.refreshSession();
+  const { data, error } = await boundedLessonSession(() => supabaseClient.auth.refreshSession());
   const session = error ? null : data?.session;
   return session?.access_token && session?.user?.id === lessonOwnerId ? session : null;
+}
+
+async function boundedLessonSession(operation) {
+  let timer;
+  try {
+    // Bound the await, not SDK execution. Late replies must not resume this
+    // lesson's owner binding or access/save work after the deadline expires.
+    return await Promise.race([
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Lesson session check timed out. Please try again.")), 15000);
+      }),
+      Promise.resolve().then(operation)
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function fetchWithLessonSession(url, options = {}) {
