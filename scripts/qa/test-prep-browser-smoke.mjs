@@ -510,6 +510,79 @@ async function runDirectProgressRefresh(viewport, scenario) {
   } finally { await context.close(); }
 }
 
+async function runLessonSessionRecovery(viewport, scenario) {
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = [], external = [], usage = [], progress = [];
+  page.setDefaultTimeout(10000);
+  page.on('pageerror', error => errors.push(error.message));
+  let recovered = false;
+  await page.addInitScript(() => {
+    // Accelerate only this isolated context's 15-second await deadlines.
+    const timer = window.setTimeout.bind(window);
+    window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 ? 100 : delay, ...args);
+  });
+  await context.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.hostname === 'cdn.jsdelivr.net' && url.pathname === '/npm/@supabase/supabase-js@2') {
+      return route.fulfill({ contentType: 'text/javascript', body: `
+        window.__lessonStall = true;
+        window.__sessionReply = { access_token: 'lesson-owner-token', user: { id: 'lesson-owner' } };
+        window.__releaseLessonSDK = null;
+        const stalled = () => new Promise(resolve => { window.__releaseLessonSDK = resolve; });
+        window.supabase = { createClient: () => ({ auth: {
+          getSession: async () => window.__lessonStall && ${JSON.stringify(scenario)} === 'lookup'
+            ? stalled() : { data: { session: window.__sessionReply } },
+          refreshSession: async () => window.__lessonStall ? stalled() : { data: { session: window.__sessionReply } }
+        } }) };` });
+    }
+    if (url.origin !== origin) { external.push(url.origin); return route.abort(); }
+    if (url.pathname === '/public-auth-config.js') return route.fulfill({ contentType: 'text/javascript',
+      body: 'window.TOLUX_PUBLIC_CONFIG = { url: "https://example.supabase.co", publishableKey: "sb_publishable_dummy" };' });
+    if (url.pathname === '/api/growth-event') return route.fulfill({ json: { ok: true } });
+    if (url.pathname === '/api/lesson-usage') {
+      assert.equal(request.method(), 'POST');
+      assert.equal(request.headers().authorization, 'Bearer lesson-owner-token');
+      usage.push(request.postDataJSON());
+      return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : 200,
+        json: { allowed: recovered, isSubscriber: true } });
+    }
+    if (url.pathname === '/api/lesson-progress') { progress.push(request.postData()); return route.abort(); }
+    assert.ok(!url.pathname.startsWith('/api/'), 'No payment or other API belongs to this test');
+    return route.continue();
+  });
+  try {
+    await page.goto(`${origin}/lesson.html?module=alg1-a5a-linear-equations&start=diagnostic`);
+    await page.waitForFunction(() => document.querySelector('#lessonContent').textContent.includes('A5A-D01'));
+    await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
+    const before = await page.evaluate(() => ({ ...localStorage }));
+    await page.locator('#lessonAnswer').fill('3x + 12');
+    await page.locator('#submitLessonAnswer').click();
+    await page.locator('#lessonFeedback').filter({ hasText: 'Connection problem' }).waitFor();
+    assert.equal(usage.length, scenario === 'lookup' ? 0 : 1);
+    assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
+    assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), false);
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
+    const failedMarkup = await page.locator('#lessonFeedback').textContent();
+    await page.evaluate(() => {
+      window.__releaseLessonSDK({ data: { session: { access_token: 'late-other-token', user: { id: 'late-other-owner' } } } });
+    });
+    // Let already-resolved SDK microtasks drain; do not wait a wall-clock timeout.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())));
+    assert.equal(await page.locator('#lessonFeedback').textContent(), failedMarkup);
+    assert.equal(usage.length, scenario === 'lookup' ? 0 : 1);
+    recovered = true;
+    await page.evaluate(() => { window.__lessonStall = false; });
+    await page.locator('#submitLessonAnswer').click();
+    await page.locator('#lessonFeedback').filter({ hasText: 'Correct.' }).waitFor();
+    assert.equal(usage.length, scenario === 'lookup' ? 1 : 2);
+    assert.equal(await page.locator('#lessonAnswer').isDisabled(), true);
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
+    assert.deepEqual(progress, []); assert.deepEqual(errors, []); assert.deepEqual(external, []);
+    console.log(JSON.stringify({ lessonSessionRecovery: scenario, viewport, passed: true, usageRequests: usage.length }));
+  } finally { await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
@@ -520,8 +593,9 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh']) await runLessonSessionRecovery(viewport, scenario);
   }
-  console.log('Browser smoke: 42/42 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 46/46 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
