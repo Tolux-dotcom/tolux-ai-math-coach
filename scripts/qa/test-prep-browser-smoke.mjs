@@ -559,6 +559,7 @@ async function runLessonSessionRecovery(viewport, scenario) {
     await page.locator('#lessonAnswer').fill('3x + 12');
     await page.locator('#submitLessonAnswer').click();
     await page.locator('#lessonFeedback').filter({ hasText: 'Connection problem' }).waitFor();
+    assert.equal(await page.locator('[data-batch9-reveal="true"]').count(), 0, 'Session failures must not reveal the answer');
     assert.equal(usage.length, scenario === 'lookup' ? 0 : 1);
     assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
     assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), false);

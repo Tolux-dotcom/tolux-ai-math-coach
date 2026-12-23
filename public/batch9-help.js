@@ -35,6 +35,9 @@
   function strengthen(){
     if(isMastery())return;
     const feedback=document.querySelector('#lessonFeedback');if(!feedback||feedback.querySelector('[data-batch9-reveal="true"]'))return;
+    // Access/session failures are not graded attempts. Keep the question
+    // retryable without revealing its answer or locking the response controls.
+    if(feedback.querySelector('.lesson-state-error > strong')?.textContent.trim()==='Connection problem')return;
     const text=feedback.textContent||'';const item=itemMap.get(currentId());if(!item)return;
     const wrong=/not quite|not correct|try again|needs revision|incorrect/i.test(text);const third=/hint\s*3/i.test(text);const alt=/another way/i.test(text);
     if(!(wrong||third||alt))return;
