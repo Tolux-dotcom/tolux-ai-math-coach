@@ -584,6 +584,57 @@ async function runLessonSessionRecovery(viewport, scenario) {
   } finally { await context.close(); }
 }
 
+async function runLessonHelpConnection(viewport, file) {
+  const source = await fs.readFile(path.join(root, file), 'utf8');
+  const moduleId = source.match(/['"](alg1-[^'"]+)['"]/)?.[1];
+  const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
+  const page = await context.newPage(), errors = [], unexpected = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin || url.pathname.startsWith('/api/')) {
+      unexpected.push(url.pathname); return route.abort();
+    }
+    if (url.pathname === '/__help-connection-qa') return route.fulfill({ contentType: 'text/html', body: `
+      <div id="lessonStage">Guided Practice</div><div id="lessonContent"><div class="question-header"><span>fixture-item</span></div></div>
+      <input id="lessonAnswer"><button id="submitLessonAnswer">Check</button><button id="nextLessonStep" style="display:none">Next</button>
+      <div id="lessonFeedback"></div><script src="/${file}"></script>` });
+    if (url.pathname.endsWith('.json')) return route.fulfill({ json: { items: [{ id: 'fixture-item', answer_key: 'synthetic-answer',
+      solution_steps: [{ equation: 'synthetic-answer', explanation: 'Fixture only, not course content' }] }] } });
+    if (url.pathname !== `/${file}`) { unexpected.push(url.pathname); return route.abort(); }
+    return route.continue();
+  });
+  try {
+    await page.goto(`${origin}/__help-connection-qa?module=${moduleId}`);
+    // Synchronize script startup/bank load before testing the live observer.
+    await page.waitForFunction(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('.json')));
+    await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
+    for (const mode of ['connection', 'wrong', 'hint', 'alternate', 'mastery']) {
+      await page.evaluate(mode => {
+        document.querySelector('#lessonStage').textContent = mode === 'mastery' ? 'Mastery Check' : 'Guided Practice';
+        document.querySelector('#lessonAnswer').disabled = false;
+        document.querySelector('#submitLessonAnswer').disabled = false;
+        document.querySelector('#nextLessonStep').style.display = 'none';
+        document.querySelector('#lessonFeedback').innerHTML = {
+          connection: '<div class="lesson-state lesson-state-error"><strong>Connection problem</strong><p>Please check your connection and try again.</p></div>',
+          wrong: '<p>Not quite. Try again.</p>', hint: '<p>Hint 3</p>', alternate: '<p>Another way</p>', mastery: '<p>Not quite. Try again.</p>'
+        }[mode];
+      }, mode);
+      // Drain observer callbacks and its reconnect timer before the next state.
+      await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 30)));
+      const disclose = !['connection', 'mastery'].includes(mode), lock = mode === 'wrong';
+      assert.equal((await page.locator('#lessonFeedback').textContent()).includes('synthetic-answer'), disclose, `${file}: ${mode} disclosure`);
+      assert.equal(await page.locator('#lessonAnswer').isDisabled(), lock);
+      assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), lock);
+      assert.equal(await page.locator('#nextLessonStep').isVisible(), lock);
+      if (mode === 'connection') assert.ok((await page.locator('#lessonFeedback').textContent()).includes('Connection problem'));
+      assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), { 'qa-existing-evidence': 'keep-intact' });
+    }
+    assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
+    console.log(JSON.stringify({ lessonHelpConnection: file, viewport, passed: true, feedbackStates: 5 }));
+  } finally { await context.close(); }
+}
+
 try {
   browser = await chromium.launch({ ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}), headless: true,
     args: ['--no-sandbox', '--disable-background-networking'] });
@@ -595,8 +646,10 @@ try {
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
     for (const scenario of ['lookup', 'refresh']) await runLessonSessionRecovery(viewport, scenario);
+    for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
+      'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 46/46 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 62/62 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

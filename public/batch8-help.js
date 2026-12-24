@@ -22,7 +22,7 @@
     if(isMastery())return;
     const feedback=document.querySelector('#lessonFeedback');if(!feedback||feedback.querySelector('[data-batch8-reveal="true"]'))return;
     const text=feedback.textContent||'';const item=itemMap.get(currentId());if(!item)return;
-    const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text);
+    if(feedback.querySelector('.lesson-state-error > strong')?.textContent.trim()==='Connection problem')return;const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text);
     const third=/hint\s*3/i.test(text);const alt=/another way/i.test(text);
     if(!(wrong||third||alt))return;
     paused(()=>{
