@@ -544,8 +544,8 @@ async function runLessonSessionRecovery(viewport, scenario) {
       assert.equal(request.method(), 'POST');
       assert.equal(request.headers().authorization, 'Bearer lesson-owner-token');
       usage.push(request.postDataJSON());
-      return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : 200,
-        json: { allowed: recovered, isSubscriber: true } });
+      return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : !recovered && scenario === 'denial' ? 503 : 200,
+        json: { allowed: recovered, isSubscriber: true, error: 'Access service temporarily unavailable. Please try again.' } });
     }
     if (url.pathname === '/api/lesson-progress') { progress.push(request.postData()); return route.abort(); }
     assert.ok(!url.pathname.startsWith('/api/'), 'No payment or other API belongs to this test');
@@ -558,14 +558,14 @@ async function runLessonSessionRecovery(viewport, scenario) {
     const before = await page.evaluate(() => ({ ...localStorage }));
     await page.locator('#lessonAnswer').fill('3x + 12');
     await page.locator('#submitLessonAnswer').click();
-    await page.locator('#lessonFeedback').filter({ hasText: 'Connection problem' }).waitFor();
+    await page.locator('#lessonFeedback').filter({ hasText: scenario === 'denial' ? 'Unable to continue' : 'Connection problem' }).waitFor();
     assert.equal(await page.locator('[data-batch9-reveal="true"]').count(), 0, 'Session failures must not reveal the answer');
     assert.equal(usage.length, scenario === 'lookup' ? 0 : 1);
     assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
     assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), false);
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
     const failedMarkup = await page.locator('#lessonFeedback').textContent();
-    await page.evaluate(() => {
+    if (scenario !== 'denial') await page.evaluate(() => {
       window.__releaseLessonSDK({ data: { session: { access_token: 'late-other-token', user: { id: 'late-other-owner' } } } });
     });
     // Let already-resolved SDK microtasks drain; do not wait a wall-clock timeout.
@@ -609,7 +609,7 @@ async function runLessonHelpConnection(viewport, file) {
     // Synchronize script startup/bank load before testing the live observer.
     await page.waitForFunction(() => performance.getEntriesByType('resource').some(e => e.name.endsWith('.json')));
     await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
-    for (const mode of ['connection', 'wrong', 'hint', 'alternate', 'mastery']) {
+    for (const mode of ['connection', 'access', 'wrong', 'hint', 'alternate', 'mastery']) {
       await page.evaluate(mode => {
         document.querySelector('#lessonStage').textContent = mode === 'mastery' ? 'Mastery Check' : 'Guided Practice';
         document.querySelector('#lessonAnswer').disabled = false;
@@ -617,12 +617,13 @@ async function runLessonHelpConnection(viewport, file) {
         document.querySelector('#nextLessonStep').style.display = 'none';
         document.querySelector('#lessonFeedback').innerHTML = {
           connection: '<div class="lesson-state lesson-state-error"><strong>Connection problem</strong><p>Please check your connection and try again.</p></div>',
+          access: '<div class="lesson-state lesson-state-error"><strong>Unable to continue</strong><p>Access service temporarily unavailable. Please try again.</p></div>',
           wrong: '<p>Not quite. Try again.</p>', hint: '<p>Hint 3</p>', alternate: '<p>Another way</p>', mastery: '<p>Not quite. Try again.</p>'
         }[mode];
       }, mode);
       // Drain observer callbacks and its reconnect timer before the next state.
       await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 30)));
-      const disclose = !['connection', 'mastery'].includes(mode), lock = mode === 'wrong';
+      const disclose = !['connection', 'access', 'mastery'].includes(mode), lock = mode === 'wrong';
       assert.equal((await page.locator('#lessonFeedback').textContent()).includes('synthetic-answer'), disclose, `${file}: ${mode} disclosure`);
       assert.equal(await page.locator('#lessonAnswer').isDisabled(), lock);
       assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), lock);
@@ -631,7 +632,7 @@ async function runLessonHelpConnection(viewport, file) {
       assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), { 'qa-existing-evidence': 'keep-intact' });
     }
     assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
-    console.log(JSON.stringify({ lessonHelpConnection: file, viewport, passed: true, feedbackStates: 5 }));
+    console.log(JSON.stringify({ lessonHelpConnection: file, viewport, passed: true, feedbackStates: 6 }));
   } finally { await context.close(); }
 }
 
@@ -645,11 +646,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 62/62 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 64/64 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

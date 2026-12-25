@@ -18,7 +18,7 @@
   function paused(fn){observer?.disconnect();fn();setTimeout(()=>observer?.observe(document.querySelector('#lessonFeedback'),{childList:true,subtree:true}),0);}
   function strengthen(){
     const f=document.querySelector('#lessonFeedback');if(!f||isMastery()||f.querySelector('[data-batch5-reveal="true"]'))return;const text=f.textContent||'',item=itemMap.get(currentId());if(!item)return;
-    if(f.querySelector('.lesson-state-error > strong')?.textContent.trim()==='Connection problem')return;const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text),third=/hint\s*3/i.test(text),alt=/another way/i.test(text);
+    if(['Connection problem','Unable to continue'].includes(f.querySelector('.lesson-state-error > strong')?.textContent.trim()))return;const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text),third=/hint\s*3/i.test(text),alt=/another way/i.test(text);
     if(!(wrong||third||alt))return;
     paused(()=>{
       f.insertAdjacentHTML('beforeend',solution(item,wrong?'Check your work: answer and full solution':'Full explanation and answer'));
