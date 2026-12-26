@@ -22,7 +22,7 @@
   function strengthen(){
     if(isMastery()||feedback.querySelector('[data-batch7-reveal="true"]'))return;
     const text=feedback.textContent||'',item=itemMap.get(currentId());if(!item)return;
-    const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text),third=/hint\s*3/i.test(text),alt=/another way/i.test(text);
+    if(['Connection problem','Unable to continue'].includes(feedback.querySelector('.lesson-state-error > strong')?.textContent.trim()))return;const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text),third=/hint\s*3/i.test(text),alt=/another way/i.test(text);
     if(wrong){paused(()=>{feedback.innerHTML=`<div class="lesson-state lesson-state-warning"><strong>Review your attempt.</strong><p>Your attempt is recorded. Study the correct answer and full solution, then continue.</p></div>${solution(item,'Check your work: answer and full solution')}`;answer.disabled=true;check.disabled=true;next.textContent='Review Solution & Continue →';next.style.display='inline-block';});return;}
     if(third||alt)paused(()=>feedback.insertAdjacentHTML('beforeend',solution(item,third?'Hint 3: answer and complete reasoning':'Another way: complete reasoning')));
   }
