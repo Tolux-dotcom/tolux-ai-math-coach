@@ -352,11 +352,36 @@ async function boundedLessonSession(operation) {
   }
 }
 
-async function fetchWithLessonSession(url, options = {}) {
+async function fetchLessonAccessResponse(url, options = {}) {
+  const controller = new AbortController();
+  let timer;
+  try {
+    // Bound both headers and JSON. Abort is best-effort; a late reply cannot
+    // resume the caller or grant access after this await has expired.
+    return await Promise.race([
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error("Lesson access check timed out. Please try again."));
+          controller.abort();
+        }, 15000);
+      }),
+      Promise.resolve().then(async () => {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        // Do not let a stalled unauthorized body prevent the one token refresh.
+        const data = response.status === 401 ? {} : await response.json();
+        return { status: response.status, ok: response.ok, json: async () => data };
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchWithLessonSession(url, options = {}, requestImpl = fetch) {
   let session = await getLessonSession();
   if (!session) return { response: null, session: null };
 
-  const request = activeSession => fetch(url, {
+  const request = activeSession => requestImpl(url, {
     ...options,
     headers: {
       ...(options.headers || {}),
@@ -409,7 +434,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
     if (!authenticatedSession && !lessonOwnerId && currentStageType === "diagnostic" &&
         lessonModule?.module_id === "alg1-a5a-linear-equations" &&
         ["A5A-D01", "A5A-D02"].includes(item.id)) {
-      const response = await fetch("/api/lesson-usage", {
+      const response = await fetchLessonAccessResponse("/api/lesson-usage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ itemId: item.id })
@@ -430,7 +455,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
         body: JSON.stringify({
           itemId: item.id
         })
-      }
+      }, fetchLessonAccessResponse
     );
 
     if (!session || !response) {

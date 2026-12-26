@@ -517,11 +517,18 @@ async function runLessonSessionRecovery(viewport, scenario) {
   page.setDefaultTimeout(10000);
   page.on('pageerror', error => errors.push(error.message));
   let recovered = false;
-  await page.addInitScript(() => {
+  await page.addInitScript(scenario => {
     // Accelerate only this isolated context's 15-second await deadlines.
     const timer = window.setTimeout.bind(window);
     window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 ? 100 : delay, ...args);
-  });
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await nativeFetch(...args);
+      if (args[0] !== '/api/lesson-usage' || !window.__lessonStall || !['headers', 'body'].includes(scenario)) return response;
+      const pending = new Promise(resolve => { window.__releaseUsage = () => resolve(scenario === 'headers' ? response : { allowed: true, isSubscriber: true }); });
+      return scenario === 'headers' ? pending : { status: response.status, ok: response.ok, json: () => pending };
+    };
+  }, scenario);
   await context.route('**/*', async route => {
     const request = route.request(), url = new URL(request.url());
     if (url.hostname === 'cdn.jsdelivr.net' && url.pathname === '/npm/@supabase/supabase-js@2') {
@@ -565,7 +572,8 @@ async function runLessonSessionRecovery(viewport, scenario) {
     assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), false);
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
     const failedMarkup = await page.locator('#lessonFeedback').textContent();
-    if (scenario !== 'denial') await page.evaluate(() => {
+    if (['headers', 'body'].includes(scenario)) await page.evaluate(() => window.__releaseUsage());
+    else if (scenario !== 'denial') await page.evaluate(() => {
       window.__releaseLessonSDK({ data: { session: { access_token: 'late-other-token', user: { id: 'late-other-owner' } } } });
     });
     // Let already-resolved SDK microtasks drain; do not wait a wall-clock timeout.
@@ -646,11 +654,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh', 'denial']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 64/64 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 68/68 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
