@@ -440,6 +440,13 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
         body: JSON.stringify({ itemId: item.id })
       });
       const data = await response.json();
+      // An anonymous grant belongs to the identity snapshot that requested it.
+      // If sign-in occurred while waiting, retry through authenticated access
+      // instead of grading this response under a newly identified student.
+      if (await getLessonSession() || lessonOwnerId) {
+        setFeedback('<strong>Account changed.</strong><p>Check your answer again to continue using the signed-in account.</p>');
+        return false;
+      }
       return Boolean(response.ok && data.allowed && data.isFreeDiagnostic);
     }
     if (!authenticatedSession) {

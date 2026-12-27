@@ -511,6 +511,7 @@ async function runDirectProgressRefresh(viewport, scenario) {
 }
 
 async function runLessonSessionRecovery(viewport, scenario) {
+  const accountTransition = ['guest-signin', 'bridge-signin'].includes(scenario);
   const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
   const page = await context.newPage();
   const errors = [], external = [], usage = [], progress = [];
@@ -534,7 +535,8 @@ async function runLessonSessionRecovery(viewport, scenario) {
     if (url.hostname === 'cdn.jsdelivr.net' && url.pathname === '/npm/@supabase/supabase-js@2') {
       return route.fulfill({ contentType: 'text/javascript', body: `
         window.__lessonStall = true;
-        window.__sessionReply = { access_token: 'lesson-owner-token', user: { id: 'lesson-owner' } };
+        window.__sessionReply = ${JSON.stringify(scenario === 'guest-signin' ? null : scenario === 'bridge-signin'
+          ? { access_token: 'tolux-free-diagnostic', user: null } : { access_token: 'lesson-owner-token', user: { id: 'lesson-owner' } })};
         window.__releaseLessonSDK = null;
         const stalled = () => new Promise(resolve => { window.__releaseLessonSDK = resolve; });
         window.supabase = { createClient: () => ({ auth: {
@@ -549,10 +551,13 @@ async function runLessonSessionRecovery(viewport, scenario) {
     if (url.pathname === '/api/growth-event') return route.fulfill({ json: { ok: true } });
     if (url.pathname === '/api/lesson-usage') {
       assert.equal(request.method(), 'POST');
-      assert.equal(request.headers().authorization, 'Bearer lesson-owner-token');
+      assert.equal(request.headers().authorization, accountTransition && !recovered ? undefined : 'Bearer lesson-owner-token');
+      if (accountTransition && !recovered) await page.evaluate(() => {
+        window.__sessionReply = { access_token: 'lesson-owner-token', user: { id: 'lesson-owner' } };
+      });
       usage.push(request.postDataJSON());
       return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : !recovered && scenario === 'denial' ? 503 : 200,
-        json: { allowed: recovered, isSubscriber: true, error: 'Access service temporarily unavailable. Please try again.' } });
+        json: { allowed: recovered || accountTransition, isFreeDiagnostic: accountTransition, isSubscriber: true, error: 'Access service temporarily unavailable. Please try again.' } });
     }
     if (url.pathname === '/api/lesson-progress') { progress.push(request.postData()); return route.abort(); }
     assert.ok(!url.pathname.startsWith('/api/'), 'No payment or other API belongs to this test');
@@ -565,7 +570,7 @@ async function runLessonSessionRecovery(viewport, scenario) {
     const before = await page.evaluate(() => ({ ...localStorage }));
     await page.locator('#lessonAnswer').fill('3x + 12');
     await page.locator('#submitLessonAnswer').click();
-    await page.locator('#lessonFeedback').filter({ hasText: scenario === 'denial' ? 'Unable to continue' : 'Connection problem' }).waitFor();
+    await page.locator('#lessonFeedback').filter({ hasText: accountTransition ? 'Account changed' : scenario === 'denial' ? 'Unable to continue' : 'Connection problem' }).waitFor();
     assert.equal(await page.locator('[data-batch9-reveal="true"]').count(), 0, 'Session failures must not reveal the answer');
     assert.equal(usage.length, scenario === 'lookup' ? 0 : 1);
     assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
@@ -573,7 +578,7 @@ async function runLessonSessionRecovery(viewport, scenario) {
     assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
     const failedMarkup = await page.locator('#lessonFeedback').textContent();
     if (['headers', 'body'].includes(scenario)) await page.evaluate(() => window.__releaseUsage());
-    else if (scenario !== 'denial') await page.evaluate(() => {
+    else if (scenario !== 'denial' && !accountTransition) await page.evaluate(() => {
       window.__releaseLessonSDK({ data: { session: { access_token: 'late-other-token', user: { id: 'late-other-owner' } } } });
     });
     // Let already-resolved SDK microtasks drain; do not wait a wall-clock timeout.
@@ -654,11 +659,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 68/68 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 72/72 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

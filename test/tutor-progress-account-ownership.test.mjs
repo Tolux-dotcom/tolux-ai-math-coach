@@ -254,6 +254,29 @@ test('free diagnostic requires explicit server confirmation and never bypasses a
   assert.equal(f.requests.length, 0);
 });
 
+for (const initial of [null, { access_token: 'tolux-free-diagnostic', user: null }]) {
+  for (const next of [owner, other]) test(`public diagnostic ${initial ? 'bridge' : 'guest'} rechecks identity when ${next.user.id} signs in during access`, async () => {
+    let changed = false;
+    const f = fixture({ initial, respond(_url, _options, api) {
+      if (!changed) { changed = true; api.setActive(next); }
+      return response(200, { allowed: true, isFreeDiagnostic: true, isSubscriber: true });
+    } });
+    f.run("currentStageType = 'diagnostic'");
+    f.data.set('qa-existing-evidence', 'keep-intact');
+    assert.equal(await f.run("ensureLessonAccess({ id: 'A5A-D01' })"), false);
+    assert.match(f.element('#lessonFeedback').innerHTML, /Account changed/);
+    assert.equal(f.requests.length, 1);
+    assert.equal(f.requests[0].options.headers.Authorization, undefined);
+    assert.equal(f.run('countedLessonInteractions.size'), 0);
+    assert.equal(f.run('lessonOwnerId'), next.user.id);
+    assert.equal(f.data.size, 1); assert.equal(f.data.get('qa-existing-evidence'), 'keep-intact');
+    assert.equal(await f.run("ensureLessonAccess({ id: 'A5A-D01' })"), true);
+    assert.equal(f.requests.length, 2);
+    assert.equal(f.requests[1].options.headers.Authorization, `Bearer ${next.access_token}`);
+    assert.equal(f.data.size, 1);
+  });
+}
+
 test('dashboard leaves unowned legacy Tutor data byte-for-byte intact, with or without completion ids', async () => {
   const f = fixture();
   const legacy = JSON.stringify({ module_id: module.module_id, mastery_score: 80 });
