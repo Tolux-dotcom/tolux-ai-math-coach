@@ -1187,7 +1187,20 @@ function finalizeMastery() {
   renderStage();
 }
 
+let lessonAnswerCheckPending = false;
 async function checkCurrentAnswer() {
+  // Click and Enter share one in-flight check. Do not add duplicate assessed
+  // responses while access is pending or after the controls are completed.
+  if (lessonAnswerCheckPending || submitLessonAnswer.disabled) return;
+  lessonAnswerCheckPending = true;
+  try {
+    await gradeCurrentLessonAnswer();
+  } finally {
+    lessonAnswerCheckPending = false;
+  }
+}
+
+async function gradeCurrentLessonAnswer() {
   const item = getCurrentItem();
   if (!item || lessonLocked) return;
 

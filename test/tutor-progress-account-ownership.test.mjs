@@ -108,6 +108,44 @@ function fixture({ initial = owner, refreshed = { ...owner, access_token: 'refre
   return api;
 }
 
+test('overlapping mastery submissions record exactly one response and ignore completed controls', async () => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const f = fixture({ respond: async () => { await pending; return response(200, { allowed: true, isSubscriber: true }); } });
+  f.run("currentStageType = 'mastery_check'; stageItems = selectStageItems(lessonModule, 'mastery_check'); currentItemIndex = 0; lessonAnswer.value = getCurrentItem().answer_key; document.querySelector('#lessonExplanation').value = 'Both sides are equal, so all real x values work.';");
+  const first = f.run('checkCurrentAnswer()'), repeated = f.run('checkCurrentAnswer()');
+  await new Promise(resolve => setImmediate(resolve));
+  release(); await Promise.all([first, repeated]);
+  assert.equal(f.requests.length, 1);
+  assert.equal(f.run('masteryResults.length'), 1);
+  assert.equal(f.run('getItemRecord(getCurrentItem()).attempt_count'), 1);
+  await f.run('checkCurrentAnswer()');
+  assert.equal(f.run('masteryResults.length'), 1);
+  assert.equal(f.data.size, 0);
+});
+
+test('answer single-flight releases after denied access so a new attempt can be graded', async () => {
+  let calls = 0;
+  const f = fixture({ respond: () => ++calls === 1 ? response(503, { allowed: false }) : response(200, { allowed: true, isSubscriber: true }) });
+  f.run("currentStageType = 'diagnostic'; stageItems = selectStageItems(lessonModule, 'diagnostic'); currentItemIndex = 0; lessonAnswer.value = getCurrentItem().answer_key;");
+  await f.run('checkCurrentAnswer()');
+  assert.equal(f.run('getItemRecord(getCurrentItem()).attempt_count'), 0);
+  await f.run('checkCurrentAnswer()');
+  assert.equal(f.run('getItemRecord(getCurrentItem()).attempt_count'), 1);
+  assert.equal(calls, 2); assert.equal(f.data.size, 0);
+});
+
+test('answer single-flight still accepts a corrected response after a genuine wrong answer', async () => {
+  const f = fixture();
+  f.run("currentStageType = 'diagnostic'; stageItems = selectStageItems(lessonModule, 'diagnostic'); currentItemIndex = 0; lessonAnswer.value = 'definitely wrong';");
+  await f.run('checkCurrentAnswer()');
+  f.run('lessonAnswer.value = getCurrentItem().answer_key;');
+  await f.run('checkCurrentAnswer()');
+  assert.equal(f.run('getItemRecord(getCurrentItem()).attempt_count'), 2);
+  assert.equal(f.run('getItemRecord(getCurrentItem()).first_attempt_correct'), false);
+  assert.equal(f.data.size, 0);
+});
+
 test('Tutor grades five real mastery items and sends a server-valid owned 100% report', async () => {
   const f = fixture();
   await f.completeMastery();
