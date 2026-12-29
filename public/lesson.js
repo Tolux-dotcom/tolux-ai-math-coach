@@ -186,6 +186,7 @@ let stageIndex = 0;
 let currentStageType = null;
 let stageItems = [];
 let currentItemIndex = 0;
+let lessonQuestionRevision = 0;
 let workedExampleIndex = 0;
 let hintLevel = 0;
 let activeSimilarItem = null;
@@ -601,6 +602,7 @@ function currentUsageKey(item) {
 }
 
 function renderCurrentQuestion() {
+  lessonQuestionRevision += 1;
   const item = getCurrentItem();
 
   if (!item) {
@@ -1203,6 +1205,9 @@ async function checkCurrentAnswer() {
 async function gradeCurrentLessonAnswer() {
   const item = getCurrentItem();
   if (!item || lessonLocked) return;
+  const revision = lessonQuestionRevision;
+  const stage = currentStageType;
+  const questionIndex = currentItemIndex;
 
   const studentAnswer = lessonAnswer.value.trim();
   const explanation = document.querySelector("#lessonExplanation")?.value.trim() || "";
@@ -1219,6 +1224,10 @@ async function gradeCurrentLessonAnswer() {
 
   const allowed = await ensureLessonAccess(item, currentUsageKey(item));
   if (!allowed) return;
+  // Access may settle after navigation or a similar-problem render. Never
+  // apply the earlier response to the newer question or its assessed results.
+  if (lessonLocked || revision !== lessonQuestionRevision || stage !== currentStageType ||
+      questionIndex !== currentItemIndex || item !== getCurrentItem()) return;
 
   const answerCorrect = isReciprocalIntervalExercise(item)
     ? gradeReciprocalIntervalMinimum(studentAnswer)

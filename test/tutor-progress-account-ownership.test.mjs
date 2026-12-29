@@ -146,6 +146,29 @@ test('answer single-flight still accepts a corrected response after a genuine wr
   assert.equal(f.data.size, 0);
 });
 
+for (const change of ['question', 'stage', 'similar', 'rerender']) test(`late answer access cannot grade after ${change} changes`, async () => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const f = fixture({ respond: async () => { await pending; return response(200, { allowed: true, isSubscriber: true }); } });
+  f.run("currentStageType = 'mastery_check'; stageItems = selectStageItems(lessonModule, 'mastery_check'); currentItemIndex = 0; lessonAnswer.value = getCurrentItem().answer_key; document.querySelector('#lessonExplanation').value = 'Both sides are equal, so all real x values work.'; globalThis.originalItem = getCurrentItem();");
+  const check = f.run('checkCurrentAnswer()');
+  await new Promise(resolve => setImmediate(resolve));
+  if (change === 'question') f.run('currentItemIndex = 1; renderCurrentQuestion();');
+  if (change === 'stage') f.run("currentStageType = 'recheck'; renderCurrentQuestion();");
+  if (change === 'similar') f.run("activeSimilarItem = { ...getCurrentItem(), id: 'synthetic-similar' }; renderCurrentQuestion();");
+  if (change === 'rerender') f.run('renderCurrentQuestion();');
+  f.element('#lessonFeedback').innerHTML = 'New question feedback';
+  release(); await check;
+  assert.equal(f.run('getItemRecord(originalItem).attempt_count'), 0);
+  assert.equal(f.run('masteryResults.length'), 0); assert.equal(f.run('recheckResults.length'), 0);
+  assert.equal(f.element('#lessonFeedback').innerHTML, 'New question feedback');
+  assert.equal(f.element('#submitLessonAnswer').disabled, false);
+  assert.equal(f.data.size, 0);
+  f.run("activeSimilarItem = null; currentStageType = 'mastery_check'; lessonAnswer.value = getCurrentItem().answer_key; document.querySelector('#lessonExplanation').value = 'Both sides are equal, so all real x values work.';");
+  await f.run('checkCurrentAnswer()');
+  assert.equal(f.run('masteryResults.length'), 1);
+});
+
 test('Tutor grades five real mastery items and sends a server-valid owned 100% report', async () => {
   const f = fixture();
   await f.completeMastery();

@@ -521,11 +521,14 @@ async function runLessonSessionRecovery(viewport, scenario) {
   await page.addInitScript(scenario => {
     // Accelerate only this isolated context's 15-second await deadlines.
     const timer = window.setTimeout.bind(window);
-    window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 && scenario !== 'double-submit' ? 100 : delay, ...args);
+    window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 && !['double-submit', 'question-change'].includes(scenario) ? 100 : delay, ...args);
     const nativeFetch = window.fetch.bind(window);
+    let heldUsage = false;
     window.fetch = async (...args) => {
       const response = await nativeFetch(...args);
-      if (args[0] !== '/api/lesson-usage' || !window.__lessonStall || !['headers', 'body', 'double-submit'].includes(scenario)) return response;
+      if (args[0] !== '/api/lesson-usage' || !window.__lessonStall || !['headers', 'body', 'double-submit', 'question-change'].includes(scenario)) return response;
+      if (scenario === 'question-change' && heldUsage) return response;
+      heldUsage = true;
       const pending = new Promise(resolve => { window.__releaseUsage = () => resolve(scenario !== 'body' ? response : { allowed: true, isSubscriber: true }); });
       return scenario !== 'body' ? pending : { status: response.status, ok: response.ok, json: () => pending };
     };
@@ -569,6 +572,29 @@ async function runLessonSessionRecovery(viewport, scenario) {
     await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
     const before = await page.evaluate(() => ({ ...localStorage }));
     await page.locator('#lessonAnswer').fill('3x + 12');
+    if (scenario === 'question-change') {
+      recovered = true;
+      await page.locator('#submitLessonAnswer').click();
+      await page.waitForFunction(() => typeof window.__releaseUsage === 'function');
+      await page.locator('#lessonSimilarBtn').click();
+      await page.locator('#lessonStage').filter({ hasText: 'Similar Problem' }).waitFor();
+      const content = await page.locator('#lessonContent').innerHTML();
+      const feedback = await page.locator('#lessonFeedback').innerHTML();
+      await page.evaluate(() => window.__releaseUsage());
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.locator('#lessonContent').innerHTML(), content);
+      assert.equal(await page.locator('#lessonFeedback').innerHTML(), feedback);
+      assert.equal(await page.locator('#submitLessonAnswer').isDisabled(), false);
+      assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
+      assert.equal(usage.length, 2);
+      await page.locator('#lessonAnswer').fill('definitely wrong');
+      await page.locator('#submitLessonAnswer').click();
+      await page.locator('#lessonFeedback').filter({ hasText: 'Not quite' }).waitFor();
+      assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
+      assert.deepEqual(progress, []); assert.deepEqual(errors, []); assert.deepEqual(external, []);
+      console.log(JSON.stringify({ lessonStaleAnswerContext: true, viewport, passed: true }));
+      return;
+    }
     if (scenario === 'double-submit') {
       recovered = true;
       await page.evaluate(() => {
@@ -678,11 +704,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit', 'question-change']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 74/74 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 76/76 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
