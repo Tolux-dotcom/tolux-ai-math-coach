@@ -169,6 +169,31 @@ for (const change of ['question', 'stage', 'similar', 'rerender']) test(`late an
   assert.equal(f.run('masteryResults.length'), 1);
 });
 
+for (const mode of ['service-error', 'limit', 'exception', 'signout']) test(`stale ${mode} access reply cannot overwrite or lock a newer question`, async () => {
+  let release, first = true;
+  const pending = new Promise(resolve => { release = resolve; });
+  const f = fixture({ respond: async (_url, _options, api) => {
+    if (!first) return response(200, { allowed: true, isSubscriber: true });
+    first = false; await pending;
+    if (mode === 'exception') throw Error('synthetic offline');
+    if (mode === 'signout') api.setActive(null);
+    return mode === 'limit' ? response(403, { allowed: false, limitReached: true }) : response(503, { allowed: false });
+  } });
+  f.run("currentStageType = 'mastery_check'; stageItems = selectStageItems(lessonModule, 'mastery_check'); currentItemIndex = 0;");
+  const access = f.run('ensureLessonAccess(getCurrentItem())');
+  await new Promise(resolve => setImmediate(resolve));
+  f.run('currentItemIndex = 1; renderCurrentQuestion();');
+  f.element('#lessonFeedback').innerHTML = 'Newer question feedback';
+  release(); assert.equal(await access, false);
+  assert.equal(f.element('#lessonFeedback').innerHTML, 'Newer question feedback');
+  assert.equal(f.run('lessonLocked'), false); assert.equal(f.run('countedLessonInteractions.size'), 0);
+  assert.equal(f.element('#lessonAnswer').disabled, false);
+  assert.equal(f.element('#submitLessonAnswer').disabled, false);
+  assert.equal(f.run('masteryResults.length'), 0); assert.equal(f.data.size, 0);
+  f.setActive(owner);
+  assert.equal(await f.run('ensureLessonAccess(getCurrentItem())'), true);
+});
+
 test('Tutor grades five real mastery items and sends a server-valid owned 100% report', async () => {
   const f = fixture();
   await f.completeMastery();

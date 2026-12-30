@@ -425,11 +425,16 @@ function showLessonUpgrade(message) {
 
 async function ensureLessonAccess(item, interactionKey = item?.id) {
   if (!item || lessonLocked) return false;
+  const revision = lessonQuestionRevision, stage = currentStageType;
+  const index = currentItemIndex, activeItem = getCurrentItem();
+  const isCurrent = () => !lessonLocked && revision === lessonQuestionRevision &&
+    stage === currentStageType && index === currentItemIndex && activeItem === getCurrentItem();
 
   const key = interactionKey || item.id || item.prompt;
 
   try {
     const authenticatedSession = await getLessonSession();
+    if (!isCurrent()) return false;
     // The two public readiness items do not create an authenticated lesson owner.
     // Only the server's explicit free-diagnostic response can grant this access.
     if (!authenticatedSession && !lessonOwnerId && currentStageType === "diagnostic" &&
@@ -444,7 +449,9 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
       // An anonymous grant belongs to the identity snapshot that requested it.
       // If sign-in occurred while waiting, retry through authenticated access
       // instead of grading this response under a newly identified student.
-      if (await getLessonSession() || lessonOwnerId) {
+      const currentSession = await getLessonSession();
+      if (!isCurrent()) return false;
+      if (currentSession || lessonOwnerId) {
         setFeedback('<strong>Account changed.</strong><p>Check your answer again to continue using the signed-in account.</p>');
         return false;
       }
@@ -466,6 +473,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
       }, fetchLessonAccessResponse
     );
 
+    if (!isCurrent()) return false;
     if (!session || !response) {
       setFeedback(`
         <div class="lesson-state lesson-state-warning">
@@ -479,6 +487,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
 
     const data = await response.json();
     if (!(await getLessonSession())) return false;
+    if (!isCurrent()) return false;
 
     if (response.ok && data.allowed) {
       countedLessonInteractions.add(key);
@@ -501,6 +510,7 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
       </div>
     `);
   } catch (error) {
+    if (!isCurrent()) return false;
     console.error("Lesson access check failed:", error);
     setFeedback(`
       <div class="lesson-state lesson-state-error">

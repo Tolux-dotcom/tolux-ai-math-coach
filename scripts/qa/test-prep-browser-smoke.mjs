@@ -521,13 +521,13 @@ async function runLessonSessionRecovery(viewport, scenario) {
   await page.addInitScript(scenario => {
     // Accelerate only this isolated context's 15-second await deadlines.
     const timer = window.setTimeout.bind(window);
-    window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 && !['double-submit', 'question-change'].includes(scenario) ? 100 : delay, ...args);
+    window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 && !['double-submit', 'question-change', 'question-denial'].includes(scenario) ? 100 : delay, ...args);
     const nativeFetch = window.fetch.bind(window);
     let heldUsage = false;
     window.fetch = async (...args) => {
       const response = await nativeFetch(...args);
-      if (args[0] !== '/api/lesson-usage' || !window.__lessonStall || !['headers', 'body', 'double-submit', 'question-change'].includes(scenario)) return response;
-      if (scenario === 'question-change' && heldUsage) return response;
+      if (args[0] !== '/api/lesson-usage' || !window.__lessonStall || !['headers', 'body', 'double-submit', 'question-change', 'question-denial'].includes(scenario)) return response;
+      if (['question-change', 'question-denial'].includes(scenario) && heldUsage) return response;
       heldUsage = true;
       const pending = new Promise(resolve => { window.__releaseUsage = () => resolve(scenario !== 'body' ? response : { allowed: true, isSubscriber: true }); });
       return scenario !== 'body' ? pending : { status: response.status, ok: response.ok, json: () => pending };
@@ -559,6 +559,8 @@ async function runLessonSessionRecovery(viewport, scenario) {
         window.__sessionReply = { access_token: 'lesson-owner-token', user: { id: 'lesson-owner' } };
       });
       usage.push(request.postDataJSON());
+      if (scenario === 'question-denial' && usage.length === 1) return route.fulfill({ status: 403,
+        json: { allowed: false, limitReached: true, error: 'Synthetic old usage denial' } });
       return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : !recovered && scenario === 'denial' ? 503 : 200,
         json: { allowed: recovered || accountTransition, isFreeDiagnostic: accountTransition, isSubscriber: true, error: 'Access service temporarily unavailable. Please try again.' } });
     }
@@ -572,7 +574,7 @@ async function runLessonSessionRecovery(viewport, scenario) {
     await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
     const before = await page.evaluate(() => ({ ...localStorage }));
     await page.locator('#lessonAnswer').fill('3x + 12');
-    if (scenario === 'question-change') {
+    if (['question-change', 'question-denial'].includes(scenario)) {
       recovered = true;
       await page.locator('#submitLessonAnswer').click();
       await page.waitForFunction(() => typeof window.__releaseUsage === 'function');
@@ -592,7 +594,7 @@ async function runLessonSessionRecovery(viewport, scenario) {
       await page.locator('#lessonFeedback').filter({ hasText: 'Not quite' }).waitFor();
       assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
       assert.deepEqual(progress, []); assert.deepEqual(errors, []); assert.deepEqual(external, []);
-      console.log(JSON.stringify({ lessonStaleAnswerContext: true, viewport, passed: true }));
+      console.log(JSON.stringify({ lessonStaleAnswerContext: true, staleAccessDenial: scenario === 'question-denial', viewport, passed: true }));
       return;
     }
     if (scenario === 'double-submit') {
@@ -704,11 +706,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit', 'question-change']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit', 'question-change', 'question-denial']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 76/76 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 78/78 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
