@@ -1685,6 +1685,15 @@ async function loadLesson() {
   }
 }
 
+function captureLessonHelpContext(item) {
+  const revision = lessonQuestionRevision, stage = currentStageType;
+  const index = currentItemIndex;
+  // Concurrent allows can pass the access guard before either caller resumes.
+  // Recheck at the help mutation boundary, after another caller may render.
+  return () => !lessonLocked && revision === lessonQuestionRevision &&
+    stage === currentStageType && index === currentItemIndex && item === getCurrentItem();
+}
+
 submitLessonAnswer.addEventListener("click", checkCurrentAnswer);
 
 lessonAnswer.addEventListener("keydown", event => {
@@ -1700,8 +1709,9 @@ lessonStuckBtn.addEventListener("click", async () => {
   const item = getCurrentItem();
   if (!item) return;
 
+  const isCurrent = captureLessonHelpContext(item);
   const allowed = await ensureLessonAccess(item, currentUsageKey(item));
-  if (!allowed) return;
+  if (!allowed || !isCurrent()) return;
 
   const record = getItemRecord(item);
   record.hint_count += 1;
@@ -1717,8 +1727,9 @@ lessonExplainBtn.addEventListener("click", async () => {
   const item = getCurrentItem();
   if (!item) return;
 
+  const isCurrent = captureLessonHelpContext(item);
   const allowed = await ensureLessonAccess(item, currentUsageKey(item));
-  if (!allowed) return;
+  if (!allowed || !isCurrent()) return;
   setFeedback(alternateExplanation(item));
 });
 
@@ -1736,8 +1747,9 @@ lessonSimilarBtn.addEventListener("click", async () => {
   }
 
   const usageKey = currentUsageKey(item);
+  const isCurrent = captureLessonHelpContext(item);
   const allowed = await ensureLessonAccess(item, usageKey);
-  if (!allowed) return;
+  if (!allowed || !isCurrent()) return;
 
   activeSimilarUsageKey = usageKey;
   activeSimilarItem = similar;

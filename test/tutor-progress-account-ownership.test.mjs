@@ -146,6 +146,27 @@ test('answer single-flight still accepts a corrected response after a genuine wr
   assert.equal(f.data.size, 0);
 });
 
+for (const help of ['#lessonStuckBtn', '#lessonExplainBtn', '#lessonSimilarBtn']) test(`overlapping similar and ${help} access cannot apply help to an obsolete render`, async () => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const f = fixture({ respond: async () => { await pending; return response(200, { allowed: true, isSubscriber: true }); } });
+  f.run("currentStageType = 'guided_practice'; stageItems = selectStageItems(lessonModule, 'guided_practice'); currentItemIndex = 0; globalThis.originalItem = getCurrentItem(); renderCurrentQuestion();");
+  f.data.set('existing-progress', 'keep-intact');
+  const first = f.element('#lessonSimilarBtn').handlers.click();
+  const second = f.element(help).handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.requests.length, 2);
+  release(); await Promise.all([first, second]);
+  assert.equal(f.run('lessonQuestionRevision'), 2, 'Only the first similar render may advance the question');
+  assert.equal(f.run('getItemRecord(originalItem).hint_count'), 0);
+  assert.equal(f.run('hintLevel'), 0);
+  assert.doesNotMatch(f.element('#lessonFeedback').innerHTML, /<strong>Hint|Another way/);
+  assert.equal(f.run('masteryResults.length'), 0);
+  assert.deepEqual([...f.data], [['existing-progress', 'keep-intact']]);
+  await f.element('#lessonStuckBtn').handlers.click();
+  assert.equal(f.run('hintLevel'), 1, 'Fresh help remains available');
+});
+
 for (const change of ['question', 'stage', 'similar', 'rerender']) test(`late answer access cannot grade after ${change} changes`, async () => {
   let release;
   const pending = new Promise(resolve => { release = resolve; });
