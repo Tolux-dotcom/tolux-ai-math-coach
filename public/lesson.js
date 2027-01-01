@@ -545,6 +545,9 @@ async function sendTrialHeartbeat() {
     if (!response) return;
     const data = await response.json();
     if (!(await getLessonSession())) return;
+    // A free-trial request may finish after a newer lesson-access response
+    // confirmed paid/admin access. Its old limit must not lock that lesson.
+    if (isSubscriber || isAdministrator) return;
     if (data.limitReached) {
       showLessonUpgrade(
         data.error || "You've completed your 10-minute free learning trial."

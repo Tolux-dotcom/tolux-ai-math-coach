@@ -519,6 +519,13 @@ async function runLessonSessionRecovery(viewport, scenario) {
   page.on('pageerror', error => errors.push(error.message));
   let recovered = false;
   await page.addInitScript(scenario => {
+    if (scenario.startsWith('heartbeat-')) {
+      const interval = window.setInterval.bind(window);
+      window.setInterval = (fn, delay, ...args) => {
+        if (delay === 15000) { window.__sendHeartbeat = fn; return 1; }
+        return interval(fn, delay, ...args);
+      };
+    }
     // Accelerate only this isolated context's 15-second await deadlines.
     const timer = window.setTimeout.bind(window);
     window.setTimeout = (fn, delay, ...args) => timer(fn, delay === 15000 && !scenario.startsWith('help-') && !['double-submit', 'question-change', 'question-denial'].includes(scenario) ? 100 : delay, ...args);
@@ -526,6 +533,9 @@ async function runLessonSessionRecovery(viewport, scenario) {
     let heldUsage = false;
     window.fetch = async (...args) => {
       const response = await nativeFetch(...args);
+      if (scenario.startsWith('heartbeat-') && args[0] === '/api/trial-heartbeat') {
+        return new Promise(resolve => { window.__releaseHeartbeat = () => resolve(response); });
+      }
       if (args[0] === '/api/lesson-usage' && window.__lessonStall && scenario.startsWith('help-')) {
         return new Promise(resolve => (window.__heldHelp ||= []).push(() => resolve(response)));
       }
@@ -555,6 +565,12 @@ async function runLessonSessionRecovery(viewport, scenario) {
     if (url.pathname === '/public-auth-config.js') return route.fulfill({ contentType: 'text/javascript',
       body: 'window.TOLUX_PUBLIC_CONFIG = { url: "https://example.supabase.co", publishableKey: "sb_publishable_dummy" };' });
     if (url.pathname === '/api/growth-event') return route.fulfill({ json: { ok: true } });
+    if (url.pathname === '/api/trial-heartbeat' && scenario.startsWith('heartbeat-')) {
+      assert.equal(request.method(), 'POST');
+      assert.equal(request.headers().authorization, 'Bearer lesson-owner-token');
+      assert.deepEqual(request.postDataJSON(), { activeSeconds: 15 });
+      return route.fulfill({ status: 403, json: { limitReached: true, error: 'Old free-trial limit' } });
+    }
     if (url.pathname === '/api/lesson-usage') {
       assert.equal(request.method(), 'POST');
       assert.equal(request.headers().authorization, accountTransition && !recovered ? undefined : 'Bearer lesson-owner-token');
@@ -565,7 +581,9 @@ async function runLessonSessionRecovery(viewport, scenario) {
       if (scenario === 'question-denial' && usage.length === 1) return route.fulfill({ status: 403,
         json: { allowed: false, limitReached: true, error: 'Synthetic old usage denial' } });
       return route.fulfill({ status: !recovered && scenario === 'refresh' ? 401 : !recovered && scenario === 'denial' ? 503 : 200,
-        json: { allowed: recovered || accountTransition, isFreeDiagnostic: accountTransition, isSubscriber: true, error: 'Access service temporarily unavailable. Please try again.' } });
+        json: { allowed: recovered || accountTransition, isFreeDiagnostic: accountTransition,
+          isSubscriber: !['heartbeat-administrator', 'heartbeat-free'].includes(scenario),
+          isAdministrator: scenario === 'heartbeat-administrator', error: 'Access service temporarily unavailable. Please try again.' } });
     }
     if (url.pathname === '/api/lesson-progress') { progress.push(request.postData()); return route.abort(); }
     assert.ok(!url.pathname.startsWith('/api/'), 'No payment or other API belongs to this test');
@@ -577,6 +595,29 @@ async function runLessonSessionRecovery(viewport, scenario) {
     await page.evaluate(() => localStorage.setItem('qa-existing-evidence', 'keep-intact'));
     const before = await page.evaluate(() => ({ ...localStorage }));
     await page.locator('#lessonAnswer').fill('3x + 12');
+    if (scenario.startsWith('heartbeat-')) {
+      recovered = true;
+      await page.evaluate(() => { window.__heartbeatPromise = window.__sendHeartbeat(); });
+      await page.waitForFunction(() => typeof window.__releaseHeartbeat === 'function');
+      await page.locator('#lessonStuckBtn').click();
+      await page.locator('#lessonFeedback').filter({ hasText: 'Hint 1' }).waitFor();
+      const feedback = await page.locator('#lessonFeedback').innerHTML();
+      await page.evaluate(async () => { window.__releaseHeartbeat(); await window.__heartbeatPromise; });
+      if (scenario === 'heartbeat-free') {
+        await page.locator('#lessonFeedback').filter({ hasText: 'Upgrade to continue' }).waitFor();
+        assert.equal(await page.locator('#lessonAnswer').isDisabled(), true);
+      } else {
+        assert.equal(await page.locator('#lessonFeedback').innerHTML(), feedback);
+        assert.equal(await page.locator('#lessonAnswer').isDisabled(), false);
+        await page.locator('#lessonStuckBtn').click();
+        await page.locator('#lessonFeedback').filter({ hasText: 'Hint 2' }).waitFor();
+      }
+      assert.equal(usage.length, 1);
+      assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), before);
+      assert.deepEqual(progress, []); assert.deepEqual(errors, []); assert.deepEqual(external, []);
+      console.log(JSON.stringify({ lessonHeartbeatEntitlement: scenario, viewport, passed: true }));
+      return;
+    }
     if (scenario.startsWith('help-')) {
       recovered = true;
       await page.evaluate(scenario => {
@@ -728,11 +769,11 @@ try {
     await runDashboardRetry(viewport);
     for (const scenario of ['guest', 'queued-retry', 'account-switch']) await runReadinessDiagnostic(viewport, scenario);
     for (const scenario of ['success', 'other-owner', 'repeated-401']) await runDirectProgressRefresh(viewport, scenario);
-    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit', 'question-change', 'question-denial', 'help-hint', 'help-explain', 'help-similar']) await runLessonSessionRecovery(viewport, scenario);
+    for (const scenario of ['lookup', 'refresh', 'denial', 'headers', 'body', 'guest-signin', 'bridge-signin', 'double-submit', 'question-change', 'question-denial', 'help-hint', 'help-explain', 'help-similar', 'heartbeat-subscriber', 'heartbeat-administrator', 'heartbeat-free']) await runLessonSessionRecovery(viewport, scenario);
     for (const file of ['a12a-help.js', 'a12b-help.js', 'batch5-help.js', 'batch6-help.js',
       'batch7-help.js', 'batch8-help.js', 'audit4-lesson-help.js', 'audit5-lesson-help.js']) await runLessonHelpConnection(viewport, file);
   }
-  console.log('Browser smoke: 84/84 scenarios passed. Narrow viewport is not physical-phone QA.');
+  console.log('Browser smoke: 90/90 scenarios passed. Narrow viewport is not physical-phone QA.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

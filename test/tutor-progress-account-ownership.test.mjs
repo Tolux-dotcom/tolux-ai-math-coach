@@ -215,6 +215,40 @@ for (const mode of ['service-error', 'limit', 'exception', 'signout']) test(`sta
   assert.equal(await f.run('ensureLessonAccess(getCurrentItem())'), true);
 });
 
+for (const phase of ['headers', 'body']) for (const entitlement of ['subscriber', 'administrator', 'free']) {
+  test(`late heartbeat ${phase} limit respects newer server-confirmed ${entitlement} access`, async () => {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    const limit = { limitReached: true, error: 'Old free-trial limit' };
+    const f = fixture({ respond: async url => {
+      if (url === '/api/trial-heartbeat') {
+        if (phase === 'headers') await pending;
+        return { status: 403, ok: false, async json() { if (phase === 'body') await pending; return limit; } };
+      }
+      return response(200, { allowed: true, isSubscriber: entitlement === 'subscriber', isAdministrator: entitlement === 'administrator' });
+    } });
+    f.run("currentStageType = 'guided_practice'; stageItems = selectStageItems(lessonModule, 'guided_practice'); currentItemIndex = 0; renderCurrentQuestion();");
+    f.data.set('existing-progress', 'keep-intact');
+    const heartbeat = f.run('sendTrialHeartbeat()');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(await f.run('ensureLessonAccess(getCurrentItem())'), true);
+    f.element('#lessonFeedback').innerHTML = 'Current authorized lesson';
+    release(); await heartbeat;
+    assert.equal(f.run('lessonLocked'), entitlement === 'free');
+    assert.equal(f.element('#lessonAnswer').disabled, entitlement === 'free');
+    assert.equal(f.element('#submitLessonAnswer').disabled, entitlement === 'free');
+    if (entitlement === 'free') assert.match(f.element('#lessonFeedback').innerHTML, /Upgrade to continue/);
+    else {
+      assert.equal(f.element('#lessonFeedback').innerHTML, 'Current authorized lesson');
+      assert.equal(await f.run('ensureLessonAccess(getCurrentItem())'), true);
+    }
+    assert.equal(f.run('masteryResults.length'), 0);
+    assert.deepEqual([...f.data], [['existing-progress', 'keep-intact']]);
+    assert.equal(f.requests.filter(r => r.url === '/api/trial-heartbeat').length, 1);
+    assert.ok(f.requests.every(r => r.options.headers.Authorization === `Bearer ${owner.access_token}`));
+  });
+}
+
 test('Tutor grades five real mastery items and sends a server-valid owned 100% report', async () => {
   const f = fixture();
   await f.completeMastery();
