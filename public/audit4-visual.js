@@ -51,7 +51,7 @@
   }
   function a6a(){
     const up=`<path d="${pathFor(x=>(x-1)**2-2)}" fill="none" stroke="#2563eb" stroke-width="4"/>${point(1,-2,'vertex (1,−2)','#2563eb')}<line x1="${sx(1)}" y1="50" x2="${sx(1)}" y2="550" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 7"/><text x="${sx(1)+10}" y="85" font-size="14">axis x=1</text>`;
-    const down=`<path d="${pathFor(x=>-(x+1)**2+3)}" fill="none" stroke="#dc2626" stroke-width="4"/>${point(-1,3,'vertex (−1,3)','#dc2626')}`;
+    const down=`<path d="${pathFor(x=>-((x+1)**2)+3)}" fill="none" stroke="#dc2626" stroke-width="4"/>${point(-1,3,'vertex (−1,3)','#dc2626')}`;
     return card('Quadratic domain and range: vertex + opening control the range',`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px"><div>${svg(up,'Upward parabola y equals x minus 1 squared minus 2')}</div><div>${svg(down,'Downward parabola y equals negative x plus 1 squared plus 3')}</div></div>`,`For y=(x−1)²−2, domain is all real x and range is y≥−2. For y=−(x+1)²+3, domain is all real x and range is y≤3.`);
   }
   function a6b(){

@@ -53,7 +53,7 @@
     if(!item)return;
     if(feedback.querySelector('[data-audit4-upgraded="true"]'))return;
     const text=feedback.textContent||'';
-    const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text);
+    if(['Connection problem','Unable to continue'].includes(feedback.querySelector('.lesson-state-error > strong')?.textContent.trim()))return;const wrong=/not quite|not correct|try again|review this|needs revision|incorrect/i.test(text);
     const third=/hint\s*3/i.test(text);
     const another=/another way/i.test(text);
     if(wrong){
