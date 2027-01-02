@@ -523,12 +523,18 @@ async function ensureLessonAccess(item, interactionKey = item?.id) {
   return false;
 }
 
+function isPublicReadinessQuestion() {
+  return currentStageType === "diagnostic" &&
+    lessonModule?.module_id === "alg1-a5a-linear-equations" &&
+    ["A5A-D01", "A5A-D02"].includes(getCurrentItem()?.id);
+}
+
 async function sendTrialHeartbeat() {
   if (
     lessonLocked ||
     isSubscriber || isAdministrator ||
     document.visibilityState !== "visible" ||
-    currentStageType === "prerequisite_diagnostic"
+    currentStageType === "prerequisite_diagnostic" || isPublicReadinessQuestion()
   ) {
     return;
   }
@@ -547,7 +553,7 @@ async function sendTrialHeartbeat() {
     if (!(await getLessonSession())) return;
     // A free-trial request may finish after a newer lesson-access response
     // confirmed paid/admin access. Its old limit must not lock that lesson.
-    if (isSubscriber || isAdministrator) return;
+    if (isSubscriber || isAdministrator || isPublicReadinessQuestion()) return;
     if (data.limitReached) {
       showLessonUpgrade(
         data.error || "You've completed your 10-minute free learning trial."

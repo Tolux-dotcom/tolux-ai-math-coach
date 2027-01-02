@@ -215,6 +215,47 @@ for (const mode of ['service-error', 'limit', 'exception', 'signout']) test(`sta
   assert.equal(await f.run('ensureLessonAccess(getCurrentItem())'), true);
 });
 
+for (const initial of [owner, null]) for (const index of [0, 1]) test(`public readiness ${index + 1} never sends a heartbeat for ${initial ? 'signed-in' : 'guest'} student`, async () => {
+  const f = fixture({ initial });
+  f.run(`currentStageType = 'diagnostic'; stageItems = selectStageItems(lessonModule, 'diagnostic'); currentItemIndex = ${index};`);
+  f.data.set('existing-progress', 'keep-intact');
+  await f.run('sendTrialHeartbeat()');
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.run('lessonLocked'), false);
+  assert.deepEqual([...f.data], [['existing-progress', 'keep-intact']]);
+});
+
+for (const phase of ['headers', 'body']) test(`old instructional heartbeat ${phase} cannot lock a newer public readiness item`, async () => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const f = fixture({ respond: async () => {
+    if (phase === 'headers') await pending;
+    return { status: 403, ok: false, async json() { if (phase === 'body') await pending; return { limitReached: true }; } };
+  } });
+  f.run("currentStageType = 'guided_practice'; stageItems = selectStageItems(lessonModule, 'guided_practice'); currentItemIndex = 0;");
+  const heartbeat = f.run('sendTrialHeartbeat()');
+  await new Promise(resolve => setImmediate(resolve));
+  f.run("currentStageType = 'diagnostic'; stageItems = selectStageItems(lessonModule, 'diagnostic'); renderCurrentQuestion();");
+  f.element('#lessonFeedback').innerHTML = 'Free readiness question';
+  release(); await heartbeat;
+  assert.equal(f.requests.length, 1);
+  assert.equal(f.run('lessonLocked'), false);
+  assert.equal(f.element('#lessonFeedback').innerHTML, 'Free readiness question');
+  assert.equal(f.element('#lessonAnswer').disabled, false);
+  assert.equal(f.data.size, 0);
+});
+
+for (const context of ['other-item', 'other-module', 'instruction']) test(`heartbeat still enforces free-trial limit for ${context}`, async () => {
+  const f = fixture({ respond: () => response(403, { limitReached: true }) });
+  f.run("currentStageType = 'diagnostic'; stageItems = selectStageItems(lessonModule, 'diagnostic'); currentItemIndex = 0;");
+  if (context === 'other-item') f.run("stageItems = [{ ...stageItems[0], id: 'A8A-D01' }]");
+  if (context === 'other-module') f.run("lessonModule = { ...lessonModule, module_id: 'alg1-other' }");
+  if (context === 'instruction') f.run("currentStageType = 'guided_practice'");
+  await f.run('sendTrialHeartbeat()');
+  assert.equal(f.requests.length, 1);
+  assert.equal(f.run('lessonLocked'), true);
+});
+
 for (const phase of ['headers', 'body']) for (const entitlement of ['subscriber', 'administrator', 'free']) {
   test(`late heartbeat ${phase} limit respects newer server-confirmed ${entitlement} access`, async () => {
     let release;
